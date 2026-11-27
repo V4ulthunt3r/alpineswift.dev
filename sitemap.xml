@@ -60,4 +60,40 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://alpineswift.dev/en/beacon/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://alpineswift.dev/beacon/"/>
   </url>
+  <url>
+    <loc>https://alpineswift.dev/app-entwickeln-lassen/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://alpineswift.dev/app-entwickeln-lassen/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alpineswift.dev/en/app-development/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alpineswift.dev/app-entwickeln-lassen/"/>
+  </url>
+  <url>
+    <loc>https://alpineswift.dev/en/app-development/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://alpineswift.dev/app-entwickeln-lassen/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alpineswift.dev/en/app-development/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alpineswift.dev/app-entwickeln-lassen/"/>
+  </url>
+  <url>
+    <loc>https://alpineswift.dev/app-uebernehmen/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://alpineswift.dev/app-uebernehmen/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alpineswift.dev/en/app-takeover/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alpineswift.dev/app-uebernehmen/"/>
+  </url>
+  <url>
+    <loc>https://alpineswift.dev/en/app-takeover/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://alpineswift.dev/app-uebernehmen/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alpineswift.dev/en/app-takeover/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alpineswift.dev/app-uebernehmen/"/>
+  </url>
+  <url>
+    <loc>https://alpineswift.dev/app-betreuung/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://alpineswift.dev/app-betreuung/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alpineswift.dev/en/app-maintenance/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alpineswift.dev/app-betreuung/"/>
+  </url>
+  <url>
+    <loc>https://alpineswift.dev/en/app-maintenance/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://alpineswift.dev/app-betreuung/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alpineswift.dev/en/app-maintenance/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alpineswift.dev/app-betreuung/"/>
+  </url>
 </urlset>

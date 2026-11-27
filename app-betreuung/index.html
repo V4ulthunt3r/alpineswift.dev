@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>App-Betreuung &amp; App-Store-Pflege · Alpine Swift</title>
+<meta name="description" content="Updates für neue iOS-Versionen, Fehlerbehebung, Store-Pflege und Weiterentwicklung für deine iPhone-, iPad- oder Mac-App. Alpine Swift, Zirndorf bei Nürnberg.">
+<link rel="canonical" href="https://alpineswift.dev/app-betreuung/">
+<link rel="alternate" hreflang="de" href="https://alpineswift.dev/app-betreuung/">
+<link rel="alternate" hreflang="en" href="https://alpineswift.dev/en/app-maintenance/">
+<link rel="alternate" hreflang="x-default" href="https://alpineswift.dev/app-betreuung/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alpineswift.dev/app-betreuung/">
+<meta property="og:title" content="App-Betreuung &amp; App-Store-Pflege · Alpine Swift">
+<meta property="og:description" content="Updates für neue iOS-Versionen, Fehlerbehebung, Store-Pflege und Weiterentwicklung für deine iPhone-, iPad- oder Mac-App. Alpine Swift, Zirndorf bei Nürnberg.">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Alpine Swift">
+<meta property="og:image" content="https://alpineswift.dev/assets/img/social/alpine-swift-v1.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F4F1FC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0420" media="(prefers-color-scheme: dark)">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "App-Betreuung", "serviceType": "App-Betreuung und App-Store-Pflege", "description": "Updates für neue iOS-Versionen, Fehlerbehebung, Store-Pflege und Weiterentwicklung für deine iPhone-, iPad- oder Mac-App. Alpine Swift, Zirndorf bei Nürnberg.", "url": "https://alpineswift.dev/app-betreuung/", "provider": {"@id": "https://alpineswift.dev/#studio"}, "areaServed": ["DE", "AT", "CH"], "availableLanguage": ["de", "en"]}</script>
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/onest-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body class="offer-page">
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Alpine Swift, zur Startseite">
+      <svg viewBox="70 100 1085 1010" aria-hidden="true">
+        <path class="mk-mtn" d="M88 1095 L617 621 L1068 1050 L665 740 L567 925 L509 862 Z"/>
+        <path class="mk-facet" d="M665 740 L1068 1050 L722 900 Z"/>
+        <g class="mk-bird"><path d="M647 118 C700 225 820 350 975 402 C1000 390 1030 376 1058 377 C1074 378 1084 386 1088 393 L1106 401 C1082 403 1061 412 1047 429 C1040 440 1036 452 1035 461 C1100 540 1150 680 1135 812 C1115 690 1050 582 945 515 C870 545 800 585 737 628 L823 533 L678 546 C740 530 800 510 850 487 L875 463 C760 380 660 255 647 118 Z"/><path class="mk-wing" d="M1135 812 C1115 690 1050 582 945 515 L988 503 C1062 562 1116 664 1135 812 Z"/></g>
+      </svg>
+      <span>Alpine <em>Swift</em></span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menü">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 6h16M2 14h16" stroke="currentColor" stroke-width="1.8"/></svg>
+    </button>
+    <nav class="nav" id="nav" aria-label="Hauptnavigation">
+      <a href="/">Studio</a>
+      <a href="/app-entwickeln-lassen/">Neue App</a>
+      <a href="/app-uebernehmen/">App übernehmen</a>
+      <a href="/app-betreuung/" aria-current="page">Betreuung</a>
+      <a class="lang" href="/en/app-maintenance/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="#kontakt">Projekt anfragen</a>
+    </nav>
+    <button class="theme-btn" type="button" data-theme-toggle data-mode="auto" aria-label="Farbschema: Automatisch (System). Wechseln"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><g class="ti-auto"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 0 0 14z" fill="currentColor" stroke="none"/></g><g class="ti-light"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.5v2.2M10 16.3v2.2M1.5 10h2.2M16.3 10h2.2M4 4l1.6 1.6M14.4 14.4 16 16M4 16l1.6-1.6M14.4 5.6 16 4"/></g><g class="ti-dark"><path d="M16.5 12.4A7 7 0 0 1 7.6 3.5a7 7 0 1 0 8.9 8.9z"/></g></svg></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="p-hero offer" aria-labelledby="p-title">
+    <div class="wrap">
+      <div class="p-hero-text">
+        <p class="label"><b>Alpine Swift</b> · Leistung</p>
+        <h1 id="p-title">App-Betreuung.</h1>
+        <p class="tagline">Nach dem Launch fängt die Arbeit <em>erst an.</em></p>
+        <p class="lede">Jedes Jahr kommt eine neue iOS-Version, Nutzer melden Fehler, Apple ändert die Regeln für den Store. Ich halte deine App aktuell, im Store gepflegt und offen für neue Funktionen.</p>
+        <div class="p-badges"><div class="chips"><span>iOS</span><span>iPadOS</span><span>macOS</span><span>App Store</span></div></div>
+        <div class="hero-ctas">
+          <a class="btn primary" href="#kontakt">Projekt anfragen</a>
+          <a class="btn" href="#ablauf">So läuft es ab</a>
+        </div>
+      </div>
+      <div class="p-map" aria-hidden="true">
+        <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice">
+          <g transform="rotate(-18 200 200)">
+            <rect class="ring" x="-60" y="-50" width="530" height="505" rx="215"/>
+            <rect class="ring idx" x="-12" y="-4" width="430" height="412" rx="180"/>
+            <rect class="ring" x="30" y="34" width="346" height="334" rx="146"/>
+            <rect class="ring" x="62" y="64" width="282" height="272" rx="120"/>
+            <rect class="ring idx" x="88" y="90" width="228" height="222" rx="98"/>
+            <rect class="ring" x="104" y="104" width="196" height="194" rx="84"/>
+          </g>
+          <path class="trailpath" d="M40 40 C120 90 150 170 200 200 S290 330 370 370"/>
+          <text class="p-num" x="200" y="236" text-anchor="middle">03</text>
+        </svg>
+        <span class="corner tl">Leistung 03 / 03</span>
+        <span class="corner br">Langstrecke</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="who-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label">Für wen <span class="rwr" aria-hidden="true"><i></i><i></i><i></i></span></p>
+        <h2 id="who-title">Für wen das passt.</h2>
+      </div>
+      <div class="audience">
+        <article>
+          <h3>Nach dem Launch mit mir</h3>
+          <p>Deine App ist mit Alpine Swift entstanden. Die Betreuung schließt direkt an, ohne Einarbeitung.</p>
+        </article>
+        <article>
+          <h3>Deine App, neu bei mir</h3>
+          <p>Die App stammt von jemand anderem. Dann beginnen wir mit einer Bestandsaufnahme, wie beim Einstieg <a href="/app-uebernehmen/">App übernehmen</a>.</p>
+        </article>
+        <article>
+          <h3>Ohne eigenes Entwicklerteam</h3>
+          <p>Du brauchst keinen Entwickler in Vollzeit, aber jemanden, der die App kennt und sich kümmert, wenn etwas ansteht.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="ablauf" aria-labelledby="steps-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label">Ablauf</p>
+        <h2 id="steps-title">So läuft es ab.</h2>
+      </div>
+      <ol class="route-list" role="list">
+        <li class="stage">
+          <div class="plate"><span>Erstgespräch</span><small>Start</small></div>
+          <div class="stage-body"><h3>Was braucht deine App?</h3><p>Wir klären, wie es um die App steht und was regelmäßig anfällt.</p></div>
+        </li>
+        <li class="stage">
+          <div class="plate"><span>Bestandsaufnahme</span><small>Bei Bedarf</small></div>
+          <div class="stage-body"><h3>Für Apps, die ich nicht gebaut habe.</h3><p>Code, Zugänge und Zustand prüfen, bevor die Betreuung beginnt.</p></div>
+        </li>
+        <li class="stage">
+          <div class="plate"><span>Umfang festlegen</span><small>Vereinbarung</small></div>
+          <div class="stage-body"><h3>Passend zu deiner App.</h3><p>Von Updates für neue Betriebssysteme bis zur laufenden Weiterentwicklung: Den Umfang vereinbaren wir passend zu deinem Projekt.</p></div>
+        </li>
+        <li class="stage">
+          <div class="plate"><span>Laufende Betreuung</span><small>Langstrecke</small></div>
+          <div class="stage-body"><h3>Updates, Pflege, neue Funktionen.</h3><p>Was ansteht, wird festgehalten, umgesetzt und über deinen Developer-Account veröffentlicht.</p></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="get-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label">Leistungsumfang</p>
+        <h2 id="get-title">Was dazugehört.</h2>
+      </div>
+      <div class="features">
+        <article class="feature">
+          <h3>Neue Betriebssysteme</h3>
+          <p>Deine App mit neuen Versionen von iOS, iPadOS und macOS prüfen und anpassen, wo es nötig ist.</p>
+        </article>
+        <article class="feature">
+          <h3>Fehlerbehebung</h3>
+          <p>Abstürze und gemeldete Fehler nachvollziehen, beheben und als Update veröffentlichen.</p>
+        </article>
+        <article class="feature">
+          <h3>Store-Pflege</h3>
+          <p>Store-Texte, Screenshots und Angaben aktuell halten, dazu die Begleitung durch das App-Review bei jedem Update.</p>
+        </article>
+        <article class="feature">
+          <h3>Weiterentwicklung</h3>
+          <p>Neue Funktionen planen und in Etappen umsetzen, die zu deinem Budget passen.</p>
+        </article>
+        <article class="feature">
+          <h3>Technik im Blick</h3>
+          <p>Abhängigkeiten, Schnittstellen und Vorgaben von Apple beobachten, bevor sie zum Problem werden.</p>
+        </article>
+        <article class="feature">
+          <h3>Ein fester Ansprechpartner</h3>
+          <p>Jemand, der deine App kennt. Keine wechselnden Zuständigkeiten, keine neue Einarbeitung.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="proof-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label">Aus der Praxis</p>
+        <h2 id="proof-title">Langstrecke im eigenen Portfolio.</h2>
+      </div>
+      <div class="ropeteam three">
+        <a class="rt offer" href="/#projekte">
+          <span class="meta">Seit Juni 2024</span>
+          <b>Weed Radar</b>
+          <p>Im App Store und bis heute gepflegt.</p>
+        </a>
+        <a class="rt offer" href="/#projekte">
+          <span class="meta">Seit Oktober 2025</span>
+          <b>Pulse Orbit</b>
+          <p>Bis Version 1.4.1 weiterentwickelt.</p>
+        </a>
+        <a class="rt offer" href="/#projekte">
+          <span class="meta">Seit September 2026</span>
+          <b>Games Bucket List</b>
+          <p>Drei Updates seit dem Launch.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="faq-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label">Häufige Fragen</p>
+        <h2 id="faq-title">Gut zu wissen.</h2>
+      </div>
+      <div class="faq-list">
+        <details><summary>Was kostet die Betreuung?</summary><p>Das hängt davon ab, wie viel regelmäßig anfällt. Den Umfang vereinbaren wir passend zu deiner App. Wenn du einen Budgetrahmen hast, nenn ihn gern direkt.</p></details>
+        <details><summary>Betreust du auch Apps, die du nicht gebaut hast?</summary><p>Ja. Dann beginnen wir mit einer Bestandsaufnahme von Code und Zugängen. Mehr dazu unter <a href="/app-uebernehmen/">App übernehmen</a>.</p></details>
+        <details><summary>Was passiert, wenn eine neue iOS-Version kommt?</summary><p>Apple stellt neue Versionen vorab für Entwickler bereit. Diese Zeit nutzen wir, um deine App zu prüfen und bei Bedarf anzupassen.</p></details>
+        <details><summary>Wem gehören App, Code und Store-Account?</summary><p>Veröffentlicht wird über deinen eigenen Developer-Account. Du bleibst Eigentümer deiner App und aller Einnahmen. Code-Übergabe, Zugänge und Nutzungsrechte halten wir im Angebot fest.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="more-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label">Weitere Einstiege</p>
+        <h2 id="more-title">Andere Ausgangslage?</h2>
+      </div>
+      <div class="ropeteam three">
+        <a class="rt offer" href="/app-entwickeln-lassen/">
+          <span class="meta">Leistung 01</span>
+          <b>Neue App</b>
+          <p>Eine neue App für iPhone, iPad oder Mac, von der Idee bis in den Store.</p>
+        </a>
+        <a class="rt offer" href="/app-uebernehmen/">
+          <span class="meta">Leistung 02</span>
+          <b>App übernehmen</b>
+          <p>Deine bestehende App braucht einen neuen Entwickler oder hängt fest.</p>
+        </a>
+        <div class="rt offer here" aria-current="page">
+          <span class="meta">Leistung 03 <em>Du bist hier</em></span>
+          <b>Betreuung</b>
+          <p>Updates, Fehlerbehebung und Store-Pflege für eine App, die schon im Store ist.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section summit p-cta" id="kontakt" aria-labelledby="cta-title">
+    <div class="wrap">
+      <div class="summit-text">
+        <p class="label"><b>Betreuung</b> · Kontakt <span class="rwr" aria-hidden="true"><i></i><i></i><i></i></span></p>
+        <h2 id="cta-title">Lass uns über deine App sprechen.</h2>
+        <p>Was steht gerade an, und was soll in Zukunft regelmäßig passieren? Danach wissen wir, welcher Umfang passt.</p>
+        <div class="mail">
+          <a class="addr" href="mailto:info@alpineswift.dev?subject=App-Betreuung%3A%20Anfrage&amp;body=Hallo%20Peter%2C%0A%0A1.%20Um%20welche%20App%20geht%20es%3F%20%28Store-Link%2C%20falls%20vorhanden%29%0A%0A%0A2.%20Was%20steht%20gerade%20an%3F%0A%0A%0A3.%20Wer%20hat%20die%20App%20bisher%20entwickelt%3F%0A%0A%0AViele%20Gr%C3%BC%C3%9Fe%0A">info@alpineswift.dev</a>
+          <button class="btn" type="button" data-copy="info@alpineswift.dev" data-done="Kopiert"><span>Adresse kopieren</span></button>
+        </div>
+        <p class="mail-hint">Ein Klick auf die Adresse öffnet eine Mail mit drei kurzen Fragen. Ein paar Sätze reichen.</p>
+        <p class="back">Lieber erst die Arbeit sehen? <a href="/#projekte">Zu den Projekten</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span data-year>2026</span> Alpine Swift · Peter Hildel</span>
+    <nav aria-label="Rechtliches">
+      <a href="/">Alpine Swift</a>
+      <a href="/impressum.html">Impressum</a>
+      <a href="/datenschutz.html">Datenschutz</a>
+      <a href="/en/app-maintenance/" hreflang="en" lang="en">English</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>
