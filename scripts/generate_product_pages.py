@@ -32,7 +32,8 @@ UI = {
         "team_p": "Trail plant, Scout prüft, Vista gestaltet die Screenshots, Beacon bringt die App in den Store. Jedes Werkzeug funktioniert für sich, zusammen decken sie den Weg vom ersten Ticket bis zum fertigen Store-Eintrag ab.",
         "here": "Du bist hier",
         "cta_label": "Interesse",
-        "copy": "Adresse kopieren", "copied": "Kopiert",
+        "copy": "Kopieren", "copied": "Kopiert",
+        "mail_cta": "Per Mail Bescheid sagen", "mail_alt": "oder direkt an",
         "back": "Du brauchst eine App statt eines Werkzeugs? <a href=\"/#kontakt\">Zum App-Studio</a>",
         "legal_label": "Rechtliches", "imprint": "Impressum", "privacy": "Datenschutz",
         "locale": "de_DE",
@@ -57,7 +58,8 @@ UI = {
         "team_p": "Trail plans, Scout checks, Vista designs the screenshots, Beacon takes the app to the store. Each tool works on its own; together they cover the way from the first ticket to a finished store listing.",
         "here": "You are here",
         "cta_label": "Interest",
-        "copy": "Copy address", "copied": "Copied",
+        "copy": "Copy", "copied": "Copied",
+        "mail_cta": "Send me a quick email", "mail_alt": "or write directly to",
         "back": "Need an app rather than a tool? <a href=\"/en/#contact\">Visit the app studio</a>",
         "legal_label": "Legal", "imprint": "Imprint", "privacy": "Privacy",
         "locale": "en_US",
@@ -584,8 +586,8 @@ def page(slug, lang):
         <h2 id="cta-title">{c["cta_h"]}</h2>
         <p>{c["cta_p"]}</p>
         <div class="mail">
-          <a class="addr" href="{mailto}">{MAIL}</a>
-          <button class="btn" type="button" data-copy="{MAIL}" data-done="{u["copied"]}"><span>{u["copy"]}</span></button>
+          <a class="btn primary mail-cta" href="{mailto}">{u["mail_cta"]}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+          <p class="mail-alt">{u["mail_alt"]} <span class="mail-addr">{MAIL}</span> <button class="copy" type="button" data-copy="{MAIL}" data-done="{u["copied"]}"><span>{u["copy"]}</span></button></p>
         </div>
         <p class="back">{u["back"]}</p>
       </div>

@@ -36,8 +36,11 @@ UI = {
         "steps_label": "Ablauf", "get_label": "Leistungsumfang", "proof_label": "Aus der Praxis",
         "faq_label": "Häufige Fragen", "faq_h": "Gut zu wissen.",
         "more_label": "Weitere Einstiege", "more_h": "Andere Ausgangslage?", "here": "Du bist hier",
-        "copy": "Adresse kopieren", "copied": "Kopiert", "contact": "Kontakt",
-        "hint": "Ein Klick auf die Adresse öffnet eine Mail mit drei kurzen Fragen. Ein paar Sätze reichen.",
+        "copy": "Kopieren", "copied": "Kopiert", "contact": "Kontakt",
+        "mail_cta": "Anfrage per Mail starten", "mail_alt": "oder direkt an",
+        "trust_label": "Worauf du dich verlassen kannst",
+        "trust": ["Ein fester Ansprechpartner", "Anforderungen und Entscheidungen festgehalten", "Dein Developer-Account, deine Einnahmen", "Code-Übergabe und Nutzungsrechte im Angebot geregelt"],
+        "hint": "Der Button öffnet eine Mail mit drei kurzen Fragen. Ein paar Sätze reichen.",
         "back": "Lieber erst die Arbeit sehen? <a href=\"/#projekte\">Zu den Projekten</a>",
         "proof_link": "/#projekte", "proof_more": "Ansehen",
         "legal_label": "Rechtliches", "imprint": "Impressum", "privacy": "Datenschutz",
@@ -51,8 +54,11 @@ UI = {
         "steps_label": "Process", "get_label": "What's included", "proof_label": "In practice",
         "faq_label": "Frequently asked questions", "faq_h": "Good to know.",
         "more_label": "Other ways in", "more_h": "Different starting point?", "here": "You are here",
-        "copy": "Copy address", "copied": "Copied", "contact": "Contact",
-        "hint": "Clicking the address opens an email with three short questions. A few sentences are enough.",
+        "copy": "Copy", "copied": "Copied", "contact": "Contact",
+        "mail_cta": "Start an email enquiry", "mail_alt": "or write directly to",
+        "trust_label": "What you can count on",
+        "trust": ["One fixed point of contact", "Requirements and decisions written down", "Your developer account, your revenue", "Code handover and usage rights set out in the proposal"],
+        "hint": "The button opens an email with three short questions. A few sentences are enough.",
         "back": "Want to see the work first? <a href=\"/en/#projects\">See projects</a>",
         "proof_link": "/en/#projects", "proof_more": "View",
         "legal_label": "Legal", "imprint": "Imprint", "privacy": "Privacy",
@@ -571,10 +577,11 @@ def page(key, lang):
         <h2 id="cta-title">{c["cta_h"]}</h2>
         <p>{c["cta_p"]}</p>
         <div class="mail">
-          <a class="addr" href="{mailto}">{MAIL}</a>
-          <button class="btn" type="button" data-copy="{MAIL}" data-done="{u["copied"]}"><span>{u["copy"]}</span></button>
+          <a class="btn primary mail-cta" href="{mailto}">{u["mail_cta"]}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+          <p class="mail-alt">{u["mail_alt"]} <span class="mail-addr">{MAIL}</span> <button class="copy" type="button" data-copy="{MAIL}" data-done="{u["copied"]}"><span>{u["copy"]}</span></button></p>
         </div>
         <p class="mail-hint">{u["hint"]}</p>
+        <ul class="mail-trust" aria-label="{u["trust_label"]}">{"".join(f"<li>{t}</li>" for t in u["trust"])}</ul>
         <p class="back">{u["back"]}</p>
       </div>
     </div>
