@@ -550,6 +550,8 @@ def page(slug, lang):
     team = "\n".join(team)
     rot = P[slug]["rot"]
     legal = ('<a href="/impressum.html">' + u["imprint"] + '</a>\n      <a href="/datenschutz.html">' + u["privacy"] + '</a>')
+    if slug in PRIVACY:
+        legal += f'\n      <a href="{privacy_url(lang, slug)}">{PRIVACY_UI[lang]["link"]}</a>'
     other_attr = f'hreflang="{other}" lang="{other}"'
 
     return f"""<!doctype html>
@@ -726,6 +728,164 @@ def page(slug, lang):
 """
 
 
+# App privacy policies, one page per app and language (App Store needs a public URL).
+# The paths below are what goes into App Store Connect as the privacy policy URL.
+PRIVACY_SLUG = {"de": "datenschutz", "en": "privacy"}
+PRIVACY_UI = {
+    "de": {"link": "Datenschutz der App", "site": "Datenschutz der Website", "stand": "Stand: Dezember 2026", "back": "Zurück zu {n}"},
+    "en": {"link": "App privacy", "site": "Website privacy", "stand": "Last updated: December 2026", "back": "Back to {n}"},
+}
+PRIVACY = {
+    "crest": {
+        "de": {
+            "title": "Datenschutz für Crest · Alpine Swift",
+            "h1": "Datenschutz für Crest",
+            "body": """
+    <p>Diese Erklärung gilt für die App „Symbols: Crest“ (kurz Crest) für Mac, iPhone und iPad. Für diese Website gilt die <a class="textlink" href="/datenschutz.html">Datenschutzerklärung der Website</a>.</p>
+
+    <h2>Verantwortlicher</h2>
+    <p>Peter Hildel, Alpine Swift, Gustav-Adolf-Str. 19, 90513 Zirndorf, Deutschland. E-Mail: info@alpineswift.dev</p>
+
+    <h2>Kurz gesagt</h2>
+    <p>Crest erhebt keine personenbezogenen Daten. Die App braucht kein Konto, nutzt kein Tracking und keine Analyse- oder Werbedienste und schickt deine Grafiken und Projekte weder an mich noch an Dritte. Bearbeiten und Exportieren funktioniert offline.</p>
+
+    <h2>Deine Dateien und Projekte</h2>
+    <p>Crest öffnet nur Dateien, Fotos und eingefügte Texte, die du selbst auswählst. Bei Fotos übergibt die Auswahl des Systems nur das gewählte Bild, Crest bekommt keinen Zugriff auf deine ganze Mediathek. Projekte und die Wiederherstellung ungesicherter Änderungen speichert Crest im Speicherbereich der App auf deinem Gerät. Exporte landen dort, wo du sie speicherst.</p>
+    <p>Einstellungen wie Sprache und Erscheinungsbild speichert die App ebenfalls nur lokal auf deinem Gerät.</p>
+
+    <h2>Vorschläge auf dem Gerät</h2>
+    <p>Nutzt du die optionale Funktion „Geometrie-Änderung vorschlagen“ und ist Apple Intelligence verfügbar, verarbeitet Apples Sprachmodell auf deinem Gerät deine Anweisung und die aktuellen Geometrie-Einstellungen. Diese Daten verlassen dein Gerät dabei nicht. Eine Änderung gilt erst, wenn du sie übernimmst.</p>
+
+    <h2>KI-Assistenten über MCP (nur Mac)</h2>
+    <p>Auf dem Mac bringt Crest den lokalen Adapter <code>crest-mcp</code> mit. Er tut nichts, solange du ihn nicht einrichtest: Den Arbeitsordner legst du in den Einstellungen an, und ein Assistent wie Codex oder Claude Code kann nur auf diesen Ordner zugreifen. Crest selbst überträgt dabei nichts ins Internet.</p>
+    <p>Der Assistent kann die Ergebnisse, etwa Vorschaubilder, Prüfberichte und Projektnamen, aber an das KI-Modell seines Anbieters weitergeben. Dafür ist der jeweilige Anbieter verantwortlich, und es gelten seine Datenschutzbestimmungen. Leg in den Ordner deshalb nur Inhalte, die der Assistent sehen darf.</p>
+
+    <h2>App Store, Bewertungen und Absturzberichte</h2>
+    <p>Kauf, Download und Updates laufen über den App Store. Dafür ist Apple verantwortlich, es gilt die <a class="textlink" href="https://www.apple.com/de/legal/privacy/" rel="noopener">Datenschutzrichtlinie von Apple</a>.</p>
+    <p>Crest kann dich über das System einmal um eine Bewertung bitten. Dafür zählt die App lokal, wie oft du ein Projekt gespeichert hast. Diese Zahl verlässt dein Gerät nicht.</p>
+    <p>Hast du in den Einstellungen deines Geräts zugestimmt, Analysedaten mit App-Entwicklern zu teilen, stellt Apple mir Absturzberichte und zusammengefasste Nutzungsstatistiken zur Verfügung. Diese Einwilligung erteilst und widerrufst du bei Apple, nicht in Crest.</p>
+
+    <h2>Links und freiwillige Unterstützung</h2>
+    <p>In den Einstellungen und unter „Über“ findest du Links zu dieser Website und zu Buy Me a Coffee. Erst wenn du einen Link auswählst, öffnet dein Browser die Seite. Dort gelten die Datenschutzbestimmungen des jeweiligen Anbieters. Crest selbst wickelt keine Zahlungen ab.</p>
+
+    <h2>Feedback per E-Mail oder TestFlight</h2>
+    <p>Schreibst du mir eine E-Mail oder schickst du Feedback über TestFlight, verarbeite ich deine Angaben, um dein Anliegen zu beantworten und Crest zu verbessern (Art. 6 Abs. 1 lit. f DSGVO). Bei TestFlight gehören dazu auch die Angaben, die Apple mitschickt, etwa Gerätemodell und Systemversion, und Bildschirmfotos, die du anhängst. Ich lösche die Daten, sobald ich sie dafür nicht mehr brauche und keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
+
+    <h2>iCloud</h2>
+    <p>Die aktuelle Version von Crest synchronisiert keine Daten über iCloud. Kommt eine solche Funktion hinzu, passe ich diese Erklärung an, bevor sie verfügbar wird.</p>
+
+    <h2>Deine Rechte</h2>
+    <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung deiner Daten, auf Datenübertragbarkeit sowie das Recht, einer Verarbeitung auf Grundlage berechtigter Interessen zu widersprechen. Da Crest selbst keine Daten über dich erhebt, betrifft das vor allem E-Mails und Feedback. Wende dich dafür einfach an die oben genannte E-Mail-Adresse.</p>
+    <p>Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren. Zuständig ist das Bayerische Landesamt für Datenschutzaufsicht (BayLDA), Promenade 18, 91522 Ansbach.</p>
+""",
+        },
+        "en": {
+            "title": "Crest privacy policy · Alpine Swift",
+            "h1": "Crest privacy policy",
+            "body": """
+    <p>This policy covers the app “Symbols: Crest” (Crest for short) for Mac, iPhone and iPad. This website is covered by the <a class="textlink" href="/datenschutz.html" hreflang="de">website privacy policy</a> (in German).</p>
+
+    <h2>Controller</h2>
+    <p>Peter Hildel, Alpine Swift, Gustav-Adolf-Str. 19, 90513 Zirndorf, Germany. Email: info@alpineswift.dev</p>
+
+    <h2>In short</h2>
+    <p>Crest does not collect personal data. The app needs no account, uses no tracking and no analytics or advertising services, and sends your artwork and projects neither to me nor to anyone else. Editing and exporting work offline.</p>
+
+    <h2>Your files and projects</h2>
+    <p>Crest only opens files, photos and pasted text that you choose yourself. For photos, the system picker hands over only the selected image; Crest gets no access to your whole library. Crest stores projects and the recovery of unsaved changes in the app’s own storage on your device. Exports go wherever you save them.</p>
+    <p>Settings such as language and appearance are also stored only locally on your device.</p>
+
+    <h2>On-device suggestions</h2>
+    <p>If you use the optional “Suggest Geometry Edit” feature and Apple Intelligence is available, Apple’s on-device language model processes your instruction and the current geometry settings. This data does not leave your device. A change only applies once you accept it.</p>
+
+    <h2>AI assistants via MCP (Mac only)</h2>
+    <p>On the Mac, Crest ships the local adapter <code>crest-mcp</code>. It does nothing until you set it up: you create its working folder in Settings, and an assistant such as Codex or Claude Code can only access that folder. Crest itself sends nothing to the internet.</p>
+    <p>The assistant may, however, pass the results, such as previews, validation reports and project names, to its provider’s AI model. That provider is responsible for this, and its privacy policy applies. Only put content in the folder that the assistant may see.</p>
+
+    <h2>App Store, ratings and crash reports</h2>
+    <p>Purchase, download and updates run through the App Store. Apple is responsible for this, and the <a class="textlink" href="https://www.apple.com/legal/privacy/" rel="noopener">Apple Privacy Policy</a> applies.</p>
+    <p>Crest may ask you once for a rating through the system prompt. For this, the app counts locally how often you have saved a project. This number never leaves your device.</p>
+    <p>If you have agreed in your device settings to share analytics with app developers, Apple provides me with crash reports and aggregated usage statistics. You give and withdraw this consent with Apple, not in Crest.</p>
+
+    <h2>Links and voluntary support</h2>
+    <p>Settings and About contain links to this website and to Buy Me a Coffee. Your browser only opens a page once you select a link. The privacy policy of the respective provider applies there. Crest itself does not process any payments.</p>
+
+    <h2>Feedback by email or TestFlight</h2>
+    <p>If you email me or send feedback through TestFlight, I process your details to answer you and to improve Crest (Art. 6(1)(f) GDPR). With TestFlight, this includes the information Apple sends along, such as device model and system version, and any screenshots you attach. I delete the data once I no longer need it for this and no statutory retention period applies.</p>
+
+    <h2>iCloud</h2>
+    <p>The current version of Crest does not sync any data through iCloud. If such a feature is added, I will update this policy before it becomes available.</p>
+
+    <h2>Your rights</h2>
+    <p>You have the right to access, rectify, erase and restrict the processing of your data, the right to data portability and the right to object to processing based on legitimate interests. As Crest itself does not collect data about you, this mainly concerns emails and feedback. Just write to the email address above.</p>
+    <p>You can also lodge a complaint with a data protection supervisory authority. The competent authority is the Bavarian State Office for Data Protection Supervision (BayLDA), Promenade 18, 91522 Ansbach, Germany.</p>
+""",
+        },
+    },
+}
+
+
+def privacy_url(lang, slug):
+    return url(lang, slug) + PRIVACY_SLUG[lang] + "/"
+
+
+def privacy_page(slug, lang):
+    u = UI[lang]
+    pu = PRIVACY_UI[lang]
+    c = PRIVACY[slug][lang]
+    other = u["other"]
+    self_url = privacy_url(lang, slug)
+    other_url = privacy_url(other, slug)
+    return f"""<!doctype html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{c["title"]}</title>
+<link rel="canonical" href="{SITE}{self_url}">
+<link rel="alternate" hreflang="de" href="{SITE}{privacy_url('de', slug)}">
+<link rel="alternate" hreflang="en" href="{SITE}{privacy_url('en', slug)}">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<script>try{{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}}catch(e){{}}</script>
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+
+<header class="site-header scrolled">
+  <div class="wrap">
+    <a class="brand" href="{u["home"]}" aria-label="{u["brand_label"]}">
+      {MARK}
+      <span>Alpine <em>Swift</em></span>
+    </a>
+    <button class="theme-btn" type="button" data-theme-toggle data-mode="auto" aria-label="{u["theme_label"]}">{THEME_ICON}</button>
+  </div>
+</header>
+
+<main class="legal">
+  <div class="wrap">
+    <h1>{c["h1"]}</h1>
+{c["body"]}
+    <p><small>{pu["stand"]}</small></p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span data-year>2026</span> Alpine Swift · Peter Hildel</span>
+    <nav aria-label="{u["legal_label"]}">
+      <a href="{url(lang, slug)}">{pu["back"].format(n=NAMES[slug])}</a>
+      <a href="/impressum.html">{u["imprint"]}</a>
+      <a href="/datenschutz.html">{pu["site"]}</a>
+      <a href="{other_url}" hreflang="{other}" lang="{other}">{u["other_lang_name"]}</a>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>
+"""
+
+
 for slug in ORDER:
     for lang in ("de", "en"):
         out = os.path.join(ROOT, url(lang, slug).strip("/"), "index.html")
@@ -733,3 +893,9 @@ for slug in ORDER:
         with open(out, "w", encoding="utf-8") as f:
             f.write(page(slug, lang))
         print("wrote", out)
+        if slug in PRIVACY:
+            out = os.path.join(ROOT, privacy_url(lang, slug).strip("/"), "index.html")
+            os.makedirs(os.path.dirname(out), exist_ok=True)
+            with open(out, "w", encoding="utf-8") as f:
+                f.write(privacy_page(slug, lang))
+            print("wrote", out)
