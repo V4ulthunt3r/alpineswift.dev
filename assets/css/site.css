@@ -676,3 +676,21 @@ a.rt:hover { border-color: var(--ink-2); transform: translateY(-2px); }
 .offer-page .stage-body a:hover, .offer-page .audience a:hover, .offer-page .faq-list a:hover, .compact-audience a.more:hover, .stage-body a.more:hover { color: var(--route-text); }
 @media (max-width: 860px) { .ropeteam.three { grid-template-columns: 1fr; } }
 .compact-audience a.more, .stage-body a.more { justify-self: start; font-size: .92rem; }
+
+/* Product screenshot below the product hero (Crest) */
+.p-shot { padding-top: clamp(40px, 6vw, 72px); }
+.p-shot figure { margin: 0; }
+.p-shot img { display: block; width: 100%; max-width: 1120px; height: auto; margin-inline: auto; filter: drop-shadow(0 24px 36px rgba(17, 6, 56, .28)); }
+
+/* Own tools on the home page: always visible, the released one first and full width */
+.work-tools-h { padding: 20px 0; font-size: 1rem; font-weight: 600; }
+.work-tool.featured { grid-column: 1 / -1; grid-template-columns: 72px minmax(0, 1fr) auto; column-gap: 20px; row-gap: 6px; align-items: center; }
+.work-tool.featured .tool-icon { grid-row: 1 / span 3; margin: 0; }
+.work-tool.featured > :not(.tool-icon):not(.status) { grid-column: 2; }
+.work-tool.featured .status { grid-column: 3; grid-row: 1 / span 3; }
+@media (max-width: 600px) {
+  .work-tool.featured { grid-template-columns: 56px minmax(0, 1fr); }
+  .work-tool.featured .tool-icon { width: 56px; height: 56px; grid-row: 1 / span 2; }
+  .work-tool.featured .status { grid-column: 1 / -1; grid-row: auto; }
+  .work-tool.featured > small { grid-column: 1 / -1; }
+}

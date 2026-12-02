@@ -25,6 +25,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://alpineswift.dev/trail/"/>
   </url>
   <url>
+    <loc>https://alpineswift.dev/crest/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://alpineswift.dev/crest/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alpineswift.dev/en/crest/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alpineswift.dev/crest/"/>
+  </url>
+  <url>
+    <loc>https://alpineswift.dev/en/crest/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://alpineswift.dev/crest/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alpineswift.dev/en/crest/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alpineswift.dev/crest/"/>
+  </url>
+  <url>
     <loc>https://alpineswift.dev/scout/</loc>
     <xhtml:link rel="alternate" hreflang="de" href="https://alpineswift.dev/scout/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://alpineswift.dev/en/scout/"/>

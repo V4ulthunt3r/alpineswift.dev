@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes the static product pages /trail/, /scout/, /vista/, /beacon/ (DE) and /en/... (EN).
+"""Writes the static product pages /trail/, /crest/, /scout/, /vista/, /beacon/ (DE) and /en/... (EN).
 Usage: python3 scripts/generate_product_pages.py .   (run from the repo root, then commit the HTML)
 The output is plain HTML; the site itself has no build step."""
 import os, sys
@@ -10,12 +10,13 @@ MAIL = "info@alpineswift.dev"
 
 ICONS = {
     "trail": ("/assets/img/tools/trail-light.svg", "/assets/img/tools/trail-dark.svg"),
+    "crest": ("/assets/img/tools/crest-light.jpg", "/assets/img/tools/crest-dark.jpg"),
     "scout": ("/assets/img/tools/scout-light.jpg", "/assets/img/tools/scout-dark.jpg"),
     "vista": ("/assets/img/tools/vista-light.jpg", "/assets/img/tools/vista-dark.jpg"),
     "beacon": ("/assets/img/tools/beacon-light.jpg", "/assets/img/tools/beacon-dark.jpg"),
 }
-ORDER = ["trail", "scout", "vista", "beacon"]
-NAMES = {"trail": "Trail", "scout": "Scout", "vista": "Vista", "beacon": "Beacon"}
+ORDER = ["trail", "crest", "scout", "vista", "beacon"]
+NAMES = {"trail": "Trail", "crest": "Crest", "scout": "Scout", "vista": "Vista", "beacon": "Beacon"}
 
 UI = {
     "de": {
@@ -23,16 +24,17 @@ UI = {
         "studio": "Studio", "interest": "Interesse melden", "menu": "Menü", "nav_label": "Hauptnavigation",
         "brand_label": "Alpine Swift, zur Startseite",
         "theme_label": "Farbschema: Automatisch (System). Wechseln",
-        "icon_alt": "App-Icon von {n}", "tools_of": "Werkzeug {i} / 04",
+        "icon_alt": "App-Icon von {n}", "tools_of": "Werkzeug {i} / 05", "tool_label": "Werkzeug {i} · {l}",
         "why": "Warum {n}", "features": "Funktionen", "features_h": "Was {n} kann.",
-        "principles_label": "Für alle vier Werkzeuge",
+        "principles_label": "Für alle fünf Werkzeuge",
         "principles_h": "Gebaut wie unsere Apps.",
         "spec_label": "Steckbrief", "spec_h": "{n} auf einen Blick.",
-        "team_label": "Die Seilschaft", "team_h": "Vier Werkzeuge, eine Route.",
-        "team_p": "Trail plant, Scout prüft, Vista gestaltet die Screenshots, Beacon bringt die App in den Store. Jedes Werkzeug funktioniert für sich, zusammen decken sie den Weg vom ersten Ticket bis zum fertigen Store-Eintrag ab.",
+        "team_label": "Die Seilschaft", "team_h": "Fünf Werkzeuge, eine Route.",
+        "team_p": "Trail plant, Crest zeichnet die Symbole, Scout prüft, Vista gestaltet die Screenshots, Beacon bringt die App in den Store. Jedes Werkzeug funktioniert für sich, zusammen decken sie den Weg vom ersten Ticket bis zum fertigen Store-Eintrag ab.",
         "here": "Du bist hier",
         "cta_label": "Interesse",
         "copy": "Kopieren", "copied": "Kopiert",
+        "store_btn": "Kostenlos im App Store", "store_alt": "Feedback oder Fragen an",
         "mail_cta": "Per Mail Bescheid sagen", "mail_alt": "oder direkt an",
         "back": "Du brauchst eine App statt eines Werkzeugs? <a href=\"/#kontakt\">Zum App-Studio</a>",
         "legal_label": "Rechtliches", "imprint": "Impressum", "privacy": "Datenschutz",
@@ -40,7 +42,7 @@ UI = {
         "principles": [
             ("Lokal zuerst", "Deine Daten liegen auf deinen Geräten. Kein Konto bei Alpine Swift und kein eigener Server dazwischen."),
             ("Nativ für Apple", "Gebaut mit Swift und SwiftUI, mit Hell- und Dunkelmodus und den Bedienmustern, die du von Apple kennst."),
-            ("Assistenten willkommen", "Jedes Werkzeug bringt eine lokale MCP-Schnittstelle mit. KI-Assistenten dürfen lesen, prüfen und vorschlagen."),
+            ("Assistenten willkommen", "Lokale MCP-Schnittstellen lassen KI-Assistenten lesen, prüfen und vorschlagen. Mehr Zugriff bekommen sie nicht."),
             ("Du entscheidest", "Übernommen, veröffentlicht oder eingereicht wird nur, was du selbst bestätigt hast. Kein stiller Automatismus."),
         ],
     },
@@ -49,16 +51,17 @@ UI = {
         "studio": "Studio", "interest": "Register interest", "menu": "Menu", "nav_label": "Main navigation",
         "brand_label": "Alpine Swift, to the home page",
         "theme_label": "Colour scheme: Automatic (system). Change",
-        "icon_alt": "{n} app icon", "tools_of": "Tool {i} / 04",
+        "icon_alt": "{n} app icon", "tools_of": "Tool {i} / 05", "tool_label": "Tool {i} · {l}",
         "why": "Why {n}", "features": "Features", "features_h": "What {n} does.",
-        "principles_label": "Shared by all four tools",
+        "principles_label": "Shared by all five tools",
         "principles_h": "Built like our apps.",
         "spec_label": "Fact sheet", "spec_h": "{n} at a glance.",
-        "team_label": "The rope team", "team_h": "Four tools, one route.",
-        "team_p": "Trail plans, Scout checks, Vista designs the screenshots, Beacon takes the app to the store. Each tool works on its own; together they cover the way from the first ticket to a finished store listing.",
+        "team_label": "The rope team", "team_h": "Five tools, one route.",
+        "team_p": "Trail plans, Crest draws the symbols, Scout checks, Vista designs the screenshots, Beacon takes the app to the store. Each tool works on its own; together they cover the way from the first ticket to a finished store listing.",
         "here": "You are here",
         "cta_label": "Interest",
         "copy": "Copy", "copied": "Copied",
+        "store_btn": "Free on the App Store", "store_alt": "Feedback or questions to",
         "mail_cta": "Send me a quick email", "mail_alt": "or write directly to",
         "back": "Need an app rather than a tool? <a href=\"/en/#contact\">Visit the app studio</a>",
         "legal_label": "Legal", "imprint": "Imprint", "privacy": "Privacy",
@@ -66,7 +69,7 @@ UI = {
         "principles": [
             ("Local first", "Your data lives on your devices. No Alpine Swift account and no server of ours in between."),
             ("Native to Apple", "Built with Swift and SwiftUI, with light and dark mode and the interaction patterns you know from Apple."),
-            ("Assistants welcome", "Every tool ships a local MCP interface. AI assistants may read, check and suggest."),
+            ("Assistants welcome", "Local MCP interfaces let AI assistants read, check and suggest. They get no further access."),
             ("You decide", "Nothing is applied, published or submitted unless you confirmed it yourself. No silent automation."),
         ],
     },
@@ -79,7 +82,7 @@ P = {
         "de": {
             "title": "Trail · Projektmanagement für Indie-Entwickler · Alpine Swift",
             "desc": "Trail ist natives, lokales Projektmanagement für iPhone, iPad und Mac: Aufgaben, Meilensteine, Notizen und Dateien an einem Ort, synchronisiert über deine eigene iCloud. Ein Werkzeug von Alpine Swift.",
-            "label": "Werkzeug 01 · Planen",
+            "label": "Planen",
             "tagline": "Die Route für deine <em>App-Projekte.</em>",
             "lede": "Trail ist Projektmanagement für Indie-Entwickler: Aufgaben, Meilensteine, Notizen und Dateien an einem Ort, nativ auf iPhone, iPad und Mac. Deine Daten liegen auf deinen Geräten und gleichen sich über deine eigene iCloud ab.",
             "status": ("live", "Intern im Einsatz"),
@@ -116,7 +119,7 @@ P = {
         "en": {
             "title": "Trail · Project management for indie developers · Alpine Swift",
             "desc": "Trail is native, local-first project management for iPhone, iPad and Mac: tasks, milestones, notes and files in one place, synced through your own iCloud. A tool by Alpine Swift.",
-            "label": "Tool 01 · Plan",
+            "label": "Plan",
             "tagline": "The route for your <em>app projects.</em>",
             "lede": "Trail is project management for indie developers: tasks, milestones, notes and files in one place, native on iPhone, iPad and Mac. Your data stays on your devices and syncs through your own iCloud.",
             "status": ("live", "In use in-house"),
@@ -151,13 +154,101 @@ P = {
             "subject": "Interested in Trail",
         },
     },
+    "crest": {
+        "rot": 45,
+        "path": "M410 -10 C 360 40, 385 95, 322 112 S 270 150, 282 176",
+        # Set to the App Store URL once the listing is public (Apple ID 6841911240):
+        # the primary buttons then link to the store instead of the mail.
+        "store": None,
+        "shot": ("/assets/img/projects/crest-editor.webp", 1600, 1043),
+        "de": {
+            "title": "Crest · Eigene SF Symbols gestalten, kostenlos für Mac, iPhone und iPad · Alpine Swift",
+            "desc": "Crest ist ein kostenloses Studio für eigene Symbole in Apple-Apps: SVG, PDF oder Rasterbild importieren, Geometrie ausrichten und als Symbol-SVG oder Xcode-Symbolset exportieren. Lokal und offline auf Mac, iPhone und iPad. Eine App von Alpine Swift.",
+            "label": "Symbole",
+            "tagline": "Eigene Symbole, <em>die zu SF Symbols passen.</em>",
+            "lede": "Crest macht aus deinen Grafiken eigene Symbole für Apple-Apps. Importiere eine SVG, eine Vektor-PDF oder ein Rasterbild, richte Größe, Grundlinie und Seitenabstände aus und exportiere das Ergebnis als Symbol-SVG oder fertiges Xcode-Symbolset. Kostenlos, offline und ohne Konto, auf Mac, iPhone und iPad.",
+            "status": ("live", "Kostenlos · erscheint bald"),
+            "platforms": ["Mac", "iPhone", "iPad", "Xcode"],
+            "corner": "Etappe 2 · Native App",
+            "meta": "Zeichnen · Etappe 2",
+            "short": "Eigene Symbole für Xcode gestalten. Kostenlos.",
+            "cta_btn": "Bescheid bekommen",
+            "shot_alt": "Crest auf dem Mac: das Crest-Logo als Symbol auf der Leinwand, mit Grundlinie, Rahmen und den Reglern für Größe, Position und Seitenabstände",
+            "why_h": "Ein eigenes Symbol sollte keinen Nachmittag kosten.",
+            "why_p": "SF Symbols decken viel ab, aber nicht alles. Fehlt ein Symbol, beginnt das Gefummel: Vorlage exportieren, Pfade im Grafikprogramm nachbauen, Ränder schätzen und hoffen, dass Xcode die Datei annimmt. Crest ist entstanden, als ich für meine eigenen Apps wieder einmal genau das tun musste.",
+            "why": [
+                ("Von der Grafik zum Symbol", "SVG mit gefüllten Pfaden, Vektor-PDF oder Rasterbild: Crest übernimmt die Pfade oder vektorisiert das Bild für dich."),
+                ("Passt neben SF Symbols", "Mit einer Vorlage aus der SF-Symbols-App prüft Crest dein Symbol gegen Apples Vorgaben, bevor du exportierst."),
+                ("Lokal und kostenlos", "Bearbeitung und Export funktionieren offline. Kein Konto, kein Abo, und deine Grafiken bleiben auf deinem Gerät."),
+            ],
+            "features": [
+                ("Importieren und vektorisieren", "SVG-Dateien, Vektor-PDFs, eingefügter SVG-Text oder Bilder aus Fotos. Bei Rastergrafiken stellst du Schwellwert und Mindestgröße ein, Crest zeichnet die Pfade nach."),
+                ("Geometrie im Griff", "Größe, optische Zentrierung, Grundlinie, Seitenabstände, Drehung und Spiegeln. Einzelne Pfade auswählen und Original und Symbol direkt vergleichen."),
+                ("Vorlage aus SF Symbols", "Eine aus SF Symbols exportierte Vorlage anhängen, die Prüfung ansehen und die Symbol-SVG schreiben. Für geeignete Formen erzeugt Crest auch Strichstärken für ein variables Symbol."),
+                ("Direkt nach Xcode", "Export als fertiges Symbolset für den Asset-Katalog, auf dem Mac auf Wunsch direkt in einen vorhandenen .xcassets-Ordner. Dazu Beispielcode für SwiftUI, UIKit und AppKit."),
+                ("Vorschau, SVG und Pakete", "PNG-Vorschauen in Größe, Strichstärke und Hintergrund deiner Wahl, eine Standard-SVG und ZIP-Pakete mit allem, was zum Symbol gehört."),
+                ("Projekte, die mitreisen", "Portable .crest-Projekte mit Originalgrafik, Vorlage und Bearbeitungen: auf dem Mac begonnen, auf dem iPad weitergemacht. Ungesicherte Änderungen stellt Crest beim nächsten Start wieder her."),
+            ],
+            "assist": "Wo verfügbar, schlägt Apples lokales Modell auf dem Gerät jeweils eine Geometrie-Änderung vor, die du prüfst, bevor sie gilt. Für Entwickler entsteht außerdem <code>crest-mcp</code>: ein separater lokaler Adapter, mit dem Codex oder Claude Code Symbole in einem eigenen Ordner prüfen, umwandeln und exportieren. Die App aus dem Store braucht ihn nicht.",
+            "spec": [
+                ("Plattformen", "Mac ab macOS 14, iPhone und iPad ab iOS 17", "Auf dem iPad mit Inspektor neben der Leinwand, VoiceOver-Unterstützung und Tastaturkürzeln."),
+                ("Import", "SVG mit gefüllten Pfaden, Vektor-PDF, Rasterbilder und Fotos", "Rastergrafiken werden lokal vektorisiert."),
+                ("Export", "Symbol-SVG (statisch und variabel), Xcode-Symbolset, Standard-SVG, PNG und ZIP", "Portable Projekte im .crest-Format für Mac, iPhone und iPad"),
+                ("Preis und Daten", "Kostenlos, ohne Konto, Bearbeitung und Export offline", "Deine Grafiken bleiben auf deinem Gerät."),
+                ("Stand", "Erscheint als erste Alpine-Swift-App im App Store", "Die Veröffentlichung für Mac, iPhone und iPad wird gerade vorbereitet."),
+            ],
+            "cta_h": "Crest erscheint bald. Kostenlos.",
+            "cta_p": "Schreib mir kurz, wofür du eigene Symbole brauchst. Sobald Crest im App Store ist, schicke ich dir den Link. Kein Newsletter, nur eine Mail.",
+            "subject": "Interesse an Crest",
+        },
+        "en": {
+            "title": "Crest · Design custom SF Symbols, free for Mac, iPhone and iPad · Alpine Swift",
+            "desc": "Crest is a free studio for custom symbols in Apple apps: import an SVG, PDF or raster image, align the geometry and export a symbol SVG or an Xcode Symbol Image Set. Local and offline on Mac, iPhone and iPad. An app by Alpine Swift.",
+            "label": "Symbols",
+            "tagline": "Custom symbols <em>that sit right next to SF Symbols.</em>",
+            "lede": "Crest turns your artwork into custom symbols for Apple apps. Import an SVG, a vector PDF or a raster image, adjust size, baseline and side bearings, and export a symbol SVG or a ready-to-use Xcode Symbol Image Set. Free, offline and with no account, on Mac, iPhone and iPad.",
+            "status": ("live", "Free · coming soon"),
+            "platforms": ["Mac", "iPhone", "iPad", "Xcode"],
+            "corner": "Stage 2 · Native app",
+            "meta": "Draw · stage 2",
+            "short": "Design custom symbols for Xcode. Free.",
+            "cta_btn": "Get notified",
+            "shot_alt": "Crest on the Mac: the Crest logo as a symbol on the canvas, with baseline, bounds and sliders for size, position and side bearings",
+            "why_h": "A custom symbol shouldn't cost you an afternoon.",
+            "why_p": "SF Symbols covers a lot, but not everything. When a symbol is missing, the fiddling starts: export a template, redraw paths in a design tool, guess the margins and hope Xcode accepts the file. Crest came about when I had to do exactly that for my own apps once again.",
+            "why": [
+                ("From artwork to symbol", "Filled SVG, vector PDF or raster image: Crest takes over the paths or traces the image for you."),
+                ("Sits next to SF Symbols", "With a template from the SF Symbols app, Crest checks your symbol against Apple's specs before you export."),
+                ("Local and free", "Editing and exports work offline. No account, no subscription, and your artwork stays on your device."),
+            ],
+            "features": [
+                ("Import and trace", "SVG files, vector PDFs, pasted SVG text or images from Photos. For raster artwork you set the threshold and minimum size, and Crest traces the paths."),
+                ("Geometry under control", "Size, optical centering, baseline, side bearings, rotation and mirroring. Select single paths and compare original and symbol side by side."),
+                ("Template from SF Symbols", "Attach a template exported from SF Symbols, review the validation and write the symbol SVG. For eligible shapes, Crest also generates weights for a variable symbol."),
+                ("Straight to Xcode", "Export a ready Symbol Image Set for your asset catalog, and on the Mac straight into an existing .xcassets folder if you like. Plus sample code for SwiftUI, UIKit and AppKit."),
+                ("Previews, SVG and packages", "PNG previews at the size, weight and background you choose, a standard SVG and ZIP packages with everything that belongs to the symbol."),
+                ("Projects that travel", "Portable .crest projects with the original artwork, template and edits: start on the Mac, continue on the iPad. Crest restores unsaved changes the next time it opens."),
+            ],
+            "assist": "Where available, Apple's on-device model suggests one geometry edit at a time, which you review before it applies. For developers, <code>crest-mcp</code> is on the way: a separate local adapter that lets Codex or Claude Code validate, convert and export symbols in a dedicated folder. The App Store app does not need it.",
+            "spec": [
+                ("Platforms", "Mac on macOS 14 or later, iPhone and iPad on iOS 17 or later", "On the iPad with the inspector beside the canvas, VoiceOver support and keyboard shortcuts."),
+                ("Import", "Filled SVG, vector PDF, raster images and photos", "Raster artwork is traced locally."),
+                ("Export", "Symbol SVG (static and variable), Xcode Symbol Image Set, standard SVG, PNG and ZIP", "Portable projects in the .crest format for Mac, iPhone and iPad"),
+                ("Price and data", "Free, no account, editing and exports offline", "Your artwork stays on your device."),
+                ("Status", "Coming as the first Alpine Swift app on the App Store", "The release for Mac, iPhone and iPad is being prepared."),
+            ],
+            "cta_h": "Crest is coming soon. For free.",
+            "cta_p": "Drop me a line about what you need custom symbols for. As soon as Crest is on the App Store, I will send you the link. No newsletter, just one email.",
+            "subject": "Interested in Crest",
+        },
+    },
     "scout": {
         "rot": 90,
         "path": "M410 410 C 360 380, 370 330, 310 320 S 260 290, 272 250",
         "de": {
             "title": "Scout · Qualitätsprüfung für Swift-Projekte · Alpine Swift",
             "desc": "Scout prüft Swift- und SwiftUI-Projekte vor dem Release: SwiftLint, Build, Tests und Coverage in einem Lauf, lokal auf dem Mac, mit Verlauf und Berichten. Ein Werkzeug von Alpine Swift.",
-            "label": "Werkzeug 02 · Prüfen",
+            "label": "Prüfen",
             "tagline": "Der Qualitätscheck <em>vor jedem Release.</em>",
             "lede": "Scout prüft deine Swift- und SwiftUI-Projekte, bevor sie in den Store gehen: Lint-Regeln, Build, Tests und Coverage in einem Lauf, lokal auf deinem Mac. Am Ende steht ein Bericht, der zeigt, was besser geworden ist und was noch fehlt.",
             "status": ("live", "Intern im Einsatz"),
@@ -194,7 +285,7 @@ P = {
         "en": {
             "title": "Scout · Quality checks for Swift projects · Alpine Swift",
             "desc": "Scout checks Swift and SwiftUI projects before release: SwiftLint, build, tests and coverage in one run, locally on the Mac, with history and reports. A tool by Alpine Swift.",
-            "label": "Tool 02 · Check",
+            "label": "Check",
             "tagline": "The quality check <em>before every release.</em>",
             "lede": "Scout checks your Swift and SwiftUI projects before they go to the store: lint rules, build, tests and coverage in one run, locally on your Mac. You end up with a report that shows what got better and what is still missing.",
             "status": ("live", "In use in-house"),
@@ -235,7 +326,7 @@ P = {
         "de": {
             "title": "Vista · App-Store-Screenshots und Marketingvideos für Indie-Entwickler · Alpine Swift",
             "desc": "Vista ist ein natives Screenshot-Studio für den Mac, dazu kommen schlankere Apps für iPhone und iPad: gestaltete App-Store-Bilder und kurze Videos aus deinen App-Screenshots, in allen Sprachen und Formaten, lokal gerendert und auf Wunsch direkt zu App Store Connect hochgeladen. Ein Werkzeug von Alpine Swift.",
-            "label": "Werkzeug 03 · Gestalten",
+            "label": "Gestalten",
             "tagline": "Store-Screenshots, <em>die deine App zeigen.</em>",
             "lede": "Vista macht aus rohen App-Screenshots fertige Bildserien für den App Store: mit Headlines, Geräteansichten, Hintergründen und Panoramen, in jeder Sprache und jedem Format. Nativ auf dem Mac, gerendert ohne Web-Runtime und auf Wunsch direkt zu App Store Connect hochgeladen. Für unterwegs entstehen schlankere Ausgaben für iPhone und iPad, die dieselben Projekte öffnen.",
             "status": ("dev", "In Entwicklung"),
@@ -272,7 +363,7 @@ P = {
         "en": {
             "title": "Vista · App Store screenshots and marketing videos for indie developers · Alpine Swift",
             "desc": "Vista is a native screenshot studio for the Mac, joined by leaner apps for iPhone and iPad: designed App Store images and short videos from your app screenshots, in every language and format, rendered locally and uploaded straight to App Store Connect if you like. A tool by Alpine Swift.",
-            "label": "Tool 03 · Design",
+            "label": "Design",
             "tagline": "Store screenshots <em>that show your app.</em>",
             "lede": "Vista turns raw app screenshots into finished image series for the App Store: with headlines, device frames, backgrounds and panoramas, in every language and format. Native on the Mac, rendered without a web runtime and uploaded straight to App Store Connect if you like. For work on the go, leaner versions for iPhone and iPad are on the way and open the same projects.",
             "status": ("dev", "In development"),
@@ -313,7 +404,7 @@ P = {
         "de": {
             "title": "Beacon · App-Store-Metadaten und ASO für Indie-Entwickler · Alpine Swift",
             "desc": "Beacon ist ein nativer Arbeitsplatz für deinen App-Store-Auftritt: Texte, Keywords, Screenshots, Releases und Bewertungen an einem Ort, verbunden mit App Store Connect. Ein Werkzeug von Alpine Swift.",
-            "label": "Werkzeug 04 · Veröffentlichen",
+            "label": "Veröffentlichen",
             "tagline": "Dein App-Store-Auftritt <em>an einem Ort.</em>",
             "lede": "Beacon ist ein Arbeitsplatz für alles, was im App Store sichtbar ist: Texte, Keywords, Screenshots, Versionen und Bewertungen. Nativ auf dem Mac, dazu iPhone und iPad, verbunden mit App Store Connect über deinen eigenen Zugang.",
             "status": ("dev", "In Entwicklung"),
@@ -350,7 +441,7 @@ P = {
         "en": {
             "title": "Beacon · App Store metadata and ASO for indie developers · Alpine Swift",
             "desc": "Beacon is a native workspace for your App Store presence: copy, keywords, screenshots, releases and reviews in one place, connected to App Store Connect. A tool by Alpine Swift.",
-            "label": "Tool 04 · Publish",
+            "label": "Publish",
             "tagline": "Your App Store presence <em>in one place.</em>",
             "lede": "Beacon is a workspace for everything people see in the App Store: copy, keywords, screenshots, versions and reviews. Native on the Mac, plus iPhone and iPad, connected to App Store Connect through your own access.",
             "status": ("dev", "In development"),
@@ -415,6 +506,27 @@ def page(slug, lang):
     mailto = f"mailto:{MAIL}?subject=" + c["subject"].replace(" ", "%20")
     nav_tools = "\n".join(
         f'      <a href="{url(lang, s)}"' + (' aria-current="page"' if s == slug else '') + f'>{NAMES[s]}</a>' for s in ORDER)
+    store = P[slug].get("store")
+    if store:
+        cta_href, cta_txt = store, u["store_btn"]
+    else:
+        cta_href, cta_txt = f'#{u["cid"]}', c.get("cta_btn", u["interest"])
+    shot = ""
+    if P[slug].get("shot"):
+        src, sw, sh = P[slug]["shot"]
+        shot = f"""
+  <section class="p-shot" aria-label="{c["shot_alt"].split(":")[0]}">
+    <div class="wrap">
+      <figure><img src="{src}" width="{sw}" height="{sh}" alt="{c["shot_alt"]}" decoding="async"></figure>
+    </div>
+  </section>
+"""
+    if store:
+        cta_block = (f'<a class="btn primary mail-cta" href="{store}">{u["store_btn"]}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>\n'
+                     f'          <p class="mail-alt">{u["store_alt"]} <span class="mail-addr">{MAIL}</span> <button class="copy" type="button" data-copy="{MAIL}" data-done="{u["copied"]}"><span>{u["copy"]}</span></button></p>')
+    else:
+        cta_block = (f'<a class="btn primary mail-cta" href="{mailto}">{u["mail_cta"]}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>\n'
+                     f'          <p class="mail-alt">{u["mail_alt"]} <span class="mail-addr">{MAIL}</span> <button class="copy" type="button" data-copy="{MAIL}" data-done="{u["copied"]}"><span>{u["copy"]}</span></button></p>')
     status_cls, status_txt = c["status"]
     chips = "".join(f"<span>{p}</span>" for p in c["platforms"])
     why = "\n".join(f'        <article>\n          <h3>{h}</h3>\n          <p>{p}</p>\n        </article>' for h, p in c["why"])
@@ -477,7 +589,7 @@ def page(slug, lang):
       <a href="{u["home"]}">{u["studio"]}</a>
 {nav_tools}
       <a class="lang" href="{other_url}" {other_attr}>{u["other_label"]}</a>
-      <a class="btn primary" href="#{u["cid"]}">{u["interest"]}</a>
+      <a class="btn primary" href="{cta_href}">{cta_txt}</a>
     </nav>
     <button class="theme-btn" type="button" data-theme-toggle data-mode="auto" aria-label="{u["theme_label"]}">{THEME_ICON}</button>
   </div>
@@ -487,13 +599,13 @@ def page(slug, lang):
   <section class="p-hero" aria-labelledby="p-title">
     <div class="wrap">
       <div class="p-hero-text">
-        <p class="label"><b>Alpine Swift</b> · {c["label"]}</p>
+        <p class="label"><b>Alpine Swift</b> · {u["tool_label"].format(i=f"0{idx}", l=c["label"])}</p>
         <h1 id="p-title">{n}</h1>
         <p class="tagline">{c["tagline"]}</p>
         <p class="lede">{c["lede"]}</p>
         <div class="p-badges"><p class="status {status_cls}">{status_txt}</p><div class="chips">{chips}</div></div>
         <div class="hero-ctas">
-          <a class="btn primary" href="#{u["cid"]}">{u["interest"]}</a>
+          <a class="btn primary" href="{cta_href}">{cta_txt}</a>
           <a class="btn" href="#{u["fid"]}">{u["features"]}</a>
         </div>
       </div>
@@ -515,7 +627,7 @@ def page(slug, lang):
       </div>
     </div>
   </section>
-
+{shot}
   <section class="section" aria-labelledby="why-title">
     <div class="wrap">
       <div class="sec-head">
@@ -586,8 +698,7 @@ def page(slug, lang):
         <h2 id="cta-title">{c["cta_h"]}</h2>
         <p>{c["cta_p"]}</p>
         <div class="mail">
-          <a class="btn primary mail-cta" href="{mailto}">{u["mail_cta"]}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
-          <p class="mail-alt">{u["mail_alt"]} <span class="mail-addr">{MAIL}</span> <button class="copy" type="button" data-copy="{MAIL}" data-done="{u["copied"]}"><span>{u["copy"]}</span></button></p>
+          {cta_block}
         </div>
         <p class="back">{u["back"]}</p>
       </div>
