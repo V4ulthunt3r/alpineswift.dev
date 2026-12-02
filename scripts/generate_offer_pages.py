@@ -43,7 +43,7 @@ UI = {
         "hint": "Der Button öffnet eine Mail mit drei kurzen Fragen. Ein paar Sätze reichen.",
         "back": "Lieber erst die Arbeit sehen? <a href=\"/#projekte\">Zu den Projekten</a>",
         "proof_link": "/#projekte", "proof_more": "Ansehen",
-        "legal_label": "Rechtliches", "imprint": "Impressum", "privacy": "Datenschutz",
+        "legal_label": "Rechtliches", "imprint": "Impressum", "privacy": "Datenschutz", "privacy_url": "/datenschutz.html",
         "greeting": "Hallo Peter,", "bye": "Viele Grüße",
     },
     "en": {
@@ -61,7 +61,7 @@ UI = {
         "hint": "The button opens an email with three short questions. A few sentences are enough.",
         "back": "Want to see the work first? <a href=\"/en/#projects\">See projects</a>",
         "proof_link": "/en/#projects", "proof_more": "View",
-        "legal_label": "Legal", "imprint": "Imprint", "privacy": "Privacy",
+        "legal_label": "Legal", "imprint": "Imprint", "privacy": "Privacy", "privacy_url": "/en/privacy/",
         "greeting": "Hi Peter,", "bye": "Best regards",
     },
 }
@@ -424,7 +424,7 @@ def page(key, lang):
         "provider": {"@id": SITE + "/#studio"}, "areaServed": ["DE", "AT", "CH"], "availableLanguage": ["de", "en"],
     }, ensure_ascii=False)
     other_attr = f'hreflang="{other}" lang="{other}"'
-    legal = f'<a href="/impressum.html">{u["imprint"]}</a>\n      <a href="/datenschutz.html">{u["privacy"]}</a>'
+    legal = f'<a href="/impressum.html">{u["imprint"]}</a>\n      <a href="{u["privacy_url"]}">{u["privacy"]}</a>'
 
     return f"""<!doctype html>
 <html lang="{lang}">

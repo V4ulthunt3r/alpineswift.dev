@@ -37,7 +37,7 @@ UI = {
         "store_btn": "Kostenlos im App Store", "store_alt": "Feedback oder Fragen an",
         "mail_cta": "Per Mail Bescheid sagen", "mail_alt": "oder direkt an",
         "back": "Du brauchst eine App statt eines Werkzeugs? <a href=\"/#kontakt\">Zum App-Studio</a>",
-        "legal_label": "Rechtliches", "imprint": "Impressum", "privacy": "Datenschutz",
+        "legal_label": "Rechtliches", "imprint": "Impressum", "privacy": "Datenschutz", "privacy_url": "/datenschutz.html",
         "locale": "de_DE",
         "principles": [
             ("Lokal zuerst", "Deine Daten liegen auf deinen Geräten. Kein Konto bei Alpine Swift und kein eigener Server dazwischen."),
@@ -64,7 +64,7 @@ UI = {
         "store_btn": "Free on the App Store", "store_alt": "Feedback or questions to",
         "mail_cta": "Send me a quick email", "mail_alt": "or write directly to",
         "back": "Need an app rather than a tool? <a href=\"/en/#contact\">Visit the app studio</a>",
-        "legal_label": "Legal", "imprint": "Imprint", "privacy": "Privacy",
+        "legal_label": "Legal", "imprint": "Imprint", "privacy": "Privacy", "privacy_url": "/en/privacy/",
         "locale": "en_US",
         "principles": [
             ("Local first", "Your data lives on your devices. No Alpine Swift account and no server of ours in between."),
@@ -549,7 +549,7 @@ def page(slug, lang):
             team.append(f'        <a class="rt" href="{url(lang, s)}">\n          {inner}\n        </a>')
     team = "\n".join(team)
     rot = P[slug]["rot"]
-    legal = ('<a href="/impressum.html">' + u["imprint"] + '</a>\n      <a href="/datenschutz.html">' + u["privacy"] + '</a>')
+    legal = ('<a href="/impressum.html">' + u["imprint"] + '</a>\n      <a href="' + u["privacy_url"] + '">' + u["privacy"] + '</a>')
     if slug in PRIVACY:
         legal += f'\n      <a href="{privacy_url(lang, slug)}">{PRIVACY_UI[lang]["link"]}</a>'
     other_attr = f'hreflang="{other}" lang="{other}"'
@@ -783,7 +783,7 @@ PRIVACY = {
             "title": "Crest privacy policy · Alpine Swift",
             "h1": "Crest privacy policy",
             "body": """
-    <p>This policy covers the app “Symbols: Crest” (Crest for short) for Mac, iPhone and iPad. This website is covered by the <a class="textlink" href="/datenschutz.html" hreflang="de">website privacy policy</a> (in German).</p>
+    <p>This policy covers the app “Symbols: Crest” (Crest for short) for Mac, iPhone and iPad. This website is covered by the <a class="textlink" href="/en/privacy/">website privacy policy</a>.</p>
 
     <h2>Controller</h2>
     <p>Peter Hildel, Alpine Swift, Gustav-Adolf-Str. 19, 90513 Zirndorf, Germany. Email: info@alpineswift.dev</p>
@@ -875,7 +875,7 @@ def privacy_page(slug, lang):
     <nav aria-label="{u["legal_label"]}">
       <a href="{url(lang, slug)}">{pu["back"].format(n=NAMES[slug])}</a>
       <a href="/impressum.html">{u["imprint"]}</a>
-      <a href="/datenschutz.html">{pu["site"]}</a>
+      <a href="{u["privacy_url"]}">{pu["site"]}</a>
       <a href="{other_url}" hreflang="{other}" lang="{other}">{u["other_lang_name"]}</a>
     </nav>
   </div>
