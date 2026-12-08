@@ -157,9 +157,12 @@ P = {
     "crest": {
         "rot": 45,
         "path": "M410 -10 C 360 40, 385 95, 322 112 S 270 150, 282 176",
-        # Set to the App Store URL once the listing is public (Apple ID 6841911240):
-        # the primary buttons then link to the store instead of the mail.
-        "store": None,
+        # App Store listing (Apple ID 6841911240), per page language. When set, the
+        # primary buttons link to the store instead of the mail.
+        "store": {
+            "de": "https://apps.apple.com/de/app/crest-symbol-editor/id6841911240",
+            "en": "https://apps.apple.com/app/crest-symbol-editor/id6841911240",
+        },
         "shot": ("/assets/img/projects/crest-editor.webp", 1600, 1043),
         "de": {
             "title": "Crest · Eigene SF Symbols gestalten, kostenlos für Mac, iPhone und iPad · Alpine Swift",
@@ -167,12 +170,11 @@ P = {
             "label": "Symbole",
             "tagline": "Eigene Symbole, <em>die zu SF Symbols passen.</em>",
             "lede": "Crest macht aus deinen Grafiken eigene Symbole für Apple-Apps. Importiere eine SVG, eine Vektor-PDF oder ein Rasterbild, richte Größe, Grundlinie und Seitenabstände aus und exportiere das Ergebnis als Symbol-SVG oder fertiges Xcode-Symbolset. Kostenlos, offline und ohne Konto, auf Mac, iPhone und iPad.",
-            "status": ("live", "Kostenlos · erscheint bald"),
+            "status": ("live", "Kostenlos im App Store"),
             "platforms": ["Mac", "iPhone", "iPad", "Xcode"],
             "corner": "Etappe 2 · Native App",
             "meta": "Zeichnen · Etappe 2",
             "short": "Eigene Symbole für Xcode gestalten. Kostenlos.",
-            "cta_btn": "Bescheid bekommen",
             "shot_alt": "Crest auf dem Mac: das Crest-Logo als Symbol auf der Leinwand, mit Grundlinie, Rahmen und den Reglern für Größe, Position und Seitenabstände",
             "why_h": "Ein eigenes Symbol sollte keinen Nachmittag kosten.",
             "why_p": "SF Symbols decken viel ab, aber nicht alles. Fehlt ein Symbol, beginnt das Gefummel: Vorlage exportieren, Pfade im Grafikprogramm nachbauen, Ränder schätzen und hoffen, dass Xcode die Datei annimmt. Crest ist entstanden, als ich für meine eigenen Apps wieder einmal genau das tun musste.",
@@ -196,11 +198,11 @@ P = {
                 ("Export", "Symbol-SVG (statisch und variabel), Xcode-Symbolset, Standard-SVG, PNG und ZIP", "Portable Projekte im .crest-Format für Mac, iPhone und iPad"),
                 ("Preis und Daten", "Kostenlos, ohne Konto, Bearbeitung und Export offline", "Deine Grafiken bleiben auf deinem Gerät."),
                 ("Anbindungen", "Xcode-Asset-Kataloge und SF-Symbols-Vorlagen", "Lokale KI-Assistenten über MCP (Mac)"),
-                ("Stand", "Erscheint als erste Alpine-Swift-App im App Store", "Die Veröffentlichung für Mac, iPhone und iPad wird gerade vorbereitet."),
+                ("Stand", "Kostenlos im App Store für Mac, iPhone und iPad", "Die erste Alpine-Swift-App im App Store."),
             ],
-            "cta_h": "Crest erscheint bald. Kostenlos.",
-            "cta_p": "Schreib mir kurz, wofür du eigene Symbole brauchst. Sobald Crest im App Store ist, schicke ich dir den Link. Kein Newsletter, nur eine Mail.",
-            "subject": "Interesse an Crest",
+            "cta_h": "Crest ist da. Kostenlos.",
+            "cta_p": "Lade Crest kostenlos aus dem App Store, für Mac, iPhone und iPad. Fehlt dir etwas oder hakt es irgendwo, schreib mir. Jede Rückmeldung landet direkt bei mir.",
+            "subject": "Feedback zu Crest",
         },
         "en": {
             "title": "Crest · Design custom SF Symbols, free for Mac, iPhone and iPad · Alpine Swift",
@@ -208,12 +210,11 @@ P = {
             "label": "Symbols",
             "tagline": "Custom symbols <em>that sit right next to SF Symbols.</em>",
             "lede": "Crest turns your artwork into custom symbols for Apple apps. Import an SVG, a vector PDF or a raster image, adjust size, baseline and side bearings, and export a symbol SVG or a ready-to-use Xcode Symbol Image Set. Free, offline and with no account, on Mac, iPhone and iPad.",
-            "status": ("live", "Free · coming soon"),
+            "status": ("live", "Free on the App Store"),
             "platforms": ["Mac", "iPhone", "iPad", "Xcode"],
             "corner": "Stage 2 · Native app",
             "meta": "Draw · stage 2",
             "short": "Design custom symbols for Xcode. Free.",
-            "cta_btn": "Get notified",
             "shot_alt": "Crest on the Mac: the Crest logo as a symbol on the canvas, with baseline, bounds and sliders for size, position and side bearings",
             "why_h": "A custom symbol shouldn't cost you an afternoon.",
             "why_p": "SF Symbols covers a lot, but not everything. When a symbol is missing, the fiddling starts: export a template, redraw paths in a design tool, guess the margins and hope Xcode accepts the file. Crest came about when I had to do exactly that for my own apps once again.",
@@ -237,11 +238,11 @@ P = {
                 ("Export", "Symbol SVG (static and variable), Xcode Symbol Image Set, standard SVG, PNG and ZIP", "Portable projects in the .crest format for Mac, iPhone and iPad"),
                 ("Price and data", "Free, no account, editing and exports offline", "Your artwork stays on your device."),
                 ("Integrations", "Xcode asset catalogs and SF Symbols templates", "Local AI assistants via MCP (Mac)"),
-                ("Status", "Coming as the first Alpine Swift app on the App Store", "The release for Mac, iPhone and iPad is being prepared."),
+                ("Status", "Free on the App Store for Mac, iPhone and iPad", "The first Alpine Swift app on the App Store."),
             ],
-            "cta_h": "Crest is coming soon. For free.",
-            "cta_p": "Drop me a line about what you need custom symbols for. As soon as Crest is on the App Store, I will send you the link. No newsletter, just one email.",
-            "subject": "Interested in Crest",
+            "cta_h": "Crest is here. For free.",
+            "cta_p": "Get Crest for free from the App Store, for Mac, iPhone and iPad. If something is missing or not working, drop me a line. Every message comes straight to me.",
+            "subject": "Feedback on Crest",
         },
     },
     "scout": {
@@ -509,6 +510,8 @@ def page(slug, lang):
     nav_tools = "\n".join(
         f'      <a href="{url(lang, s)}"' + (' aria-current="page"' if s == slug else '') + f'>{NAMES[s]}</a>' for s in ORDER)
     store = P[slug].get("store")
+    if isinstance(store, dict):
+        store = store[lang]
     if store:
         cta_href, cta_txt = store, u["store_btn"]
     else:
@@ -741,7 +744,7 @@ PRIVACY = {
             "title": "Datenschutz für Crest · Alpine Swift",
             "h1": "Datenschutz für Crest",
             "body": """
-    <p>Diese Erklärung gilt für die App „Symbols: Crest“ (kurz Crest) für Mac, iPhone und iPad. Für diese Website gilt die <a class="textlink" href="/datenschutz.html">Datenschutzerklärung der Website</a>.</p>
+    <p>Diese Erklärung gilt für die App „Crest: Symbol-Editor“ (kurz Crest) für Mac, iPhone und iPad. Für diese Website gilt die <a class="textlink" href="/datenschutz.html">Datenschutzerklärung der Website</a>.</p>
 
     <h2>Verantwortlicher</h2>
     <p>Peter Hildel, Alpine Swift, Gustav-Adolf-Str. 19, 90513 Zirndorf, Deutschland. E-Mail: info@alpineswift.dev</p>
@@ -783,7 +786,7 @@ PRIVACY = {
             "title": "Crest privacy policy · Alpine Swift",
             "h1": "Crest privacy policy",
             "body": """
-    <p>This policy covers the app “Symbols: Crest” (Crest for short) for Mac, iPhone and iPad. This website is covered by the <a class="textlink" href="/en/privacy/">website privacy policy</a>.</p>
+    <p>This policy covers the app “Crest: Symbol Editor” (Crest for short) for Mac, iPhone and iPad. This website is covered by the <a class="textlink" href="/en/privacy/">website privacy policy</a>.</p>
 
     <h2>Controller</h2>
     <p>Peter Hildel, Alpine Swift, Gustav-Adolf-Str. 19, 90513 Zirndorf, Germany. Email: info@alpineswift.dev</p>
