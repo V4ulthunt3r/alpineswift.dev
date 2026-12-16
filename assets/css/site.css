@@ -651,6 +651,7 @@ a.rt:hover { border-color: var(--ink-2); transform: translateY(-2px); }
 .legal p, .legal li { color: var(--ink-2); }
 .legal p + p { margin-top: 10px; }
 .legal ul { padding-left: 1.2em; margin: 8px 0 0; }
+.legal ul + p { margin-top: 10px; }
 .lost h1 { margin-top: 16px; }
 .lost-links { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px !important; }
 

@@ -555,6 +555,8 @@ def page(slug, lang):
     legal = ('<a href="/impressum.html">' + u["imprint"] + '</a>\n      <a href="' + u["privacy_url"] + '">' + u["privacy"] + '</a>')
     if slug in PRIVACY:
         legal += f'\n      <a href="{privacy_url(lang, slug)}">{PRIVACY_UI[lang]["link"]}</a>'
+    if slug in SUPPORT:
+        legal += f'\n      <a href="{support_url(lang, slug)}">{SUPPORT_UI[lang]["link"]}</a>'
     other_attr = f'hreflang="{other}" lang="{other}"'
 
     return f"""<!doctype html>
@@ -825,6 +827,215 @@ PRIVACY = {
 """,
         },
     },
+    # Vista: checked against ~/IdeaProjects/macOS/ShotForgeMac at 0eda0d3 (Dec 2026).
+    # Network only on the Mac and only for optional features; the iPhone/iPad app has none.
+    "vista": {
+        "de": {
+            "title": "Datenschutz für Vista · Alpine Swift",
+            "h1": "Datenschutz für Vista",
+            "body": """
+    <p>Diese Erklärung gilt für die App „Store Screenshots: Vista“ (kurz Vista) für Mac, iPhone und iPad. Für diese Website gilt die <a class="textlink" href="/datenschutz.html">Datenschutzerklärung der Website</a>.</p>
+
+    <h2>Verantwortlicher</h2>
+    <p>Peter Hildel, Alpine Swift, Gustav-Adolf-Str. 19, 90513 Zirndorf, Deutschland. E-Mail: info@alpineswift.dev</p>
+
+    <h2>Kurz gesagt</h2>
+    <p>Vista erhebt keine personenbezogenen Daten für mich. Die App braucht kein Konto bei Alpine Swift, nutzt kein Tracking und keine Analyse- oder Werbedienste und schickt deine Screenshots und Projekte nicht an mich. Gestalten und Exportieren funktioniert offline.</p>
+    <p>Einige Funktionen auf dem Mac sind optional und verbinden sich mit Diensten, die du selbst auswählst: App Store Connect, GitHub, die Symbolsuche von Iconify und Webseiten, deren Adresse du eingibst. Diese Verbindungen laufen direkt von deinem Mac zum jeweiligen Dienst, nicht über einen Server von mir. Die App für iPhone und iPad stellt keine eigenen Internetverbindungen her.</p>
+
+    <h2>Deine Bilder und Projekte</h2>
+    <p>Vista öffnet nur Dateien, Fotos und Projekte, die du selbst auswählst. Auf iPhone und iPad übergibt die Fotoauswahl des Systems nur die gewählten Bilder, Vista bekommt keinen Zugriff auf deine ganze Mediathek. Projekte speicherst du dort, wo du sie ablegst. Wählst du dabei einen Cloud-Speicher wie iCloud Drive, liegt die Datei bei diesem Anbieter, und es gelten seine Bedingungen. Exporte landen ebenfalls dort, wo du sie speicherst.</p>
+    <p>Entwürfe, die Projektbibliothek, ein Protokoll deiner Uploads und Einstellungen wie Sprache und Erscheinungsbild speichert Vista nur lokal im Speicherbereich der App auf deinem Gerät.</p>
+
+    <h2>Simulator-Aufnahmen (nur Mac)</h2>
+    <p>Nimmst du Screenshots deiner App im Simulator auf, startet Vista dafür die Xcode-Werkzeuge auf deinem Mac. Gebaut, gestartet und aufgenommen wird nur, was du ausdrücklich freigibst. Die Aufnahmen bleiben auf deinem Mac.</p>
+
+    <h2>App Store Connect (nur Mac, optional)</h2>
+    <p>Für den Upload von Screenshots verbindest du Vista mit deinem eigenen API-Schlüssel von App Store Connect. Issuer-ID, Schlüssel-ID und privaten Schlüssel speichert Vista im Schlüsselbund deines Macs. Vista lädt damit die Liste deiner Apps und Versionen und überträgt die Screenshots, die du für den Upload auswählst, direkt an Apple. Zur App-Prüfung eingereicht wird nichts. Für App Store Connect gelten die Bedingungen und die <a class="textlink" href="https://www.apple.com/de/legal/privacy/" rel="noopener">Datenschutzrichtlinie von Apple</a>. Mit „Verbindung lokal entfernen“ löschst du den Schlüssel wieder aus dem Schlüsselbund.</p>
+
+    <h2>GitHub (nur Mac, optional)</h2>
+    <p>Verknüpfst du ein Projekt mit einem GitHub-Repository, meldest du dich über eine GitHub-App an, die du selbst einrichtest. Vista speichert den Zugang im Schlüsselbund deines Macs und liest damit nur Angaben wie Repositorys, Branches und Commits, ohne etwas zu ändern. Es gilt die <a class="textlink" href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">Datenschutzerklärung von GitHub</a>. Die Anmeldung entfernst du in Vista mit „Konto lokal trennen“, die Autorisierung selbst widerrufst du bei GitHub.</p>
+
+    <h2>KI-Studio (nur Mac)</h2>
+    <p>Das KI-Studio nutzt Apples Sprachmodell und die Texterkennung auf deinem Mac. Deine Screenshots, Texte und Projektangaben verlassen dafür dein Gerät nicht. Ein lokales Xcode-Projekt, das du zur Analyse auswählst, liest Vista nur, ohne es zu bauen oder Skripte auszuführen.</p>
+    <p>Als Grundlage kannst du zusätzlich einen Link angeben. Bei einem App-Store-Link fragt Vista die öffentlichen Angaben dieser App bei Apple ab, bei einem GitHub-Link die öffentlichen Angaben und Texte des Repositorys bei GitHub, bei einer Website-Adresse lädt Vista den Text dieser einen Seite. Dabei sieht der jeweilige Server, wie bei jedem Seitenaufruf, die IP-Adresse deines Macs.</p>
+    <p>Erstellst du einen Hintergrund mit Image Playground, bekommt Apple nur deine Beschreibung, keine Screenshots. Apple steuert diese Verarbeitung und kann dafür je nach System auch die eigene Cloud nutzen.</p>
+
+    <h2>Symbolsuche (nur Mac, optional)</h2>
+    <p>Suchst du in Vista nach Symbolen für deine Screens, gehen dein Suchbegriff und die gewählten Symbole an den Dienst Iconify (api.iconify.design). Iconify sieht dabei die IP-Adresse deines Macs, und es gelten seine Datenschutzbestimmungen. Ohne Suche findet keine Verbindung statt.</p>
+
+    <h2>KI-Assistenten über MCP (nur Mac)</h2>
+    <p>Gibst du ein gespeichertes Projekt unter „Ablage → Lokale Assistenten“ frei, öffnet Vista eine Verbindung, die nur auf deinem Mac erreichbar und mit einem Sitzungsschlüssel geschützt ist. Ein Assistent wie Codex oder Claude Code kann dann die Texte dieses Projekts lesen, prüfen und Änderungen vorschlagen. Vista selbst überträgt dabei nichts ins Internet, und übernommen wird nur, was du in Vista annimmst.</p>
+    <p>Der Assistent kann die Texte, Dateinamen und Layoutangaben aber an das KI-Modell seines Anbieters weitergeben. Dafür ist der jeweilige Anbieter verantwortlich, und es gelten seine Datenschutzbestimmungen. Gib deshalb nur Projekte frei, die der Assistent sehen darf. Die Freigabe endet, sobald du sie widerrufst.</p>
+
+    <h2>App Store und Absturzberichte</h2>
+    <p>Kauf, Download und Updates laufen über den App Store. Dafür ist Apple verantwortlich, es gilt die <a class="textlink" href="https://www.apple.com/de/legal/privacy/" rel="noopener">Datenschutzrichtlinie von Apple</a>.</p>
+    <p>Hast du in den Einstellungen deines Geräts zugestimmt, Analysedaten mit App-Entwicklern zu teilen, stellt Apple mir Absturzberichte und zusammengefasste Nutzungsstatistiken zur Verfügung. Diese Einwilligung erteilst und widerrufst du bei Apple, nicht in Vista.</p>
+
+    <h2>Feedback per E-Mail oder TestFlight</h2>
+    <p>Schreibst du mir eine E-Mail oder schickst du Feedback über TestFlight, verarbeite ich deine Angaben, um dein Anliegen zu beantworten und Vista zu verbessern (Art. 6 Abs. 1 lit. f DSGVO). Bei TestFlight gehören dazu auch die Angaben, die Apple mitschickt, etwa Gerätemodell und Systemversion, und Bildschirmfotos, die du anhängst. Ich lösche die Daten, sobald ich sie dafür nicht mehr brauche und keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
+
+    <h2>iCloud</h2>
+    <p>Die aktuelle Version von Vista synchronisiert keine Daten über iCloud. Nur wenn du ein Projekt selbst in iCloud Drive speicherst, liegt es dort. Kommt eine Synchronisierung hinzu, passe ich diese Erklärung an, bevor sie verfügbar wird.</p>
+
+    <h2>Deine Rechte</h2>
+    <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung deiner Daten, auf Datenübertragbarkeit sowie das Recht, einer Verarbeitung auf Grundlage berechtigter Interessen zu widersprechen. Da Vista selbst keine Daten über dich an mich überträgt, betrifft das vor allem E-Mails und Feedback. Wende dich dafür einfach an die oben genannte E-Mail-Adresse.</p>
+    <p>Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren. Zuständig ist das Bayerische Landesamt für Datenschutzaufsicht (BayLDA), Promenade 18, 91522 Ansbach.</p>
+""",
+        },
+        "en": {
+            "title": "Vista privacy policy · Alpine Swift",
+            "h1": "Vista privacy policy",
+            "body": """
+    <p>This policy covers the app “Store Screenshots: Vista” (Vista for short) for Mac, iPhone and iPad. This website is covered by the <a class="textlink" href="/en/privacy/">website privacy policy</a>.</p>
+
+    <h2>Controller</h2>
+    <p>Peter Hildel, Alpine Swift, Gustav-Adolf-Str. 19, 90513 Zirndorf, Germany. Email: info@alpineswift.dev</p>
+
+    <h2>In short</h2>
+    <p>Vista does not collect personal data for me. The app needs no Alpine Swift account, uses no tracking and no analytics or advertising services, and does not send your screenshots or projects to me. Designing and exporting work offline.</p>
+    <p>Some features on the Mac are optional and connect to services you choose yourself: App Store Connect, GitHub, Iconify’s symbol search and web pages whose address you enter. These connections run directly from your Mac to the respective service, not through a server of mine. The iPhone and iPad app makes no internet connections of its own.</p>
+
+    <h2>Your images and projects</h2>
+    <p>Vista only opens files, photos and projects that you choose yourself. On iPhone and iPad, the system photo picker hands over only the selected images; Vista gets no access to your whole library. You save projects wherever you put them. If you choose cloud storage such as iCloud Drive, the file is stored with that provider and its terms apply. Exports also go wherever you save them.</p>
+    <p>Drafts, the project library, a log of your uploads and settings such as language and appearance are stored only locally in the app’s own storage on your device.</p>
+
+    <h2>Simulator captures (Mac only)</h2>
+    <p>When you capture screenshots of your app in the Simulator, Vista runs the Xcode tools on your Mac. Only what you explicitly allow is built, launched and captured. The captures stay on your Mac.</p>
+
+    <h2>App Store Connect (Mac only, optional)</h2>
+    <p>To upload screenshots, you connect Vista with your own App Store Connect API key. Vista stores the issuer ID, key ID and private key in your Mac’s keychain. With it, Vista loads the list of your apps and versions and sends the screenshots you select for upload directly to Apple. Nothing is submitted for App Review. App Store Connect is covered by Apple’s terms and the <a class="textlink" href="https://www.apple.com/legal/privacy/" rel="noopener">Apple Privacy Policy</a>. “Remove local connection” deletes the key from the keychain again.</p>
+
+    <h2>GitHub (Mac only, optional)</h2>
+    <p>If you link a project to a GitHub repository, you sign in through a GitHub App that you set up yourself. Vista stores the access in your Mac’s keychain and uses it only to read details such as repositories, branches and commits, without changing anything. The <a class="textlink" href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub Privacy Statement</a> applies. You remove the sign-in in Vista with “Disconnect locally”; you revoke the authorization itself on GitHub.</p>
+
+    <h2>AI studio (Mac only)</h2>
+    <p>The AI studio uses Apple’s language model and text recognition on your Mac. Your screenshots, copy and project details do not leave your device for this. A local Xcode project that you choose for analysis is only read, never built, and no scripts are run.</p>
+    <p>You can also add a link as a starting point. For an App Store link, Vista requests that app’s public details from Apple; for a GitHub link, the repository’s public details and texts from GitHub; for a website address, Vista loads the text of that single page. As with any page request, the respective server sees your Mac’s IP address.</p>
+    <p>If you create a background with Image Playground, Apple receives only your description, no screenshots. Apple controls this processing and, depending on the system, may also use its own cloud for it.</p>
+
+    <h2>Symbol search (Mac only, optional)</h2>
+    <p>When you search for symbols for your screens in Vista, your search term and the symbols you pick go to the Iconify service (api.iconify.design). Iconify sees your Mac’s IP address, and its privacy policy applies. Without a search, no connection is made.</p>
+
+    <h2>AI assistants via MCP (Mac only)</h2>
+    <p>If you share a saved project under File → Local Assistants, Vista opens a connection that is only reachable on your Mac and protected by a session key. An assistant such as Codex or Claude Code can then read the copy of that project, check it and suggest changes. Vista itself sends nothing to the internet, and only what you accept in Vista is applied.</p>
+    <p>The assistant may, however, pass the copy, file names and layout details to its provider’s AI model. That provider is responsible for this, and its privacy policy applies. Only share projects that the assistant may see. Sharing ends as soon as you revoke it.</p>
+
+    <h2>App Store and crash reports</h2>
+    <p>Purchase, download and updates run through the App Store. Apple is responsible for this, and the <a class="textlink" href="https://www.apple.com/legal/privacy/" rel="noopener">Apple Privacy Policy</a> applies.</p>
+    <p>If you have agreed in your device settings to share analytics with app developers, Apple provides me with crash reports and aggregated usage statistics. You give and withdraw this consent with Apple, not in Vista.</p>
+
+    <h2>Feedback by email or TestFlight</h2>
+    <p>If you email me or send feedback through TestFlight, I process your details to answer you and to improve Vista (Art. 6(1)(f) GDPR). With TestFlight, this includes the information Apple sends along, such as device model and system version, and any screenshots you attach. I delete the data once I no longer need it for this and no statutory retention period applies.</p>
+
+    <h2>iCloud</h2>
+    <p>The current version of Vista does not sync any data through iCloud. A project is only stored in iCloud Drive if you save it there yourself. If syncing is added, I will update this policy before it becomes available.</p>
+
+    <h2>Your rights</h2>
+    <p>You have the right to access, rectify, erase and restrict the processing of your data, the right to data portability and the right to object to processing based on legitimate interests. As Vista itself does not send any data about you to me, this mainly concerns emails and feedback. Just write to the email address above.</p>
+    <p>You can also lodge a complaint with a data protection supervisory authority. The competent authority is the Bavarian State Office for Data Protection Supervision (BayLDA), Promenade 18, 91522 Ansbach, Germany.</p>
+""",
+        },
+    },
+}
+
+
+# App support pages (App Store needs a public support URL). Same layout as the privacy pages.
+# Never promise response times here; see the open sales facts.
+SUPPORT_SLUG = {"de": "support", "en": "support"}
+SUPPORT_UI = {
+    "de": {"link": "Support"},
+    "en": {"link": "Support"},
+}
+SUPPORT = {
+    "vista": {
+        "de": {
+            "title": "Support für Vista · Alpine Swift",
+            "h1": "Support für Vista",
+            "body": """
+    <p>Hier findest du Hilfe zu „Store Screenshots: Vista“ für Mac, iPhone und iPad. Hast du eine Frage, einen Fehler gefunden oder fehlt dir etwas, schreib mir an <a class="textlink" href="mailto:info@alpineswift.dev?subject=Support%20f%C3%BCr%20Vista">info@alpineswift.dev</a>. Jede Nachricht landet direkt bei mir, Peter Hildel.</p>
+    <p><a class="btn primary" href="mailto:info@alpineswift.dev?subject=Support%20f%C3%BCr%20Vista">E-Mail an den Support</a></p>
+
+    <h2>Was in deine Nachricht gehört</h2>
+    <ul>
+      <li>Gerät und Systemversion, etwa „MacBook Air, macOS 26.1“ oder „iPad Pro, iPadOS 26“</li>
+      <li>Die Version von Vista, auf dem Mac unter „Vista → Über Vista“</li>
+      <li>Was du getan hast, was du erwartet hast und was stattdessen passiert ist</li>
+      <li>Wenn möglich ein Bildschirmfoto oder eine kurze Bildschirmaufnahme</li>
+    </ul>
+    <p>Schick mir bitte nie deinen privaten API-Schlüssel (.p8) oder andere Zugangsdaten. Die brauche ich für keine Anfrage.</p>
+
+    <h2>Welche Geräte unterstützt Vista?</h2>
+    <p>Mac ab macOS 14 sowie iPhone und iPad ab iOS 17. Auf iPhone und iPad passt du Texte, Layout, Hintergründe und Sprachen an, prüfst die Serie und exportierst sie, im selben Projektformat wie auf dem Mac. KI-Studio, Videos, Simulator-Aufnahmen, der Upload zu App Store Connect und die Anbindung von Assistenten gibt es nur auf dem Mac.</p>
+
+    <h2>Warum ist das KI-Studio nicht verfügbar?</h2>
+    <p>Die KI-Vorschläge brauchen macOS 26 und einen Mac mit Apple Intelligence, das in den Systemeinstellungen eingeschaltet ist. Ohne Apple Intelligence funktionieren Import, Texterkennung, eigene Texte und der Editor trotzdem. Hintergründe mit Image Playground brauchen macOS 15.4 oder neuer.</p>
+
+    <h2>Wie öffne ich ein Projekt auf einem anderen Gerät?</h2>
+    <p>Ein Vista-Projekt ist eine Datei, die du wie andere Dokumente speicherst. Leg sie zum Beispiel in iCloud Drive ab, dann öffnest du sie auf Mac, iPhone und iPad. Vista selbst synchronisiert nichts im Hintergrund.</p>
+
+    <h2>Wie verbinde ich App Store Connect?</h2>
+    <ul>
+      <li>Leg in App Store Connect unter „Benutzer und Zugriff → Integrationen“ einen Team- oder individuellen API-Schlüssel an, der Zugriff auf die App hat und Screenshots bearbeiten darf.</li>
+      <li>Lade die .p8-Datei herunter. Apple bietet sie nur einmal zum Download an.</li>
+      <li>Trag in Vista auf dem Mac die Key-ID und bei einem Team-Schlüssel die Issuer-ID ein, wähl die .p8-Datei aus und verbinde.</li>
+    </ul>
+    <p>Ein Signierzertifikat (.cer oder .p12), die Team-ID oder die App-ID funktionieren an dieser Stelle nicht. Vista lädt nur Screenshots hoch und reicht nichts zur App-Prüfung ein.</p>
+
+    <h2>Wie verbinde ich GitHub?</h2>
+    <p>Vista liest Repositorys über eine GitHub-App, die du selbst anlegst. Aktiviere darin den Device Flow, gib „Metadata“ und „Contents“ lesend frei und installiere die App für die gewünschten Repositorys. In Vista trägst du dann nur die öffentliche Client-ID ein und bestätigst die Anmeldung auf GitHub.</p>
+
+    <h2>Wie binde ich einen KI-Assistenten an?</h2>
+    <p>Speichere das Projekt und gib es auf dem Mac unter „Ablage → Lokale Assistenten“ frei. Vista zeigt dir dort, wie du einen Assistenten wie Codex oder Claude Code verbindest. Änderungen gelten erst, wenn du sie in Vista annimmst.</p>
+
+    <h2>Datenschutz</h2>
+    <p>Was Vista mit deinen Daten macht und welche Dienste die optionalen Funktionen nutzen, steht in der <a class="textlink" href="/vista/datenschutz/">Datenschutzerklärung für Vista</a>.</p>
+""",
+        },
+        "en": {
+            "title": "Vista support · Alpine Swift",
+            "h1": "Vista support",
+            "body": """
+    <p>This is where you find help with “Store Screenshots: Vista” for Mac, iPhone and iPad. If you have a question, found a bug or miss something, write to me at <a class="textlink" href="mailto:info@alpineswift.dev?subject=Vista%20support">info@alpineswift.dev</a>. Every message comes straight to me, Peter Hildel.</p>
+    <p><a class="btn primary" href="mailto:info@alpineswift.dev?subject=Vista%20support">Email support</a></p>
+
+    <h2>What to include</h2>
+    <ul>
+      <li>Device and system version, such as “MacBook Air, macOS 26.1” or “iPad Pro, iPadOS 26”</li>
+      <li>Your version of Vista, on the Mac under “Vista → About Vista”</li>
+      <li>What you did, what you expected and what happened instead</li>
+      <li>If possible, a screenshot or a short screen recording</li>
+    </ul>
+    <p>Please never send me your private API key (.p8) or any other credentials. I don’t need them for any request.</p>
+
+    <h2>Which devices does Vista support?</h2>
+    <p>Mac on macOS 14 or later, and iPhone and iPad on iOS 17 or later. On iPhone and iPad you adjust copy, layout, backgrounds and languages, review the series and export it, in the same project format as on the Mac. The AI studio, videos, Simulator captures, App Store Connect upload and the assistant connection are Mac only.</p>
+
+    <h2>Why is the AI studio unavailable?</h2>
+    <p>AI suggestions need macOS 26 and a Mac with Apple Intelligence turned on in System Settings. Without Apple Intelligence, import, text recognition, your own copy and the editor still work. Backgrounds with Image Playground need macOS 15.4 or later.</p>
+
+    <h2>How do I open a project on another device?</h2>
+    <p>A Vista project is a file that you save like any other document. Put it in iCloud Drive, for example, and you can open it on Mac, iPhone and iPad. Vista itself does not sync anything in the background.</p>
+
+    <h2>How do I connect App Store Connect?</h2>
+    <ul>
+      <li>In App Store Connect, go to “Users and Access → Integrations” and create a team or individual API key that has access to the app and may edit screenshots.</li>
+      <li>Download the .p8 file. Apple offers it for download only once.</li>
+      <li>In Vista on the Mac, enter the key ID and, for a team key, the issuer ID, choose the .p8 file and connect.</li>
+    </ul>
+    <p>A signing certificate (.cer or .p12), the team ID or the app ID won’t work here. Vista only uploads screenshots and never submits anything for App Review.</p>
+
+    <h2>How do I connect GitHub?</h2>
+    <p>Vista reads repositories through a GitHub App that you create yourself. Enable the device flow in it, grant read access to “Metadata” and “Contents” and install the app for the repositories you want. In Vista you then enter only the public client ID and confirm the sign-in on GitHub.</p>
+
+    <h2>How do I connect an AI assistant?</h2>
+    <p>Save the project and share it on the Mac under File → Local Assistants. Vista shows you there how to connect an assistant such as Codex or Claude Code. Changes only apply once you accept them in Vista.</p>
+
+    <h2>Privacy</h2>
+    <p>What Vista does with your data and which services the optional features use is described in the <a class="textlink" href="/en/vista/privacy/">Vista privacy policy</a>.</p>
+""",
+        },
+    },
 }
 
 
@@ -832,13 +1043,32 @@ def privacy_url(lang, slug):
     return url(lang, slug) + PRIVACY_SLUG[lang] + "/"
 
 
+def support_url(lang, slug):
+    return url(lang, slug) + SUPPORT_SLUG[lang] + "/"
+
+
 def privacy_page(slug, lang):
+    return doc_page(slug, lang, PRIVACY[slug][lang], privacy_url)
+
+
+def support_page(slug, lang):
+    return doc_page(slug, lang, SUPPORT[slug][lang], support_url)
+
+
+def doc_page(slug, lang, c, url_of):
+    """A plain text page that belongs to an app (privacy policy, support)."""
     u = UI[lang]
     pu = PRIVACY_UI[lang]
-    c = PRIVACY[slug][lang]
     other = u["other"]
-    self_url = privacy_url(lang, slug)
-    other_url = privacy_url(other, slug)
+    self_url = url_of(lang, slug)
+    other_url = url_of(other, slug)
+    links = [(url(lang, slug), pu["back"].format(n=NAMES[slug]))]
+    if slug in SUPPORT and url_of is not support_url:
+        links.append((support_url(lang, slug), SUPPORT_UI[lang]["link"]))
+    if slug in PRIVACY and url_of is not privacy_url:
+        links.append((privacy_url(lang, slug), pu["link"]))
+    links += [("/impressum.html", u["imprint"]), (u["privacy_url"], pu["site"])]
+    footer_links = "\n".join(f'      <a href="{h}">{t}</a>' for h, t in links)
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -846,8 +1076,8 @@ def privacy_page(slug, lang):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{c["title"]}</title>
 <link rel="canonical" href="{SITE}{self_url}">
-<link rel="alternate" hreflang="de" href="{SITE}{privacy_url('de', slug)}">
-<link rel="alternate" hreflang="en" href="{SITE}{privacy_url('en', slug)}">
+<link rel="alternate" hreflang="de" href="{SITE}{url_of('de', slug)}">
+<link rel="alternate" hreflang="en" href="{SITE}{url_of('en', slug)}">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <script>try{{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 <link rel="stylesheet" href="/assets/css/site.css">
@@ -876,9 +1106,7 @@ def privacy_page(slug, lang):
   <div class="wrap">
     <span>© <span data-year>2026</span> Alpine Swift · Peter Hildel</span>
     <nav aria-label="{u["legal_label"]}">
-      <a href="{url(lang, slug)}">{pu["back"].format(n=NAMES[slug])}</a>
-      <a href="/impressum.html">{u["imprint"]}</a>
-      <a href="{u["privacy_url"]}">{pu["site"]}</a>
+{footer_links}
       <a href="{other_url}" hreflang="{other}" lang="{other}">{u["other_lang_name"]}</a>
     </nav>
   </div>
@@ -896,9 +1124,10 @@ for slug in ORDER:
         with open(out, "w", encoding="utf-8") as f:
             f.write(page(slug, lang))
         print("wrote", out)
-        if slug in PRIVACY:
-            out = os.path.join(ROOT, privacy_url(lang, slug).strip("/"), "index.html")
-            os.makedirs(os.path.dirname(out), exist_ok=True)
-            with open(out, "w", encoding="utf-8") as f:
-                f.write(privacy_page(slug, lang))
-            print("wrote", out)
+        for docs, url_of, render in ((PRIVACY, privacy_url, privacy_page), (SUPPORT, support_url, support_page)):
+            if slug in docs:
+                out = os.path.join(ROOT, url_of(lang, slug).strip("/"), "index.html")
+                os.makedirs(os.path.dirname(out), exist_ok=True)
+                with open(out, "w", encoding="utf-8") as f:
+                    f.write(render(slug, lang))
+                print("wrote", out)
