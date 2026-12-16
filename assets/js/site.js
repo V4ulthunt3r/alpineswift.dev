@@ -77,7 +77,6 @@
     const cs = getComputedStyle(document.documentElement);
     for (const k of ['paper', 'ink', 'contour', 'contour-index', 'ice', 'route', 'logo-facet', 'grid', 'zenith', 'sky', 'haze']) colors[k] = cs.getPropertyValue('--' + k).trim();
   }
-  readColors();
 
   /* ---------- Hero topo ---------- */
   const Topo = (() => {
@@ -141,7 +140,7 @@
       }
     }
     function draw() {
-      if (!W) return;
+      if (!W || !colors.paper) return;
       let max = -1, mi = 0;
       for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
         const k = j * cols + i, h = height(i * s / W, j * s / H);
@@ -313,7 +312,7 @@
       ctx.restore();
     }
     function draw() {
-      if (!W) return;
+      if (!W || !colors.paper) return;
       const g = ctx.createLinearGradient(0, 0, 0, H);
       g.addColorStop(0, colors.zenith); g.addColorStop(.55, colors.sky); g.addColorStop(.92, colors.haze);
       ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
@@ -416,12 +415,22 @@
   })();
 
   /* ---------- Render loop: only animate what is on screen ---------- */
-  const scenes = [Topo, Sky].filter(Boolean);  const visible = new Set();
+  const scenes = [Topo, Sky].filter(Boolean), visible = new Set();
   const io = new IntersectionObserver(es => es.forEach(e => {
     const sc = scenes.find(x => x.el === e.target);
     if (e.isIntersecting) visible.add(sc); else visible.delete(sc);
   }));
-  scenes.forEach(sc => { sc.resize(); sc.draw(); io.observe(sc.el); });
+  scenes.forEach(sc => io.observe(sc.el));
+  function paint() {
+    readColors();
+    scenes.forEach(sc => { sc.resize(); sc.draw(); });
+    // on phones the peak is placed around the copy card, whose height depends on the web fonts
+    document.fonts && document.fonts.ready.then(() => { if (Topo) { Topo.resize(); Topo.draw(); } });
+  }
+  paint();
+  // Safari can run this deferred script before site.css has loaded (e.g. after a reload). The colour tokens
+  // are still empty then and the canvases measure unstyled, so paint again once the stylesheet is in.
+  document.querySelectorAll('link[rel="stylesheet"]').forEach(l => { if (!l.sheet) l.addEventListener('load', paint, { once: true }); });
 
   let rz;
   addEventListener('resize', () => {
@@ -429,7 +438,6 @@
     rz = setTimeout(() => scenes.forEach(sc => { sc.resize(); sc.draw(); }), 120);
   });
   document.addEventListener('themechange', () => { readColors(); scenes.forEach(sc => sc.draw()); });
-  document.fonts && document.fonts.ready.then(() => { if (Topo) { Topo.resize(); Topo.draw(); } });
 
   if (!reduce) {
     let last = performance.now();
