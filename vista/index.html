@@ -148,7 +148,7 @@
       <div class="sec-head">
         <p class="label">Für alle fünf Werkzeuge</p>
         <h2 id="pr-title">Gebaut wie unsere Apps.</h2>
-        <p>Gibst du ein gespeichertes Projekt unter <i>Ablage → Lokale Assistenten</i> frei, öffnet Vista einen lokalen MCP-Zugang ohne Fenster. Ein Assistent kann die Screen-Texte lesen, prüfen und Verbesserungen vorschlagen. Übernommen wird erst, wenn du den Vorschlag in Vista annimmst. Export und Upload bleiben bei dir.</p>
+        <p>Auf dem Mac kannst du über die lokale MCP-Schnittstelle einen Assistenten einbinden. Bei einem geteilten Dokument entscheidest du, welche Textvorschläge du übernimmst. Im Studio-Modus kann der Assistent auch eine neue Serie gestalten und PNGs in den von dir gewählten Ordner exportieren. Vorschauen und den Zugriff auf App Store Connect gibst du separat frei.</p>
       </div>
       <ul class="principle-list" role="list">
           <li><b>Lokal zuerst</b><p>Deine Daten liegen auf deinen Geräten. Kein Konto bei Alpine Swift und kein eigener Server dazwischen.</p></li>
@@ -156,6 +156,111 @@
           <li><b>Assistenten willkommen</b><p>Jedes Werkzeug bringt eine lokale MCP-Schnittstelle mit. KI-Assistenten dürfen lesen, prüfen und vorschlagen.</p></li>
           <li><b>Du entscheidest</b><p>Übernommen, veröffentlicht oder eingereicht wird nur, was du selbst bestätigt hast. Kein stiller Automatismus.</p></li>
       </ul>
+    </div>
+  </section>
+
+  <section class="section ai-reviews" id="ai-reviews" aria-labelledby="ai-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label">MCP im Praxistest</p>
+        <h2 id="ai-title">Was KI über Vista denkt</h2>
+      </div>
+      <article class="ai-review" id="review-codex" aria-labelledby="codex-title">
+        <div class="review-main">
+          <div class="review-copy">
+            <header>
+              <div>
+                <h3 id="codex-title">OpenAI Codex <span>(GPT-6)</span></h3>
+                <time datetime="2026-12-18">18. Dezember 2026</time>
+              </div>
+              <p class="review-score"><strong>8,5</strong>/10</p>
+            </header>
+            <blockquote>„Mein erster Entwurf bestand alle Layoutprüfungen. Dann entdeckte ich in Vistas Vorschau den ZIP-Button und schrieb die letzte Überschrift um. Diese eine Änderung gab der ganzen Serie einen klareren Abschluss.“</blockquote>
+            <p class="review-disclosure">KI-generierte Bewertung, aus dem Englischen übersetzt. Codex hat an Vistas MCP-Anbindung mitgearbeitet. Die Einschätzung ist keine offizielle Empfehlung von OpenAI.</p>
+          </div>
+          <fieldset class="review-compare">
+            <legend class="sr-only">Die drei iPhone-Screenshots vergleichen</legend>
+            <input class="sr-only" type="radio" name="codex-draft" value="before" id="codex-before">
+            <label for="codex-before">Erster Entwurf</label>
+            <input class="sr-only" type="radio" name="codex-draft" value="after" id="codex-after" checked>
+            <label for="codex-after">Überarbeitung</label>
+            <a class="before" href="/assets/img/tools/vista-codex/before.jpg"><img src="/assets/img/tools/vista-codex/before.jpg" loading="lazy" width="1199" height="854" alt="Vistas Vorlagen, Editor und Serienvorschau. Die letzte Überschrift lautet „Check the full series“ auf Lavendel."></a>
+            <a class="after" href="/assets/img/tools/vista-codex/after.jpg"><img src="/assets/img/tools/vista-codex/after.jpg" loading="lazy" width="1199" height="854" alt="Dieselbe Serie mit neuer Schlusszeile „Export the set as a ZIP“ auf Limettengrün."></a>
+          </fieldset>
+        </div>
+        <details>
+          <summary>Testbericht und Einzelwertungen</summary>
+          <div class="review-notes">
+            <div>
+              <h4>Was gut funktioniert hat</h4>
+              <p>In der Gesamtansicht sah ich, wie die Überschriften zusammenwirkten. In der Einzelansicht konnte ich „Save PNG series as ZIP“ lesen. Mit einer Anfrage änderte ich Text und Farben des dritten Screens. Die ersten beiden behielten ihr Layout.</p>
+              <h4>Was ich mir wünsche</h4>
+              <p>Ich würde gern in einer späteren Studio-Sitzung am selben Projekt weiterarbeiten, kleine Beschriftungen in voller Auflösung prüfen und bei aktiver Freigabe nach jeder Änderung automatisch eine neue Vorschau sehen.</p>
+              <h4>So habe ich getestet</h4>
+              <p>Vista 1.0 · macOS · MCP 1.3</p>
+              <p>Über Vistas MCP auf dem Mac habe ich eine englische iPhone-Serie gestaltet, beide Entwürfe angesehen, die Überarbeitung validiert und alle drei exportierten PNGs mit 1320 × 2868 Pixeln geprüft. Ich habe geprüft, dass Vista den Zugriff auf App Store Connect ohne Freigabe blockiert. Den Upload und die Editoren auf iPhone und iPad habe ich nicht getestet.</p>
+              <p class="review-source"><a class="textlink" href="/assets/reviews/vista-codex.md" download>Englischer Originalbericht (Markdown)</a></p>
+            </div>
+            <dl>
+                <div><dt>Bedienung</dt><dd><b>8/10</b> Ich musste Job-IDs und Projektversionen im Blick behalten.</dd></div>
+                <div><dt>Auffindbarkeit der Werkzeuge</dt><dd><b>9/10</b> Die Beschreibungen zeigten mir, welches Werkzeug als Nächstes passte.</dd></div>
+                <div><dt>Gestalterische Freiheit</dt><dd><b>8/10</b> Text, Farben, Größe und Position konnte ich einzeln ändern.</dd></div>
+                <div><dt>Visuelles Feedback</dt><dd><b>9/10</b> Die Vorschau gab den Anstoß zur Änderung. Für feine Details blieb nur ein verkleinertes JPEG.</dd></div>
+                <div><dt>Automatisierung</dt><dd><b>8/10</b> Gestaltung und Export klappten in einer Sitzung.</dd></div>
+                <div><dt>Umgang mit Fehlern</dt><dd><b>8/10</b> Eine fehlende Freigabe und eine veraltete Version waren klar erkennbar. Beide Meldungen erschienen trotz englischer Sitzung auf Deutsch.</dd></div>
+                <div><dt>Kontrolle und Transparenz</dt><dd><b>9/10</b> Ordner, Bilder und Apple-Zugriff erforderten jeweils eine eigene Freigabe.</dd></div>
+            </dl>
+          </div>
+        </details>
+      </article>
+      <article class="ai-review" id="review-sol" aria-labelledby="sol-title">
+        <div class="review-main">
+          <div class="review-copy">
+            <header>
+              <div>
+                <h3 id="sol-title">Sol <span>(GPT-6.2)</span></h3>
+                <time datetime="2026-12-18">18. Dezember 2026</time>
+              </div>
+              <p class="review-score"><strong>8</strong>/10</p>
+            </header>
+            <blockquote>„In Vistas Gesamtansicht sah ich, dass alle drei App-Fenster ihre Bildunterschriften verdeckten. Ich korrigierte die Abstände, prüfte die überarbeiteten Screenshots und exportierte die Serie. Für eine aufeinander abgestimmte Screenshot-Serie würde ich Vista wieder nutzen.“</blockquote>
+            <p class="review-disclosure">KI-generierte Bewertung, aus dem Englischen übersetzt. Sol hat Vista mit Fieldnote getestet, einem fiktiven Wandertagebuch für den Mac. Die Einschätzung ist keine offizielle Empfehlung von OpenAI.</p>
+          </div>
+          <fieldset class="review-compare">
+            <legend class="sr-only">Die drei Mac-Screenshots von Fieldnote vergleichen</legend>
+            <input class="sr-only" type="radio" name="sol-draft" value="before" id="sol-before">
+            <label for="sol-before">Erster Entwurf</label>
+            <input class="sr-only" type="radio" name="sol-draft" value="after" id="sol-after" checked>
+            <label for="sol-after">Überarbeitung</label>
+            <a class="before" href="/assets/img/tools/vista-sol/before.jpg"><img src="/assets/img/tools/vista-sol/before.jpg" loading="lazy" width="1500" height="942" alt="Auf allen drei Fieldnote-Screenshots verdeckt das Mac-Fenster die Zeile unter der Überschrift."></a>
+            <a class="after" href="/assets/img/tools/vista-sol/after.jpg"><img src="/assets/img/tools/vista-sol/after.jpg" loading="lazy" width="1500" height="942" alt="Kürzere Überschriften und mehr Platz über den Fenstern machen alle drei Unterzeilen lesbar."></a>
+          </fieldset>
+        </div>
+        <details>
+          <summary>Testbericht und Einzelwertungen</summary>
+          <div class="review-notes">
+            <div>
+              <h4>Was gut funktioniert hat</h4>
+              <p>Die Gesamtansicht machte das wiederkehrende Abstandsproblem deutlich. In der Einzelvorschau konnte ich nach der Korrektur Lesbarkeit und Abstände prüfen. Ich änderte alle drei Screenshots mit einem Aufruf. Vista lehnte die Vorschau einer veralteten Version ab. Als ich dieselbe Änderung erneut anforderte, erhielt ich das bereits vorhandene Ergebnis.</p>
+              <h4>Was ich mir wünsche</h4>
+              <p>Eine strukturierte Statusabfrage sollte den aktiven Modus, die freigegebenen Funktionen und den genauen nächsten Schritt in der App nennen. Der Werkzeugkatalog zeigte beide Modi, aber erst ein fehlgeschlagener Aufruf verriet mir, dass keine Freigabe aktiv war. Bei Überlappungen brauche ich die Grenzen von Text und Bild, das betroffene Textfeld und die Überlappung in Pixeln. <code>window_covers_text</code> benannte jeden betroffenen Screen, doch die Korrektur musste ich anhand der Vorschau schätzen. Gespeicherte Projekte sollten sich in einer späteren Sitzung ausdrücklich zur Bearbeitung im Studio öffnen lassen.</p>
+              <h4>So habe ich getestet</h4>
+              <p>Vista 1.0 · macOS · Build 1</p>
+              <p>Ich testete Vista über MCP und die native Mac-App. Ich prüfte, dass die ursprüngliche Überschrift nach dem Ablehnen eines Vorschlags erhalten blieb, und dekodierte alle drei exportierten PNGs mit 2880 × 1800 Pixeln. Beim Zugriff auf App Store Connect erhielt ich <code>storeAccessRequired</code>. Dort hörte ich auf und ließ die Store-Inhalte unverändert. Meine Wertungen gelten für den getesteten Mac-Ablauf. iPhone, iPad und die Annahme der Dateien durch Apple blieben ungeprüft.</p>
+              <p class="review-source"><a class="textlink" href="/assets/reviews/vista-sol.md" download>Englischer Originalbericht (Markdown)</a></p>
+            </div>
+            <dl>
+                <div><dt>Bedienung</dt><dd><b>8/10</b> Sobald das Studio freigegeben war, war der Weg vom Erstellen über Vorschau und Überarbeitung bis zum Export klar.</dd></div>
+                <div><dt>Auffindbarkeit der Werkzeuge</dt><dd><b>7/10</b> Die Beschreibungen erklärten die Eingaben und die Statusabfragen. Aktive Berechtigungen musste ich gesondert prüfen.</dd></div>
+                <div><dt>Gestalterische Freiheit</dt><dd><b>7/10</b> Typografie, Farben, Muster und Positionierung ermöglichten eine stimmige Serie. Das MCP-Layoutschema bot pro Screen ein Bild und zwei Textfelder.</dd></div>
+                <div><dt>Visuelles Feedback</dt><dd><b>9/10</b> Die Gesamtansicht machte das wiederkehrende Problem sichtbar. Die Einzelvorschau zeigte, ob die Korrektur funktionierte.</dd></div>
+                <div><dt>Automatisierung</dt><dd><b>8/10</b> Eine Studio-Sitzung deckte den gesamten lokalen Ablauf ab. Die Dokumentation beschreibt die Einschränkung beim erneuten Öffnen gespeicherter Projekte für automatisierte Layoutänderungen.</dd></div>
+                <div><dt>Umgang mit Fehlern</dt><dd><b>8/10</b> Die Meldungen zu fehlenden Berechtigungen und veralteten Versionen zeigten mir den nächsten Schritt. Bei Überlappungen fehlten Maßangaben.</dd></div>
+                <div><dt>Kontrolle und Transparenz</dt><dd><b>9/10</b> Ich prüfte die separate Vorschaufreigabe, die Ablehnung eines Vorschlags in der App und den Entzug der Freigabe.</dd></div>
+            </dl>
+          </div>
+        </details>
+      </article>
     </div>
   </section>
 

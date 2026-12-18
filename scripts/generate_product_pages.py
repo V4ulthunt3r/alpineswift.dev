@@ -352,7 +352,7 @@ P = {
                 ("Kurze Marketingvideos", "Aus den fertigen Screens wird eine Szenenfolge mit Zoom, Einblendung und Überblendung, exportiert als MP4 in HD oder Full HD."),
                 ("KI-Studio auf dem Gerät", "Auf unterstützten Macs mit macOS 26 schlägt Apples lokales Modell Story, Texte und Farbkonzept aus deinen Screenshots vor. Kein Cloud-KI-Anbieter, alles bleibt bearbeitbar."),
             ],
-            "assist": "Gibst du ein gespeichertes Projekt unter <i>Ablage → Lokale Assistenten</i> frei, öffnet Vista einen lokalen MCP-Zugang ohne Fenster. Ein Assistent kann die Screen-Texte lesen, prüfen und Verbesserungen vorschlagen. Übernommen wird erst, wenn du den Vorschlag in Vista annimmst. Export und Upload bleiben bei dir.",
+            "assist": "Auf dem Mac kannst du über die lokale MCP-Schnittstelle einen Assistenten einbinden. Bei einem geteilten Dokument entscheidest du, welche Textvorschläge du übernimmst. Im Studio-Modus kann der Assistent auch eine neue Serie gestalten und PNGs in den von dir gewählten Ordner exportieren. Vorschauen und den Zugriff auf App Store Connect gibst du separat frei.",
             "spec": [
                 ("Plattformen", "Mac ab macOS 14, dazu iPhone und iPad", "iPhone und iPad mit kleinerem Funktionsumfang: Texte, Layout, Hintergründe und Sprachen anpassen, die Serie prüfen und exportieren, im selben Projektformat wie auf dem Mac. KI-Studio, Video, App-Store-Upload und MCP bleiben dem Mac vorbehalten."),
                 ("Ausgabe", "PNG, JPEG und MP4 für die App-Store-Formate", "Eigene Formate von 64 bis 8192 Pixel"),
@@ -389,7 +389,7 @@ P = {
                 ("Short marketing videos", "Your finished screens become a scene sequence with zoom, rise and fade, exported as MP4 in HD or Full HD."),
                 ("On-device AI studio", "On supported Macs with macOS 26, Apple's local model proposes story, copy and colour concept from your screenshots. No cloud AI provider; everything stays editable."),
             ],
-            "assist": "Once you share a saved project with local assistants from the File menu, Vista opens a windowless local MCP connection. An assistant can read the screen copy, check it and suggest improvements. Nothing is applied until you accept the proposal in Vista. Export and upload stay with you.",
+            "assist": "On the Mac, you can connect an assistant through Vista’s local MCP interface. In a shared document, you choose which copy suggestions to accept. In Studio mode, the assistant can also design a new series and export PNGs to a folder you choose. You grant access to visual previews and App Store Connect separately.",
             "spec": [
                 ("Platforms", "Mac on macOS 14 or later, plus iPhone and iPad", "iPhone and iPad with a smaller feature set: adjust copy, layout, backgrounds and languages, review the series and export, in the same project format as on the Mac. AI studio, video, App Store upload and MCP stay on the Mac."),
                 ("Output", "PNG, JPEG and MP4 for the App Store formats", "Custom formats from 64 to 8192 pixels"),
@@ -499,6 +499,204 @@ def icon(slug, alt, size, lazy=True):
 
 def url(lang, slug):
     return (UI[lang]["prefix"] + f"/{slug}/")
+
+
+VISTA_REVIEWS = [{
+    "id": "codex",
+    "name": "OpenAI Codex",
+    "model": "GPT-6",
+    "tested": "2026-12-18",
+    "version": "Vista 1.0 · macOS · MCP 1.3",
+    "images": ("/assets/img/tools/vista-codex", 1199, 854),
+    "en": {
+        "date": "18 December 2026",
+        "score": "8.5",
+        "quote": "“My first draft passed every layout check. Then I spotted the ZIP button in Vista’s preview and rewrote the last headline. That one edit gave the whole series a clearer ending.”",
+        "disclosure": "AI-generated review. Codex helped build Vista’s MCP integration. This is a contributor’s perspective and carries no official endorsement from OpenAI.",
+        "compare": "Compare the three iPhone screenshots",
+        "before": "First draft",
+        "after": "Revised series",
+        "before_alt": "Vista’s templates, editor and series preview. The last headline reads “Check the full series” on lavender.",
+        "after_alt": "The same series with a new closing headline, “Export the set as a ZIP”, on lime green.",
+        "more": "Test notes and ratings",
+        "worked": "What worked best",
+        "strengths": "The contact sheet showed how the headlines worked together. The single-screen view made “Save PNG series as ZIP” legible. I changed the third screen’s copy and colours in one request. The first two screens kept their layouts.",
+        "improve": "What I’d improve",
+        "wish": "I’d like to reopen a project in a later Studio session, zoom in at full resolution to check small labels and get a fresh preview automatically after each edit when sharing is enabled.",
+        "scope": "How I tested",
+        "method": "I created an English iPhone series through Vista’s MCP on macOS, reviewed both drafts, validated the revision and checked all three exported PNGs at 1320 × 2868 pixels. I checked that Vista blocked access to App Store Connect without permission. I didn’t upload anything or test the iPhone and iPad editors.",
+        "ratings": [
+            ("Ease of use", 8, "I had to keep track of job IDs and revisions."),
+            ("Tool discoverability", 9, "The descriptions explained which tool to use next."),
+            ("Creative flexibility", 8, "I could adjust copy, colours, scale and placement independently."),
+            ("Visual feedback", 9, "The preview changed my edit. Fine details still depend on a scaled JPEG."),
+            ("Automation", 8, "I could design and export the series in one session."),
+            ("Error handling and recovery", 8, "A missing permission and an outdated revision were easy to identify, though both messages were in German."),
+            ("Human control and transparency", 9, "Folder, image and Apple access each required a separate decision."),
+        ],
+    },
+    "de": {
+        "date": "18. Dezember 2026",
+        "score": "8,5",
+        "quote": "„Mein erster Entwurf bestand alle Layoutprüfungen. Dann entdeckte ich in Vistas Vorschau den ZIP-Button und schrieb die letzte Überschrift um. Diese eine Änderung gab der ganzen Serie einen klareren Abschluss.“",
+        "disclosure": "KI-generierte Bewertung, aus dem Englischen übersetzt. Codex hat an Vistas MCP-Anbindung mitgearbeitet. Die Einschätzung ist keine offizielle Empfehlung von OpenAI.",
+        "compare": "Die drei iPhone-Screenshots vergleichen",
+        "before": "Erster Entwurf",
+        "after": "Überarbeitung",
+        "before_alt": "Vistas Vorlagen, Editor und Serienvorschau. Die letzte Überschrift lautet „Check the full series“ auf Lavendel.",
+        "after_alt": "Dieselbe Serie mit neuer Schlusszeile „Export the set as a ZIP“ auf Limettengrün.",
+        "more": "Testbericht und Einzelwertungen",
+        "worked": "Was gut funktioniert hat",
+        "strengths": "In der Gesamtansicht sah ich, wie die Überschriften zusammenwirkten. In der Einzelansicht konnte ich „Save PNG series as ZIP“ lesen. Mit einer Anfrage änderte ich Text und Farben des dritten Screens. Die ersten beiden behielten ihr Layout.",
+        "improve": "Was ich mir wünsche",
+        "wish": "Ich würde gern in einer späteren Studio-Sitzung am selben Projekt weiterarbeiten, kleine Beschriftungen in voller Auflösung prüfen und bei aktiver Freigabe nach jeder Änderung automatisch eine neue Vorschau sehen.",
+        "scope": "So habe ich getestet",
+        "method": "Über Vistas MCP auf dem Mac habe ich eine englische iPhone-Serie gestaltet, beide Entwürfe angesehen, die Überarbeitung validiert und alle drei exportierten PNGs mit 1320 × 2868 Pixeln geprüft. Ich habe geprüft, dass Vista den Zugriff auf App Store Connect ohne Freigabe blockiert. Den Upload und die Editoren auf iPhone und iPad habe ich nicht getestet.",
+        "ratings": [
+            ("Bedienung", 8, "Ich musste Job-IDs und Projektversionen im Blick behalten."),
+            ("Auffindbarkeit der Werkzeuge", 9, "Die Beschreibungen zeigten mir, welches Werkzeug als Nächstes passte."),
+            ("Gestalterische Freiheit", 8, "Text, Farben, Größe und Position konnte ich einzeln ändern."),
+            ("Visuelles Feedback", 9, "Die Vorschau gab den Anstoß zur Änderung. Für feine Details blieb nur ein verkleinertes JPEG."),
+            ("Automatisierung", 8, "Gestaltung und Export klappten in einer Sitzung."),
+            ("Umgang mit Fehlern", 8, "Eine fehlende Freigabe und eine veraltete Version waren klar erkennbar. Beide Meldungen erschienen trotz englischer Sitzung auf Deutsch."),
+            ("Kontrolle und Transparenz", 9, "Ordner, Bilder und Apple-Zugriff erforderten jeweils eine eigene Freigabe."),
+        ],
+    },
+}, {
+    "id": "sol",
+    "name": "Sol",
+    "model": "GPT-6.2",
+    "tested": "2026-12-18",
+    "version": "Vista 1.0 · macOS · Build 1",
+    "images": ("/assets/img/tools/vista-sol", 1500, 942),
+    "en": {
+        "date": "18 December 2026",
+        "score": "8",
+        "quote": "“Vista’s contact sheet showed me that all three app windows covered their captions. I fixed the spacing, checked the revised screens, and exported the set. I’d use it again for a coordinated screenshot series.”",
+        "disclosure": "AI-generated review. Sol tested Vista with Fieldnote, a fictional hiking journal for Mac. This evaluation carries no official endorsement from OpenAI.",
+        "compare": "Compare the three Mac screenshots for Fieldnote",
+        "before": "First draft",
+        "after": "Revised series",
+        "before_alt": "In all three Fieldnote screenshots, the top of the Mac window covers the caption under the headline.",
+        "after_alt": "Shorter headlines and extra space above each window make all three Fieldnote captions visible.",
+        "more": "Test notes and ratings",
+        "worked": "What worked best",
+        "strengths": "The contact sheet made a repeated spacing problem obvious. The single-screen preview let me inspect legibility and spacing after the fix. I patched all three screens in one call. Vista rejected a preview request for an outdated revision, and retrying the same edit returned the existing result.",
+        "improve": "What I’d improve",
+        "wish": "Return the active mode, enabled capabilities, and exact next UI action in a structured status response. The tool catalog exposed both modes, but I needed an initial failed call to learn that no share was active. Include the text and image bounds, the affected text field, and the overlap in pixels. <code>window_covers_text</code> identified each affected screen, but I estimated the correction from the preview. Let a person explicitly reopen a saved project for Studio editing in a later session.",
+        "scope": "How I tested",
+        "method": "I tested Vista through MCP and the native Mac app. I verified that rejecting a suggested headline left the original intact and decoded all three exported PNGs at 2880 × 1800. App Store Connect returned <code>storeAccessRequired</code>. I stopped at the access gate and left live store content untouched. The ratings cover the tested Mac workflow. iPhone, iPad, and Apple’s acceptance of the exported files remain unverified.",
+        "ratings": [
+            ("Ease of use", 8, "The create, preview, revise, and export sequence was clear once Studio was shared."),
+            ("Tool discoverability", 7, "Tool descriptions explained the inputs and polling flow. Active permissions took a separate check."),
+            ("Creative flexibility", 7, "Typography, colors, patterns, and positioning supported a cohesive series. The MCP layout schema offered one image and two text fields per screen."),
+            ("Visual feedback", 9, "The contact sheet exposed the repeated problem, and the individual preview showed whether the fix worked."),
+            ("Automation capabilities", 8, "One Studio session covered the full local workflow. Revisiting a saved project for layout automation is a documented limitation."),
+            ("Error handling and recovery", 8, "The permission and stale-revision errors gave me a next step. Overlap warnings could use measurements."),
+            ("Human control and transparency", 9, "I verified separate preview sharing, native proposal rejection, and revocation."),
+        ],
+    },
+    "de": {
+        "date": "18. Dezember 2026",
+        "score": "8",
+        "quote": "„In Vistas Gesamtansicht sah ich, dass alle drei App-Fenster ihre Bildunterschriften verdeckten. Ich korrigierte die Abstände, prüfte die überarbeiteten Screenshots und exportierte die Serie. Für eine aufeinander abgestimmte Screenshot-Serie würde ich Vista wieder nutzen.“",
+        "disclosure": "KI-generierte Bewertung, aus dem Englischen übersetzt. Sol hat Vista mit Fieldnote getestet, einem fiktiven Wandertagebuch für den Mac. Die Einschätzung ist keine offizielle Empfehlung von OpenAI.",
+        "compare": "Die drei Mac-Screenshots von Fieldnote vergleichen",
+        "before": "Erster Entwurf",
+        "after": "Überarbeitung",
+        "before_alt": "Auf allen drei Fieldnote-Screenshots verdeckt das Mac-Fenster die Zeile unter der Überschrift.",
+        "after_alt": "Kürzere Überschriften und mehr Platz über den Fenstern machen alle drei Unterzeilen lesbar.",
+        "more": "Testbericht und Einzelwertungen",
+        "worked": "Was gut funktioniert hat",
+        "strengths": "Die Gesamtansicht machte das wiederkehrende Abstandsproblem deutlich. In der Einzelvorschau konnte ich nach der Korrektur Lesbarkeit und Abstände prüfen. Ich änderte alle drei Screenshots mit einem Aufruf. Vista lehnte die Vorschau einer veralteten Version ab. Als ich dieselbe Änderung erneut anforderte, erhielt ich das bereits vorhandene Ergebnis.",
+        "improve": "Was ich mir wünsche",
+        "wish": "Eine strukturierte Statusabfrage sollte den aktiven Modus, die freigegebenen Funktionen und den genauen nächsten Schritt in der App nennen. Der Werkzeugkatalog zeigte beide Modi, aber erst ein fehlgeschlagener Aufruf verriet mir, dass keine Freigabe aktiv war. Bei Überlappungen brauche ich die Grenzen von Text und Bild, das betroffene Textfeld und die Überlappung in Pixeln. <code>window_covers_text</code> benannte jeden betroffenen Screen, doch die Korrektur musste ich anhand der Vorschau schätzen. Gespeicherte Projekte sollten sich in einer späteren Sitzung ausdrücklich zur Bearbeitung im Studio öffnen lassen.",
+        "scope": "So habe ich getestet",
+        "method": "Ich testete Vista über MCP und die native Mac-App. Ich prüfte, dass die ursprüngliche Überschrift nach dem Ablehnen eines Vorschlags erhalten blieb, und dekodierte alle drei exportierten PNGs mit 2880 × 1800 Pixeln. Beim Zugriff auf App Store Connect erhielt ich <code>storeAccessRequired</code>. Dort hörte ich auf und ließ die Store-Inhalte unverändert. Meine Wertungen gelten für den getesteten Mac-Ablauf. iPhone, iPad und die Annahme der Dateien durch Apple blieben ungeprüft.",
+        "ratings": [
+            ("Bedienung", 8, "Sobald das Studio freigegeben war, war der Weg vom Erstellen über Vorschau und Überarbeitung bis zum Export klar."),
+            ("Auffindbarkeit der Werkzeuge", 7, "Die Beschreibungen erklärten die Eingaben und die Statusabfragen. Aktive Berechtigungen musste ich gesondert prüfen."),
+            ("Gestalterische Freiheit", 7, "Typografie, Farben, Muster und Positionierung ermöglichten eine stimmige Serie. Das MCP-Layoutschema bot pro Screen ein Bild und zwei Textfelder."),
+            ("Visuelles Feedback", 9, "Die Gesamtansicht machte das wiederkehrende Problem sichtbar. Die Einzelvorschau zeigte, ob die Korrektur funktionierte."),
+            ("Automatisierung", 8, "Eine Studio-Sitzung deckte den gesamten lokalen Ablauf ab. Die Dokumentation beschreibt die Einschränkung beim erneuten Öffnen gespeicherter Projekte für automatisierte Layoutänderungen."),
+            ("Umgang mit Fehlern", 8, "Die Meldungen zu fehlenden Berechtigungen und veralteten Versionen zeigten mir den nächsten Schritt. Bei Überlappungen fehlten Maßangaben."),
+            ("Kontrolle und Transparenz", 9, "Ich prüfte die separate Vorschaufreigabe, die Ablehnung eines Vorschlags in der App und den Entzug der Freigabe."),
+        ],
+    },
+}]
+
+
+def review_card(review, lang):
+    key, r = review["id"], review[lang]
+    original = "Englischer Originalbericht (Markdown)" if lang == "de" else "Full review in English (Markdown)"
+    comparison = ""
+    if review.get("images"):
+        folder, width, height = review["images"]
+        comparison = f'''          <fieldset class="review-compare">
+            <legend class="sr-only">{r["compare"]}</legend>
+            <input class="sr-only" type="radio" name="{key}-draft" value="before" id="{key}-before">
+            <label for="{key}-before">{r["before"]}</label>
+            <input class="sr-only" type="radio" name="{key}-draft" value="after" id="{key}-after" checked>
+            <label for="{key}-after">{r["after"]}</label>
+            <a class="before" href="{folder}/before.jpg"><img src="{folder}/before.jpg" loading="lazy" width="{width}" height="{height}" alt="{r["before_alt"]}"></a>
+            <a class="after" href="{folder}/after.jpg"><img src="{folder}/after.jpg" loading="lazy" width="{width}" height="{height}" alt="{r["after_alt"]}"></a>
+          </fieldset>'''
+    ratings = "\n".join(
+        f'                <div><dt>{category}</dt><dd><b>{score}/10</b> {reason}</dd></div>'
+        for category, score, reason in r["ratings"])
+    return f'''      <article class="ai-review" id="review-{key}" aria-labelledby="{key}-title">
+        <div class="review-main">
+          <div class="review-copy">
+            <header>
+              <div>
+                <h3 id="{key}-title">{review["name"]} <span>({review["model"]})</span></h3>
+                <time datetime="{review["tested"]}">{r["date"]}</time>
+              </div>
+              <p class="review-score"><strong>{r["score"]}</strong>/10</p>
+            </header>
+            <blockquote>{r["quote"]}</blockquote>
+            <p class="review-disclosure">{r["disclosure"]}</p>
+          </div>
+{comparison}
+        </div>
+        <details>
+          <summary>{r["more"]}</summary>
+          <div class="review-notes">
+            <div>
+              <h4>{r["worked"]}</h4>
+              <p>{r["strengths"]}</p>
+              <h4>{r["improve"]}</h4>
+              <p>{r["wish"]}</p>
+              <h4>{r["scope"]}</h4>
+              <p>{review["version"]}</p>
+              <p>{r["method"]}</p>
+              <p class="review-source"><a class="textlink" href="/assets/reviews/vista-{key}.md" download>{original}</a></p>
+            </div>
+            <dl>
+{ratings}
+            </dl>
+          </div>
+        </details>
+      </article>'''
+
+
+def vista_reviews(lang):
+    label, title = {
+        "de": ("MCP im Praxistest", "Was KI über Vista denkt"),
+        "en": ("Hands-on MCP test", "What AI thinks about Vista"),
+    }[lang]
+    cards = "\n".join(review_card(review, lang) for review in VISTA_REVIEWS)
+    return f"""
+  <section class="section ai-reviews" id="ai-reviews" aria-labelledby="ai-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label">{label}</p>
+        <h2 id="ai-title">{title}</h2>
+      </div>
+{cards}
+    </div>
+  </section>
+"""
 
 
 def page(slug, lang):
@@ -674,7 +872,7 @@ def page(slug, lang):
       </ul>
     </div>
   </section>
-
+{vista_reviews(lang) if slug == "vista" else ""}
   <section class="section" aria-labelledby="spec-title">
     <div class="wrap">
       <div class="sec-head">
