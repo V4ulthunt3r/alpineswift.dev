@@ -3,6 +3,7 @@
 Usage: python3 scripts/generate_product_pages.py .   (run from the repo root, then commit the HTML)
 The output is plain HTML; the site itself has no build step."""
 import os, sys
+from urllib.parse import quote
 
 ROOT = sys.argv[1]
 SITE = "https://alpineswift.dev"
@@ -325,6 +326,7 @@ P = {
     },
     "vista": {
         "rot": 180,
+        "cta_anchor": "testflight",
         "path": "M250 410 C 205 385, 255 350, 218 328 S 192 300, 198 288",
         "de": {
             "title": "Vista · App-Store-Screenshots und Marketingvideos für Indie-Entwickler · Alpine Swift",
@@ -359,9 +361,12 @@ P = {
                 ("Anbindungen", "App Store Connect über deinen eigenen API-Schlüssel", "GitHub (nur lesend), fastlane-Ordnerstruktur und lokale KI-Assistenten über MCP"),
                 ("Stand", "In Entwicklung", "Die Apps für iPhone und iPad entstehen parallel zur Mac-Version. Eine Veröffentlichung ist geplant, aber noch nicht terminiert."),
             ],
-            "cta_h": "Sag Bescheid, wenn du Vista testen willst.",
-            "cta_p": "Vista ist noch in Entwicklung. Schreib mir kurz, für welche Apps du Screenshots baust. Sobald eine Testphase startet, melde ich mich. Kein Newsletter, nur eine Mail, wenn es so weit ist.",
-            "subject": "Interesse an Vista",
+            "cta_btn": "TestFlight",
+            "cta_h": "Teste Vista vorab.",
+            "cta_p": "Bewirb dich per E-Mail für die TestFlight-Beta von Vista. Schreib gern dazu, ob du auf dem Mac, iPhone oder iPad testen möchtest.",
+            "mail_cta": "TestFlight-Link anfragen",
+            "subject": "TestFlight-Link für Vista",
+            "mail_body": "Hallo Peter,\r\n\r\nich möchte Vista über TestFlight ausprobieren. Kannst du mir bitte einen Einladungslink schicken?",
         },
         "en": {
             "title": "Vista · App Store screenshots and marketing videos for indie developers · Alpine Swift",
@@ -396,9 +401,12 @@ P = {
                 ("Integrations", "App Store Connect through your own API key", "GitHub (read-only), fastlane folder structure and local AI assistants via MCP"),
                 ("Status", "In development", "The iPhone and iPad apps are being built alongside the Mac version. A release is planned, but not yet scheduled."),
             ],
-            "cta_h": "Let me know if you want to try Vista.",
-            "cta_p": "Vista is still in development. Drop me a line about the apps you build screenshots for. As soon as a test phase starts, I will get in touch. No newsletter, just one email when it is time.",
-            "subject": "Interested in Vista",
+            "cta_btn": "TestFlight",
+            "cta_h": "Try Vista early.",
+            "cta_p": "Email me to join the Vista beta on TestFlight. Feel free to mention whether you’d like to test on Mac, iPhone or iPad.",
+            "mail_cta": "Request a TestFlight link",
+            "subject": "TestFlight link for Vista",
+            "mail_body": "Hi Peter,\r\n\r\nI’d like to try Vista on TestFlight. Could you send me an invitation link?",
         },
     },
     "beacon": {
@@ -704,7 +712,11 @@ def page(slug, lang):
     n, idx = NAMES[slug], ORDER.index(slug) + 1
     other = u["other"]
     self_url, other_url = url(lang, slug), url(other, slug)
-    mailto = f"mailto:{MAIL}?subject=" + c["subject"].replace(" ", "%20")
+    mailto = f"mailto:{MAIL}?subject=" + quote(c["subject"], safe="")
+    if c.get("mail_body"):
+        mailto += "&amp;body=" + quote(c["mail_body"], safe="")
+    anchor = P[slug].get("cta_anchor")
+    anchor_attr = f' id="{anchor}"' if anchor else ""
     nav_tools = "\n".join(
         f'      <a href="{url(lang, s)}"' + (' aria-current="page"' if s == slug else '') + f'>{NAMES[s]}</a>' for s in ORDER)
     store = P[slug].get("store")
@@ -713,7 +725,7 @@ def page(slug, lang):
     if store:
         cta_href, cta_txt = store, u["store_btn"]
     else:
-        cta_href, cta_txt = f'#{u["cid"]}', c.get("cta_btn", u["interest"])
+        cta_href, cta_txt = f'#{anchor or u["cid"]}', c.get("cta_btn", u["interest"])
     shot = ""
     if P[slug].get("shot"):
         src, sw, sh = P[slug]["shot"]
@@ -728,7 +740,7 @@ def page(slug, lang):
         cta_block = (f'<a class="btn primary mail-cta" href="{store}">{u["store_btn"]}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>\n'
                      f'          <p class="mail-alt">{u["store_alt"]} <span class="mail-addr">{MAIL}</span> <button class="copy" type="button" data-copy="{MAIL}" data-done="{u["copied"]}"><span>{u["copy"]}</span></button></p>')
     else:
-        cta_block = (f'<a class="btn primary mail-cta" href="{mailto}">{u["mail_cta"]}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>\n'
+        cta_block = (f'<a class="btn primary mail-cta" href="{mailto}">{c.get("mail_cta", u["mail_cta"])}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>\n'
                      f'          <p class="mail-alt">{u["mail_alt"]} <span class="mail-addr">{MAIL}</span> <button class="copy" type="button" data-copy="{MAIL}" data-done="{u["copied"]}"><span>{u["copy"]}</span></button></p>')
     status_cls, status_txt = c["status"]
     chips = "".join(f"<span>{p}</span>" for p in c["platforms"])
@@ -899,9 +911,9 @@ def page(slug, lang):
   </section>
 
   <section class="section summit p-cta" id="{u["cid"]}" aria-labelledby="cta-title">
-    <div class="wrap">
+    <div class="wrap"{anchor_attr}>
       <div class="summit-text">
-        <p class="label"><b>{n}</b> · {u["cta_label"]} <span class="rwr" aria-hidden="true"><i></i><i></i><i></i></span></p>
+        <p class="label"><b>{n}</b> · {c.get("cta_btn", u["cta_label"])} <span class="rwr" aria-hidden="true"><i></i><i></i><i></i></span></p>
         <h2 id="cta-title">{c["cta_h"]}</h2>
         <p>{c["cta_p"]}</p>
         <div class="mail">
