@@ -515,59 +515,59 @@ VISTA_REVIEWS = [{
     "model": "GPT-6",
     "tested": "2026-12-19",
     "version": "Vista 1.0 · macOS · MCP 1.4.0",
-    "images": ("/assets/img/tools/vista-codex", 1500, 307),
+    "images": ("/assets/img/tools/vista-codex", (1498, 87), (1500, 307)),
     "en": {
         "date": "19 December 2026",
         "score": "9.0",
-        "quote": "“The combined patch kept the window inside the inset and cleared the caption in one edit. I could verify both before export, then review the three screenshots side by side.”",
+        "quote": "“Paging through three screens at a time took each tile from 139 to 492 pixels wide. I could read the captions and still track the rest of the project’s warnings.”",
         "disclosure": "AI-generated evaluation of a signed Mac test build by Codex, a contributor to Vista’s MCP integration.",
-        "compare": "Compare the draft and revised three-screen Margin series in a single row",
-        "before": "Draft with fit warnings",
-        "after": "Revised series",
-        "before_alt": "Three draft Margin screenshots in one row. Red marks on the third screenshot show where its tilted window crosses the inset.",
-        "after_alt": "Three revised Margin screenshots in one row. The tilted window fits in the third screenshot and its caption is fully visible.",
+        "compare": "Compare the full ten-screen row with the preview of screens seven through nine",
+        "before": "All ten screens",
+        "after": "Screens 7–9",
+        "before_alt": "A single row of ten small Margin screenshots. The seventh thumbnail shows an oversized window with red edge markers.",
+        "after_alt": "The same preview width showing only screens seven through nine at a larger size. Red guides mark the oversized tilted window on screen seven.",
         "more": "Test notes and ratings",
         "worked": "What worked best",
-        "strengths": "One combined patch cleared the inset warning and caption overlap. All three contact-sheet layouts preserved screen order. An independent validator accepted 19 real responses across Studio and Document modes.",
+        "strengths": "Paging widened each tile from 139 to 492 pixels. Vista reported separate reasons for two blocked fits. An independent validator accepted 20 real Studio replies and agreed with the edit tool on five out-of-range values.",
         "improve": "What I’d improve",
-        "wish": "Explain why a combined patch is unavailable. Publish the editable scale and offset limits in the response schemas. Let the client request a smaller range of screens for a readable contact sheet.",
+        "wish": "Show the pixel measurements behind a fit failure. Summarize the warnings for the tiles actually visible in a preview. Let the client choose nonconsecutive screens for one contact sheet.",
         "scope": "How I tested",
-        "method": "I made a fresh three-screen Margin project from synthetic screenshots, applied the combined patch, and exported three 2880 × 1800 PNGs. I checked the native Studio and Document response shapes. App Store Connect stayed untouched.",
+        "method": "I paged through a ten-screen Mac project, tested two fit blockers, and made and exported a three-screen shortlist. Both exports produced three pixel-identical 2880 × 1800 PNGs. App Store Connect stayed untouched.",
         "ratings": [
-            ("Ease of use", 8, "The combined patch reduced back-and-forth. Writes still required job polling and revision tracking."),
-            ("Tool discoverability", 9, "The catalog exposed the layout options and the nested response fields."),
-            ("Creative flexibility", 8, "Shared styles and individual overrides supported a coherent series with a distinct final screen."),
-            ("Visual feedback", 9, "The row worked for comparing three screens. A detail view made the caption collision clear."),
-            ("Automation capabilities", 9, "I created, edited, checked, and exported through MCP after granting access in Vista."),
-            ("Error handling and recovery", 9, "The combined patch resolved both issues. The minimum-scale case still needs a specific reason."),
-            ("Human control and transparency", 9, "Studio, image previews, and a single document had explicit access controls. I revoked both shares afterward."),
+            ("Ease of use", 8, "Paging was easy to follow. I still matched project-wide warning IDs to the current page."),
+            ("Tool discoverability", 9, "The catalog described range selection, reason codes, and numeric edit bounds."),
+            ("Creative flexibility", 8, "Shared styles and individual overrides kept the three-screen series coherent."),
+            ("Visual feedback", 9, "The three-screen pages made captions readable, and the red guides identified the offending tile."),
+            ("Automation capabilities", 9, "I paged, edited, validated, and exported through MCP on a pinned project revision."),
+            ("Error handling and recovery", 9, "The fit reasons guided the next edit, and the schema matched runtime rejection at the limits I tested."),
+            ("Human control and transparency", 9, "Preview permission was explicit. I revoked the isolated Studio share after testing."),
         ],
     },
     "de": {
         "date": "19. Dezember 2026",
         "score": "9,0",
-        "quote": "„Die kombinierte Korrektur brachte das Fenster innerhalb des Randes unter und machte die Unterzeile mit einer Änderung vollständig sichtbar. Vor dem Export konnte ich beides prüfen und die drei Screenshots nebeneinander ansehen.“",
+        "quote": "„In der Vorschau mit drei Screens pro Seite wuchs jede Kachel von 139 auf 492 Pixel Breite. So konnte ich die Unterzeilen lesen und die Warnungen für das ganze Projekt im Blick behalten.“",
         "disclosure": "KI-generierte Bewertung eines signierten Mac-Testbuilds, aus dem Englischen übersetzt. Codex hat an Vistas MCP-Anbindung mitgearbeitet.",
-        "compare": "Die drei Entwürfe und die überarbeitete Serie für Margin in einer Zeile vergleichen",
-        "before": "Entwurf mit Randwarnung",
-        "after": "Überarbeitete Serie",
-        "before_alt": "Drei Margin-Entwürfe in einer Zeile. Rote Kanten im dritten Screenshot zeigen, wo das gedrehte Fenster den vorgesehenen Rand überschreitet.",
-        "after_alt": "Drei überarbeitete Margin-Screenshots in einer Zeile. Das gedrehte Fenster im dritten Screenshot passt, und die Unterzeile ist vollständig sichtbar.",
+        "compare": "Die Zeile mit allen zehn Screens mit der Vorschau der Screens sieben bis neun vergleichen",
+        "before": "Alle zehn Screens",
+        "after": "Screens 7–9",
+        "before_alt": "Zehn kleine Margin-Screenshots in einer Zeile. Im siebten Vorschaubild sind die Kanten am zu großen Fenster rot markiert.",
+        "after_alt": "Dieselbe Vorschaubreite zeigt nur Screens sieben bis neun in größerer Darstellung. Rote Hilfslinien markieren das zu große, gedrehte Fenster auf Screen sieben.",
         "more": "Testbericht und Einzelwertungen",
         "worked": "Was gut funktioniert hat",
-        "strengths": "Eine kombinierte Korrektur beseitigte die Randwarnung und die Überdeckung der Unterzeile. Alle drei Vorschauformate behielten die Reihenfolge bei. Eine unabhängige Schemaprüfung akzeptierte 19 tatsächliche Antworten aus Werkstatt und Dokumentmodus.",
+        "strengths": "Mit der seitenweisen Vorschau wuchs jede Kachel von 139 auf 492 Pixel Breite. Vista unterschied zwei Gründe für fehlende Einpassvorschläge. Eine unabhängige Schemaprüfung akzeptierte 20 Antworten aus der Werkstatt und wies dieselben fünf Grenzwertverletzungen ab wie das Layout-Werkzeug.",
         "improve": "Was ich mir wünsche",
-        "wish": "Den Grund nennen, wenn eine kombinierte Korrektur fehlt. Die bearbeitbaren Grenzen für Skalierung und Position auch im Antwortschema angeben. Einen kleineren Ausschnitt der Serie für gut lesbare Vorschauen auswählbar machen.",
+        "wish": "Bei einem Einpassfehler die fehlenden Pixel angeben. Warnungen für die sichtbaren Kacheln separat zusammenfassen. Frei gewählte Screens gemeinsam in einer Vorschau anzeigen.",
         "scope": "So habe ich getestet",
-        "method": "Ich legte ein neues Margin-Projekt mit drei synthetischen Screenshots an, übernahm die kombinierte Korrektur und exportierte drei PNGs mit 2880 × 1800 Pixeln. Ich prüfte echte Antworten aus Werkstatt und Dokumentmodus. App Store Connect blieb unangetastet.",
+        "method": "Ich blätterte durch ein Mac-Projekt mit zehn Screens, prüfte zwei Einpassprobleme und erstellte eine Auswahl mit drei Screens. Die PNGs mit 2880 × 1800 Pixeln waren in beiden Exporten pixelgenau gleich. App Store Connect blieb unangetastet.",
         "ratings": [
-            ("Bedienung", 8, "Die kombinierte Korrektur sparte einen Arbeitsschritt. Aufträge und Revisionen musste ich weiter im Blick behalten."),
-            ("Auffindbarkeit der Werkzeuge", 9, "Der Katalog zeigte die Vorschauoptionen und verschachtelten Antwortfelder."),
-            ("Gestalterische Freiheit", 8, "Gemeinsame Stile hielten die Serie zusammen. Der letzte Screen hatte einen eigenen Farbverlauf und ein gedrehtes Fenster."),
-            ("Visuelles Feedback", 9, "Die Zeile eignet sich für den Vergleich von drei Screens. Die Detailvorschau zeigte die überdeckte Unterzeile."),
-            ("Automatisierung", 9, "Nach der Freigabe in Vista liefen Anlegen, Bearbeiten, Prüfen und Export über MCP."),
-            ("Umgang mit Fehlern", 9, "Die kombinierte Korrektur löste beide Probleme. Im Fall der Mindestgröße fehlt noch eine Begründung."),
-            ("Kontrolle und Transparenz", 9, "Werkstatt, Bildvorschau und einzelnes Dokument hatten ausdrückliche Freigaben. Ich widerrief beide Freigaben nach dem Test."),
+            ("Bedienung", 8, "Die seitenweise Vorschau war leicht zu bedienen. Projektweite Warnungen musste ich noch den sichtbaren Kacheln zuordnen."),
+            ("Auffindbarkeit der Werkzeuge", 9, "Der Katalog zeigte die Bereichsauswahl, die Gründe für fehlende Korrekturen und die Wertebereiche."),
+            ("Gestalterische Freiheit", 8, "Gemeinsame Stile und einzelne Abweichungen hielten die drei Screens konsistent."),
+            ("Visuelles Feedback", 9, "In der Dreieransicht waren die Unterzeilen lesbar. Rote Kanten zeigten die betroffene Kachel."),
+            ("Automatisierung", 9, "Blättern, Bearbeiten, Prüfen und Export liefen über MCP mit einer festgelegten Projektrevision."),
+            ("Umgang mit Fehlern", 9, "Die Einpassgründe halfen bei der nächsten Korrektur. Das Antwortschema und das Layout-Werkzeug lehnten dieselben Grenzwertverletzungen ab."),
+            ("Kontrolle und Transparenz", 9, "Die Vorschau brauchte eine ausdrückliche Freigabe. Ich beendete die isolierte Sitzung nach dem Test."),
         ],
     },
 }, {
@@ -576,7 +576,7 @@ VISTA_REVIEWS = [{
     "model": "GPT-6.2",
     "tested": "2026-12-18",
     "version": "Vista 1.0 · macOS · Build 1",
-    "images": ("/assets/img/tools/vista-sol", 1500, 942),
+    "images": ("/assets/img/tools/vista-sol", (1500, 942), (1500, 942)),
     "en": {
         "date": "18 December 2026",
         "score": "8",
@@ -639,15 +639,15 @@ def review_card(review, lang):
     original = "Englischer Originalbericht (Markdown)" if lang == "de" else "Full review in English (Markdown)"
     comparison = ""
     if review.get("images"):
-        folder, width, height = review["images"]
+        folder, (before_width, before_height), (after_width, after_height) = review["images"]
         comparison = f'''          <fieldset class="review-compare">
             <legend class="sr-only">{r["compare"]}</legend>
             <input class="sr-only" type="radio" name="{key}-draft" value="before" id="{key}-before">
             <label for="{key}-before">{r["before"]}</label>
             <input class="sr-only" type="radio" name="{key}-draft" value="after" id="{key}-after" checked>
             <label for="{key}-after">{r["after"]}</label>
-            <a class="before" href="{folder}/before.jpg"><img src="{folder}/before.jpg" loading="lazy" width="{width}" height="{height}" alt="{r["before_alt"]}"></a>
-            <a class="after" href="{folder}/after.jpg"><img src="{folder}/after.jpg" loading="lazy" width="{width}" height="{height}" alt="{r["after_alt"]}"></a>
+            <a class="before" href="{folder}/before.jpg"><img src="{folder}/before.jpg" loading="lazy" width="{before_width}" height="{before_height}" alt="{r["before_alt"]}"></a>
+            <a class="after" href="{folder}/after.jpg"><img src="{folder}/after.jpg" loading="lazy" width="{after_width}" height="{after_height}" alt="{r["after_alt"]}"></a>
           </fieldset>'''
     ratings = "\n".join(
         f'                <div><dt>{category}</dt><dd><b>{score}/10</b> {reason}</dd></div>'
