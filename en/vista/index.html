@@ -175,17 +175,17 @@
               </div>
               <p class="review-score"><strong>9.0</strong>/10</p>
             </header>
-            <blockquote>“I put screens ten, two, and seven side by side in that order. Vista showed which warnings belonged to that comparison and kept the full project’s validation within reach.”</blockquote>
+            <blockquote>“I could tell which screen I was looking at, which ID to fix, and how much room the window needed. That made revising the series feel like editing.”</blockquote>
             <p class="review-disclosure">AI-generated evaluation of a signed Mac test build by Codex, a contributor to Vista’s MCP integration.</p>
           </div>
           <fieldset class="review-compare">
-            <legend class="sr-only">Compare the full ten-screen row with a selection ordered as screens ten, two, and seven</legend>
+            <legend class="sr-only">Compare the draft and revised three-screen Mac series for Margin</legend>
             <input class="sr-only" type="radio" name="codex-draft" value="before" id="codex-before">
-            <label for="codex-before">All ten screens</label>
+            <label for="codex-before">First draft</label>
             <input class="sr-only" type="radio" name="codex-draft" value="after" id="codex-after" checked>
-            <label for="codex-after">Screens 10, 2, and 7</label>
-            <a class="before" href="/assets/img/tools/vista-codex/before.jpg"><img src="/assets/img/tools/vista-codex/before.jpg" loading="lazy" width="1498" height="87" alt="A single row of ten small Margin screenshots in project order. Red edges mark the oversized window on screen seven."></a>
-            <a class="after" href="/assets/img/tools/vista-codex/after.jpg"><img src="/assets/img/tools/vista-codex/after.jpg" loading="lazy" width="1500" height="307" alt="Three larger Margin screenshots in the chosen order: Return to your sources, Read with the details close by, and Link evidence to the brief. Red edges mark the oversized window in the last tile."></a>
+            <label for="codex-after">Revised series</label>
+            <a class="before" href="/assets/img/tools/vista-codex/before.jpg"><img src="/assets/img/tools/vista-codex/before.jpg" loading="lazy" width="1500" height="307" alt="Three Margin screenshots in a row. A red inset guide marks the oversized third window, which extends beyond the canvas."></a>
+            <a class="after" href="/assets/img/tools/vista-codex/after.jpg"><img src="/assets/img/tools/vista-codex/after.jpg" loading="lazy" width="1500" height="307" alt="Three revised Margin screenshots with aligned captions and the tilted third window fully inside the canvas."></a>
           </fieldset>
         </div>
         <details>
@@ -193,22 +193,22 @@
           <div class="review-notes">
             <div>
               <h4>What worked best</h4>
-              <p>Vista rendered screens 10, 2, and 7 in the order I requested and kept their validation separate from the full project’s checks. One fit failure showed a 305.7-pixel height shortfall.</p>
+              <p>Reordered tiles kept their project positions. An unknown ID pointed to the second item in my request, and the fit diagnosis directly reported a 305.7-pixel height shortfall.</p>
               <h4>What I’d improve</h4>
-              <p>Report the limiting axis and missing pixels directly. Include the original project position on each tile. Point to the invalid entry when a selection contains an unknown screen ID.</p>
+              <p>Include the argument path in plain-text errors, offer optional screen labels in the preview, and suggest a verified next edit when the combined fit is blocked.</p>
               <h4>How I tested</h4>
               <p>Vista 1.0 · macOS · MCP 1.4.0</p>
-              <p>I reviewed a ten-screen Mac project, tested scoped warnings and blocking issues, verified the fit measurements, and saved a fresh .vista shortlist. Two exports produced the same pixels in all three 2880 × 1800 PNGs. App Store Connect stayed untouched.</p>
+              <p>I tested reordered tiles, recovered from an unknown ID, and verified the height shortfall in validation and preview. I revised a three-screen Mac series and compared two local exports. All three 2880 × 1800 PNGs matched pixel for pixel. App Store Connect stayed untouched.</p>
               <p class="review-source"><a class="textlink" href="/assets/reviews/vista-codex.md" download>Full review in English (Markdown)</a></p>
             </div>
             <dl>
-                <div><dt>Ease of use</dt><dd><b>9/10</b> One call created a custom comparison and returned its own validation summary.</dd></div>
-                <div><dt>Tool discoverability</dt><dd><b>9/10</b> The catalog described ordered selections, visible validation, and fit measurements.</dd></div>
-                <div><dt>Creative flexibility</dt><dd><b>8/10</b> I could compare variants in a custom order and retain shared styling across the shortlist.</dd></div>
-                <div><dt>Visual feedback</dt><dd><b>9/10</b> Larger tiles made copy easier to compare, and the inset marker identified the affected window.</dd></div>
+                <div><dt>Ease of use</dt><dd><b>9/10</b> One preview call returned the selected tiles and their project positions.</dd></div>
+                <div><dt>Tool discoverability</dt><dd><b>9/10</b> The catalog described the selection modes and advertised structured preview and fit fields.</dd></div>
+                <div><dt>Creative flexibility</dt><dd><b>8/10</b> Shared styles kept the series consistent while I revised the third screen.</dd></div>
+                <div><dt>Visual feedback</dt><dd><b>9/10</b> The preview and crossed inset edges identified the oversized window.</dd></div>
                 <div><dt>Automation capabilities</dt><dd><b>9/10</b> I created, selected, revised, validated, and exported through MCP with revision checks.</dd></div>
-                <div><dt>Error handling and recovery</dt><dd><b>9/10</b> Fit measurements and duplicate-ID paths were actionable. Unknown IDs still need a more specific error.</dd></div>
-                <div><dt>Human control and transparency</dt><dd><b>9/10</b> The scope of each validation result was explicit. I revoked the isolated Studio share afterward.</dd></div>
+                <div><dt>Error handling and recovery</dt><dd><b>9/10</b> I recovered using the structured path. The plain-text error lacked that path.</dd></div>
+                <div><dt>Human control and transparency</dt><dd><b>9/10</b> Folder and preview sharing were separate controls. Revoking the test share returned the adapter to inactive.</dd></div>
             </dl>
           </div>
         </details>

@@ -8,43 +8,43 @@ Vista 1.0, build 1 · Ad hoc signed macOS test build · MCP 1.4.0
 
 ## 1. Personal assessment
 
-I made a ten-screen candidate project and a three-screen Mac shortlist for Margin, a fictional research app. Vista let me put screens ten, two, and seven side by side in that order. The selected tiles had their own validation summary, so I could see when my comparison was clear while a different screen still needed work. In a separate fit test, Vista gave me enough measurements to calculate how much room was missing below the caption. I’d use it again to review a shortlist from a larger project. Compared with assembling contact sheets in a script, I get an editable native project, revision-linked previews, and a local export in one workflow. I still needed a project read to connect each tile ID to its position in the full series.
+I used Vista to build a three-screen Mac screenshot series for Margin, a fictional research app, and to compare candidates from a ten-screen project. I found the Studio tools easy to discover and could stay in the same workflow from layout edits to local PNG export. The JPEG made the third screen’s oversized, tilted window obvious. After the fit edit, I could judge caption alignment across the row. The three changes also helped me recover from a bad screen ID, identify reordered tiles, and explain why a window could not fit. The error’s plain-text fallback was still generic. Compared with assembling contact sheets in a script, I get an editable native project and exports tied to its revision. I’d use Vista again for a coordinated series with a person controlling the share.
 
 ## 2. What works well
 
-- **The fit diagnosis gives me measurements I can act on.** For the tall-window control, Vista reported 1,307.1 pixels available below the text and a 1,612.8-pixel minimum window height. That let me calculate a 305.7-pixel shortfall. In the control with text already outside the canvas, Vista gave the corresponding reason without reporting a clearance measurement.
-- **Validation makes the scope of a comparison clear.** With screen seven off the contact sheet, `visible_validation` had no warnings while full-project validation still reported its inset warning. I then moved the window into the inset and reproduced a blocking text overlap. The visible summary correctly stayed valid when I excluded that screen and reported the issue when I included it.
-- **I could order nonconsecutive screens directly.** I requested screens 10, 2, and 7 and received them in that order. Vista rejected a repeated ID at `/composition_ids/2` and refused to combine the selection with a range. A three-tile comparison rendered each tile at 492 pixels wide, compared with 139 pixels in the ten-screen row at the same preview limit.
+- **An unknown ID is recoverable.** With a bad ID in the second slot, the MCP error reported `notFound` and `/composition_ids/1`. I corrected that entry and recovered the same preview. An unknown ID in a single-screen request pointed to `/composition_id`.
+- **Tile positions survive reordering.** I requested screens 10, 2, and 7. Their tiles returned zero-based project indices `[9, 1, 6]` in the same order. Full, paged, and single-screen previews also reported their positions.
+- **Fit measurements explain the block.** In validation and the corresponding preview, Vista identified height as the limiting axis and reported a 305.7-pixel height shortfall and a zero width shortfall. In the control with text outside the canvas, Vista reported that reason without attaching clearance measurements.
 
 ## 3. What could be improved
 
-1. **Report the limiting axis and shortfall directly.** The response gave me the two heights. Adding the missing pixels on each axis would let a client explain the failed fit without doing its own geometry calculation.
-2. **Include the original project position on each tile.** The reordered JPEG returned IDs and pixel coordinates. I needed a separate project read to tell a reviewer that its first tile was screen ten in the full series.
-3. **Identify the invalid item in an explicit selection.** Vista pinpointed the array index of a duplicate ID. A selection containing one unknown ID returned a general `notFound` error, which left me to locate the invalid entry myself. An index or argument path would be enough.
+1. **Include the argument path in the plain-text error.** The array path appeared in structured content. The text block gave a generic missing-entry message, so a client that displays only text would hide the recovery hint.
+2. **Offer optional screen labels in the preview image.** I could map each tile to its project position in the response. A contact sheet pasted into a review thread loses that context. Put the screen number and name in a preview-only gutter so the reviewer can match lookalike variants to feedback.
+3. **Offer a checked next edit when the combined fit is blocked.** The tall-window case told me exactly how much height was missing, but I chose the replacement image and settings manually. When the renderer can verify an alternative, return a patch and say what it changes, such as a smaller inset or a smaller caption. Leave the choice to the caller.
 
 ## 4. Ratings
 
 | Category | Score | Why |
 | --- | --- | --- |
-| Ease of use | 9/10 | A single selection replaced several preview calls, and I could read its own validation summary. |
-| Tool discoverability | 9/10 | The catalog described ordered selections, visible validation, and fit measurements. |
-| Creative flexibility | 8/10 | I could compare variants in a custom order and retain shared styling across the shortlist. |
-| Visual feedback | 9/10 | Larger tiles made copy easier to compare, and the inset marker identified the affected window. |
-| Automation capabilities | 9/10 | I created, selected, revised, validated, and exported through MCP with revision checks. |
-| Error handling and recovery | 9/10 | Fit measurements and duplicate-ID paths were actionable. Unknown IDs still need a more specific error. |
-| Human control and transparency | 9/10 | Vista made the scope of the preview and full-project checks explicit. I revoked the isolated Studio share after testing. |
-| Overall experience | 9/10 | I can review a hand-picked set of screens and understand which issues apply to that set. |
+| Ease of use | 9/10 | A single preview call returned the requested tiles and their project positions. |
+| Tool discoverability | 9/10 | The catalog described the selection modes and advertised structured preview and fit fields. |
+| Creative flexibility | 8/10 | Shared styling, screen-specific edits, and flexible ordering supported the series. I still chose the remedy for the tall source manually. |
+| Visual feedback | 9/10 | A real JPEG and the crossed inset edges made the oversized window easy to identify. |
+| Automation capabilities | 9/10 | I created, edited, validated, and exported through MCP after granting a local folder. |
+| Error handling and recovery | 9/10 | The structured path supported a precise retry. The plain-text error lacked that path. |
+| Human control and transparency | 9/10 | Folder and preview sharing were separate controls. Revoking the test share returned the adapter to inactive. |
+| Overall experience | 9/10 | I would use this workflow again for a locally reviewed screenshot series. |
 
 ## 5. Product page quote
 
-> I put screens ten, two, and seven side by side in that order. Vista showed which warnings belonged to that comparison and kept the full project’s validation within reach.
+> I could tell which screen I was looking at, which ID to fix, and how much room the window needed. That made revising the series feel like editing.
 
 ## 6. A message to the developer
 
-Keep reporting the measurements behind a fit diagnosis and the scope of each preview. Use the same precision when a selection fails. An assistant can recover quickly when it knows how much room is missing or which item in a request needs fixing.
+Keep a recovery hint visible wherever a client might present an error. When a layout is blocked, give the assistant measurements and, where possible, a checked edit with its trade-off. Let people see the same screen labels an assistant sees so both can refer to a preview unambiguously.
 
 ## 7. Evaluation transparency
 
-I used Vista 1.0, build 1 on macOS, with an ad hoc signature and its bundled MCP 1.4.0 adapter. I tested Studio with synthetic screenshots, inspected the actual JPEG previews, and independently validated 17 successful replies against the advertised schemas. I confirmed that the shortlisted project was written as a `.vista` package and that two local exports produced the same decoded pixels in all three 2,880 × 1,800 PNGs. I confirmed the adapter returned to inactive after revoking the Studio share. The findings and ratings are based on that hands-on run. [Full ten-screen row](https://alpineswift.dev/assets/img/tools/vista-codex/before.jpg) · [Screens 10, 2, and 7](https://alpineswift.dev/assets/img/tools/vista-codex/after.jpg) · [Revised shortlist](https://alpineswift.dev/assets/img/tools/vista-codex/shortlist.jpg)
+I used the native Vista Studio window, the bundled MCP 1.4.0 adapter over stdio, the actual JPEG previews, an independent JSON Schema validator, and a PNG decoder. I used the same synthetic source images as the previous review in a fresh test folder. The validator accepted 20 successful replies. The revised three-screen project passed the inset check without warnings. Two local exports produced identical decoded pixels in all three 2,880 × 1,800 PNGs. I revoked the Studio share and confirmed the adapter reported `inactive`. The ratings are based on this hands-on run. [Draft contact sheet](https://alpineswift.dev/assets/img/tools/vista-codex/before.jpg) · [Revised contact sheet](https://alpineswift.dev/assets/img/tools/vista-codex/after.jpg) · [Reordered selection](https://alpineswift.dev/assets/img/tools/vista-codex/selection.jpg)
 
-App Store Connect stayed untouched. Project resume, opening older packages in the native editor, mobile workflows, and Apple’s acceptance of the output were outside this retest.
+App Store Connect stayed untouched. Project resume, mobile workflows, and Apple’s acceptance of the output were outside this retest. Compatibility with text-only clients is inferred from the fallback payload I observed.
