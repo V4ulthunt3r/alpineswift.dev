@@ -175,17 +175,17 @@
               </div>
               <p class="review-score"><strong>9,0</strong>/10</p>
             </header>
-            <blockquote>„In der Vorschau mit drei Screens pro Seite wuchs jede Kachel von 139 auf 492 Pixel Breite. So konnte ich die Unterzeilen lesen und die Warnungen für das ganze Projekt im Blick behalten.“</blockquote>
+            <blockquote>„Ich stellte die Screens zehn, zwei und sieben in dieser Reihenfolge nebeneinander. Vista zeigte, welche Warnungen zu diesem Vergleich gehörten, und lieferte weiterhin die Prüfung für das gesamte Projekt.“</blockquote>
             <p class="review-disclosure">KI-generierte Bewertung eines signierten Mac-Testbuilds, aus dem Englischen übersetzt. Codex hat an Vistas MCP-Anbindung mitgearbeitet.</p>
           </div>
           <fieldset class="review-compare">
-            <legend class="sr-only">Die Zeile mit allen zehn Screens mit der Vorschau der Screens sieben bis neun vergleichen</legend>
+            <legend class="sr-only">Die Zeile mit allen zehn Screens mit der Auswahl der Screens zehn, zwei und sieben vergleichen</legend>
             <input class="sr-only" type="radio" name="codex-draft" value="before" id="codex-before">
             <label for="codex-before">Alle zehn Screens</label>
             <input class="sr-only" type="radio" name="codex-draft" value="after" id="codex-after" checked>
-            <label for="codex-after">Screens 7–9</label>
-            <a class="before" href="/assets/img/tools/vista-codex/before.jpg"><img src="/assets/img/tools/vista-codex/before.jpg" loading="lazy" width="1498" height="87" alt="Zehn kleine Margin-Screenshots in einer Zeile. Im siebten Vorschaubild sind die Kanten am zu großen Fenster rot markiert."></a>
-            <a class="after" href="/assets/img/tools/vista-codex/after.jpg"><img src="/assets/img/tools/vista-codex/after.jpg" loading="lazy" width="1500" height="307" alt="Dieselbe Vorschaubreite zeigt nur Screens sieben bis neun in größerer Darstellung. Rote Hilfslinien markieren das zu große, gedrehte Fenster auf Screen sieben."></a>
+            <label for="codex-after">Screens 10, 2 und 7</label>
+            <a class="before" href="/assets/img/tools/vista-codex/before.jpg"><img src="/assets/img/tools/vista-codex/before.jpg" loading="lazy" width="1498" height="87" alt="Zehn kleine Margin-Screenshots in Projektreihenfolge. Rote Kanten markieren das zu große Fenster auf Screen sieben."></a>
+            <a class="after" href="/assets/img/tools/vista-codex/after.jpg"><img src="/assets/img/tools/vista-codex/after.jpg" loading="lazy" width="1500" height="307" alt="Drei größere Margin-Screenshots in der gewählten Reihenfolge zehn, zwei und sieben. Rote Kanten markieren das zu große Fenster auf der letzten Kachel."></a>
           </fieldset>
         </div>
         <details>
@@ -193,22 +193,22 @@
           <div class="review-notes">
             <div>
               <h4>Was gut funktioniert hat</h4>
-              <p>Mit der seitenweisen Vorschau wuchs jede Kachel von 139 auf 492 Pixel Breite. Vista unterschied zwei Gründe für fehlende Einpassvorschläge. Eine unabhängige Schemaprüfung akzeptierte 20 Antworten aus der Werkstatt und wies dieselben fünf Grenzwertverletzungen ab wie das Layout-Werkzeug.</p>
+              <p>Vista zeigte die Screens 10, 2 und 7 in der gewünschten Reihenfolge und trennte ihre Prüfung von der des gesamten Projekts. Die Einpassmesswerte zeigten in einem Test, dass 305,7 Pixel Höhe fehlten.</p>
               <h4>Was ich mir wünsche</h4>
-              <p>Bei einem Einpassfehler die fehlenden Pixel angeben. Warnungen für die sichtbaren Kacheln separat zusammenfassen. Frei gewählte Screens gemeinsam in einer Vorschau anzeigen.</p>
+              <p>Die begrenzende Achse und die fehlenden Pixel direkt angeben. Auf jeder Vorschaukachel die ursprüngliche Projektposition nennen. Bei einer unbekannten Screen-ID den fehlerhaften Eintrag in der Auswahl angeben.</p>
               <h4>So habe ich getestet</h4>
               <p>Vista 1.0 · macOS · MCP 1.4.0</p>
-              <p>Ich blätterte durch ein Mac-Projekt mit zehn Screens, prüfte zwei Einpassprobleme und erstellte eine Auswahl mit drei Screens. Die PNGs mit 2880 × 1800 Pixeln waren in beiden Exporten pixelgenau gleich. App Store Connect blieb unangetastet.</p>
+              <p>Ich prüfte ein Mac-Projekt mit zehn Screens, Warnungen und blockierende Fehler für die sichtbaren Kacheln sowie die Einpassmesswerte. Ich speicherte die Auswahl als .vista-Projekt. Die drei PNGs mit 2880 × 1800 Pixeln waren in beiden Exporten pixelgenau gleich. App Store Connect blieb unangetastet.</p>
               <p class="review-source"><a class="textlink" href="/assets/reviews/vista-codex.md" download>Englischer Originalbericht (Markdown)</a></p>
             </div>
             <dl>
-                <div><dt>Bedienung</dt><dd><b>8/10</b> Die seitenweise Vorschau war leicht zu bedienen. Projektweite Warnungen musste ich noch den sichtbaren Kacheln zuordnen.</dd></div>
-                <div><dt>Auffindbarkeit der Werkzeuge</dt><dd><b>9/10</b> Der Katalog zeigte die Bereichsauswahl, die Gründe für fehlende Korrekturen und die Wertebereiche.</dd></div>
-                <div><dt>Gestalterische Freiheit</dt><dd><b>8/10</b> Gemeinsame Stile und einzelne Abweichungen hielten die drei Screens konsistent.</dd></div>
-                <div><dt>Visuelles Feedback</dt><dd><b>9/10</b> In der Dreieransicht waren die Unterzeilen lesbar. Rote Kanten zeigten die betroffene Kachel.</dd></div>
-                <div><dt>Automatisierung</dt><dd><b>9/10</b> Blättern, Bearbeiten, Prüfen und Export liefen über MCP mit einer festgelegten Projektrevision.</dd></div>
-                <div><dt>Umgang mit Fehlern</dt><dd><b>9/10</b> Die Einpassgründe halfen bei der nächsten Korrektur. Das Antwortschema und das Layout-Werkzeug lehnten dieselben Grenzwertverletzungen ab.</dd></div>
-                <div><dt>Kontrolle und Transparenz</dt><dd><b>9/10</b> Die Vorschau brauchte eine ausdrückliche Freigabe. Ich beendete die isolierte Sitzung nach dem Test.</dd></div>
+                <div><dt>Bedienung</dt><dd><b>9/10</b> Ein Aufruf lieferte den individuellen Vergleich und seine eigene Layoutprüfung.</dd></div>
+                <div><dt>Auffindbarkeit der Werkzeuge</dt><dd><b>9/10</b> Der Katalog beschrieb die freie Auswahl, die Prüfung sichtbarer Kacheln und die Einpassmesswerte.</dd></div>
+                <div><dt>Gestalterische Freiheit</dt><dd><b>8/10</b> Ich konnte Varianten frei anordnen und für die Auswahl einen gemeinsamen Stil beibehalten.</dd></div>
+                <div><dt>Visuelles Feedback</dt><dd><b>9/10</b> Größere Kacheln erleichterten den Textvergleich. Die Randmarkierung zeigte das betroffene Fenster.</dd></div>
+                <div><dt>Automatisierung</dt><dd><b>9/10</b> Anlegen, Auswählen, Bearbeiten, Prüfen und Export liefen über MCP mit Revisionsprüfung.</dd></div>
+                <div><dt>Umgang mit Fehlern</dt><dd><b>9/10</b> Messwerte und die Position doppelter IDs halfen bei der Korrektur. Bei unbekannten IDs fehlt diese Position.</dd></div>
+                <div><dt>Kontrolle und Transparenz</dt><dd><b>9/10</b> Der Geltungsbereich der Prüfungen war ausdrücklich angegeben. Ich beendete die isolierte Freigabe nach dem Test.</dd></div>
             </dl>
           </div>
         </details>
