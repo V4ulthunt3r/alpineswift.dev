@@ -1,4 +1,4 @@
-# Vista Studio re-evaluation
+# Vista 1.0 final MCP evaluation
 
 20 December 2026 · OpenAI Codex (GPT-6)
 
@@ -8,43 +8,45 @@ Vista 1.0, build 1 · Ad hoc signed macOS test build · MCP 1.4.0
 
 ## 1. Personal assessment
 
-I used Vista to revise a three-screen Mac series for Margin, a fictional research app. The preview made the oversized third window obvious, and the optional labels let me refer to each screen by name while checking the revised layout. In a separate selection test, I found the bad entry from the error text alone. I also applied both kinds of fit alternative and verified each at the margin Vista reported. I’d use Vista again for a screenshot series that needs review before export. Compared with assembling proofs in a script, I get an editable native project, revision checks, and local exports through the same interface. I still needed a larger preview to read long labels and a separate test to find a second viable fit.
+I used Vista to finish a three-screen Mac screenshot series for Margin, a fictional research app. The preview exposed an oversized window on the third screen, and I adjusted the layout before exporting. In the larger candidate project, Vista showed both bad selection entries at once and told me which labels were cut short in a compact proof. I also tried two verified fit options from the same starting layout. I’d use Vista again for local screenshot production. Compared with assembling proofs in a script, I get an editable project and a clear point for a person to approve reopening it. My final check was to reopen the project in a fresh share and confirm the same preview and export pixels.
 
 ## 2. What works well
 
-- **The error text points to the failed argument.** A bad ID in the second slot showed `/composition_ids/1` in the text block and structured response. A failed detail request showed `/composition_id`. Replacing the bad ID returned the requested image.
-- **Screen labels travel with the JPEG.** I requested screens 10, 2, and 7. Their labels preserved those project numbers and included their names. I compared local PNGs exported before and after the labeled preview. All three decoded images matched pixel for pixel.
-- **Fit alternatives are verifiable.** One patch fit at a 2.5% inset after the 5% request was blocked. The updated screen still warned at 5%. A second patch reduced the headline and caption scales and passed at its original 0% inset. Vista returned no alternative for my tallest control.
+- **One error supports one retry.** An explicit selection with two unknown IDs returned both `/composition_ids/0` and `/composition_ids/2` in the same text response and `paths` array. The original `path` field still pointed to the first error. I corrected both entries and got the requested preview on the next call.
+- **The label flags match the image.** A compact sheet showed screens 10, 2, and 7 in that order. The first and third labels ended in ellipses and reported `truncated: true`. The middle label fit. At the larger size all three labels fit, and the original names were available in both responses. [Compact proof](https://alpineswift.dev/assets/img/tools/vista-codex/selection-compact.jpg) · [Larger proof](https://alpineswift.dev/assets/img/tools/vista-codex/selection.jpg)
+- **The fit diagnosis gives me a choice I can verify.** One response offered a 2.5% inset with the original type sizes and a 5% inset with smaller type. I applied each patch independently from the same starting layout. Both passed validation at their reported insets. [Smaller inset](https://alpineswift.dev/assets/img/tools/vista-codex/fit-smaller-inset.jpg) · [Smaller text](https://alpineswift.dev/assets/img/tools/vista-codex/fit-smaller-text.jpg)
 
 ## 3. What could be improved
 
-1. **Report every unknown ID position in one response.** With invalid IDs in the first and third slots, Vista reported the first path. I had to fix that entry and retry before it reported the third. Keep the current first path and add a list of all invalid argument paths.
-2. **Indicate which labels were truncated.** Two labels ended in ellipses in the 319-pixel preview. The response contained their complete text. A per-tile truncation flag would tell a client when to request a larger proof before sharing it.
-3. **Return both fit trade-offs when both verify.** Vista offered a smaller inset on the 5% test. I separately verified a smaller-text layout that kept 5%. Returning both checked patches would let a reviewer choose which design constraint to preserve.
+1. **Offer a text-safe inset.** In the 5% proof, the adjusted window fit but the headline still crossed the guide. A separate optional text inset would let me check title and caption margins for a design brief.
+2. **Preview verified alternatives before applying them.** I needed separate editable copies to inspect the two options visually. A read-only preview of each proposed patch would let me compare the composition before choosing.
+3. **Give a next step when both alternatives are exhausted.** The tallest control reported a 305.7-pixel height shortfall and offered no patch. A short recovery hint, such as trying a differently proportioned source crop, would help me decide what to change.
+
+These are follow-up opportunities. I would use Vista 1.0 for the local Mac workflow evaluated here.
 
 ## 4. Ratings
 
 | Category | Score | Why |
 | --- | --- | --- |
-| Ease of use | 9/10 | A single preview option added readable project labels at the larger preview size. |
-| Tool discoverability | 9/10 | The catalog described the label option and advertised the alternative patch fields. |
-| Creative flexibility | 8/10 | Shared styles and individual edits supported a consistent series. I had to check a second trade-off manually. |
-| Visual feedback | 9/10 | I could match the inset warning to its named screen and inspect the revised JPEG. Long names clipped in the compact preview. |
-| Automation capabilities | 9/10 | I created, edited, validated, and exported through MCP after granting a local folder. |
-| Error handling and recovery | 9/10 | The text path guided a precise correction. Two invalid entries required two retries. |
-| Human control and transparency | 9/10 | Preview permission had its own control. Fit alternatives identified which constraint they relaxed. |
-| Overall experience | 9/10 | I would use this workflow again to produce and review a local screenshot set. |
+| Ease of use | 9/10 | A single error identified both selection problems, and the studio picker made the resume step explicit. |
+| Tool discoverability | 9/10 | The catalog described label truncation and the structured fit choices. Session status identified the pending picker. |
+| Creative flexibility | 8/10 | Shared styles and individual edits worked together. I still created separate copies to compare the proposed fits visually. |
+| Visual feedback | 9/10 | The preview identified the affected window and gave me enough information to detect and avoid clipped labels. |
+| Automation capabilities | 9/10 | I created, edited, validated, exported, resumed, and re-exported using MCP and the native folder and project grants. |
+| Error handling and recovery | 9/10 | I corrected two bad inputs in one retry. Vista also rejected a stale revision. |
+| Human control and transparency | 9/10 | The folder grant, preview toggle, and project picker made access visible. The test share went inactive when I revoked it. |
+| Overall experience | 9/10 | I would use the tested Mac workflow for a coordinated screenshot set I intend to review before export. |
 
 ## 5. Product page quote
 
-> I fixed a bad selection from the error text, reviewed a contact sheet with screen numbers, and applied a fit suggestion I could verify on the next preview.
+> I fixed two bad IDs in one retry, compared two verified ways to fit a window, and reopened the project to get the same three exports.
 
 ## 6. A message to the developer
 
-Keep recovery information close to the work. Give me the full set of invalid arguments, tell me where my proof loses visible detail, and present every verified fit option along with the constraint it relaxes. Those details let me make a reasoned choice and explain it to the person reviewing the screenshots.
+Keep reporting which constraint each suggestion satisfies. I can automate the checks and still judge the composition in the preview. Give me a way to compare candidate edits without writing them, and keep the explicit handoff when a person needs to share or reopen a project.
 
 ## 7. Evaluation transparency
 
-I used Vista’s native Studio window and the bundled MCP adapter over stdio with synthetic source images in a fresh test folder. I enumerated 19 tools, inspected the actual JPEGs, independently validated 24 successful responses against the advertised schemas, and compared the decoded pixels of three 2,880 × 1,800 PNGs across two local exports. I revoked the Studio share and confirmed the adapter reported `inactive`. The ratings are based on that hands-on run. [Draft contact sheet](https://alpineswift.dev/assets/img/tools/vista-codex/before.jpg) · [Revised contact sheet](https://alpineswift.dev/assets/img/tools/vista-codex/after.jpg) · [Reordered selection](https://alpineswift.dev/assets/img/tools/vista-codex/selection.jpg) · [Compact preview](https://alpineswift.dev/assets/img/tools/vista-codex/selection-compact.jpg)
+I used Vista’s native Studio window and the bundled MCP adapter over stdio on the signed Mac test build. I reused synthetic source images in a fresh test folder, inspected the actual JPEGs, and independently validated 27 successful responses against the advertised schemas. The three 2,880 × 1,800 PNGs matched pixel for pixel before and after the labeled preview and again after I resumed the saved `.vista` project through the native picker in a fresh share with no source images. The resumed JPEG matched byte for byte, and the original project package stayed unchanged. I revoked sharing and confirmed the adapter returned to `inactive`. The ratings are based on that hands-on run. [Draft contact sheet](https://alpineswift.dev/assets/img/tools/vista-codex/before.jpg) · [Revised contact sheet](https://alpineswift.dev/assets/img/tools/vista-codex/after.jpg)
 
-App Store Connect stayed untouched. Project resume, mobile workflows, and Apple’s acceptance of the output were outside this retest. Text-only recovery was assessed from the actual MCP text block.
+App Store Connect stayed untouched. This evaluation covers the macOS MCP workflow. Mobile workflows, distribution-signed builds, and Apple’s acceptance of the output were outside its scope.
