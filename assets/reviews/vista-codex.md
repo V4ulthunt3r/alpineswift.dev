@@ -8,43 +8,43 @@ Vista 1.0, build 1 · Ad hoc signed macOS test build · MCP 1.4.0
 
 ## 1. Personal assessment
 
-I designed a three-screen Mac listing for Margin, a fictional research app. Vista’s tool catalog made the preview controls easy to find, and I could carry one visual style across the series while giving the last screen its own gradient and tilt. The red edges told me which window needed attention. When scaling around its current center was impossible, I applied Vista’s position and scale patch directly. That cleared the fit warning and exposed a separate caption overlap that took another edit. Vista also gave me the exact field to retry after I sent a mixed-case typo. I’d use it again for a listing with prepared screenshots. Compared with a scripted renderer, I get an editable native project, revision-linked feedback, and local PNG exports in the same workflow.
+I made a fresh three-screen Mac listing for Margin, a fictional research app. Vista’s tool catalog exposed the preview layouts and the two response schemas. I could compare the series in a row and inspect the angled window on its own. The fit-only suggestion reproduced the caption overlap from my previous run. On a fresh copy, the combined patch cleared the overlap and fit the window inside the requested inset in one edit. I verified the replies against the advertised schemas and exported three PNGs. I’d use Vista again with prepared screenshots. Compared with a scripted renderer, I get an editable native project and a preview tied to the revision I’m about to export. I still need to choose how much of a longer series I can inspect at once.
 
 ## 2. What works well
 
-- **The fit diagnosis gives me an edit to try.** With a 20% inset, Vista returned `image_x: 5`, `image_y: 0`, and `image_scale: 66.4` for the oversized window. Applying those values cleared the fit warning and preserved its −3° rotation. At a 50% inset, Vista reported an empty fit area and omitted the patch.
-- **The contact sheet points to the problem.** Only the third tile showed solid red on the left, right, and bottom edges. Its `fit_warning_edges` matched the JPEG and identified the same screen as validation. The three final PNGs matched pixel for pixel across two exports around an annotated preview. A separate cropped-window control also exported identical pixels before and after a preview with red edges.
-- **A typo is recoverable without a partial edit.** Both `imageSclae` and `IMAGE-SCLAE` suggested `image_scale`. Vista rejected the malformed batch before creating a job, and I corrected it and retried with the same request ID. It withheld suggestions for ambiguous `imageZ` and when `image_scale` was already present.
+- **One patch fixed both layout problems.** At a 20% inset, the fit-only patch left the subline covered. Applying the combined patch directly to a fresh copy moved the window’s vertical offset from 39% to 0%, set its scale to 66.4%, and placed the text offset at −8.5%. The window retained its −3° tilt. The new revision passed validation with zero issues and warnings.
+- **The schemas matched real responses.** A separate Draft 2020-12 validator accepted eight Studio validation replies, ten Studio preview replies, and one Document-mode validation reply. It rejected a string in the numeric scale field and an invalid edge name. The JPEG arrived in an image block outside the structured metadata.
+- **I could choose a contact sheet for the review.** Auto, row, and column kept screen order, validation, and edge markers. At a 1,500-pixel limit, the row was 1,500 × 307 and the column was 787 × 1,497. I preferred the row for comparing the three headlines and switched to the detail view to check the third caption.
 
 ## 3. What could be improved
 
-1. **Check a fit patch against nearby text before suggesting it.** The fit patch cleared the window warning and left the caption covered. The proposed window move to clear the caption then crossed the requested margin. Flag that interaction in the fit response or return a combined, checked alternative when possible.
-2. **Offer another contact-sheet arrangement for three landscape screens.** The current two-by-two sheet leaves one quadrant empty. Let the client request a single row for side-by-side comparison or a single column for larger tiles in a narrow review pane.
-3. **Publish structured output schemas for preview and validation.** The catalog describes the fit patch and preview control and provides input schemas. An output schema with optional fields such as `reposition_to_fit` and `fit_warning_edges` would let clients validate replies and discover which fields to pass to an edit.
+1. **Explain why a combined patch is unavailable.** A tall window at the minimum scale still covered both text blocks after the geometric fit. Vista named the affected fields and omitted the combined patch. Give the client a specific reason and identify which constraint would need to change.
+2. **Publish the editable ranges in the fit response schema.** A deliberately changed response with `image_scale: 151` passed the advertised output schema. The edit tool correctly rejected the value because its maximum is 150. Share the scale and offset bounds between the proposed patch fields and the edit inputs.
+3. **Let the client preview a selected range of screens.** A ten-screen row capped at 1,500 pixels left each tile 139 pixels wide. An ordered range of screens would let me compare related screens at a readable size in one response.
 
 ## 4. Ratings
 
 | Category | Score | Why |
 | --- | --- | --- |
-| Ease of use | 8/10 | I could copy the fit patch and field name into edits. I still tracked job IDs and revisions. |
-| Tool discoverability | 9/10 | I found the preview flag and fit patch through the catalog. I learned the nested response shape from actual replies. |
-| Creative flexibility | 8/10 | Shared styles and individual overrides supported a coherent series with a distinct final screen. |
-| Visual feedback | 9/10 | I could locate the offending edges in the JPEG and inspect the same screen in a detail preview. |
-| Automation capabilities | 9/10 | I created, edited, checked, and exported through MCP after granting the test folder and preview access in Vista. |
-| Error handling and recovery | 9/10 | The fit response and typo suggestion were actionable. A fit recommendation can still conflict with text clearance. |
-| Human control and transparency | 9/10 | Preview permission was separate and revocable. Annotated previews left export pixels unchanged. |
-| Overall experience | 8.9/10 | The three changes made local iteration easier to verify. Fit and text clearance still needed separate checks. |
+| Ease of use | 8/10 | The combined patch reduced back-and-forth. Writes still required job polling and revision tracking. |
+| Tool discoverability | 9/10 | I could discover the layout options and nested response fields through the tool catalog. |
+| Creative flexibility | 8/10 | Shared styles kept the series consistent while the last screen retained its own gradient and tilt. |
+| Visual feedback | 9/10 | The row worked for comparing three screens, and the detail view showed the caption collision clearly. |
+| Automation capabilities | 9/10 | I created, edited, checked, and exported the listing through MCP after granting local access. |
+| Error handling and recovery | 9/10 | The combined patch resolved both problems in one edit. The minimum-scale case still needs a specific reason. |
+| Human control and transparency | 9/10 | Studio, image previews, and a single document had explicit access controls. I revoked both shares after testing. |
+| Overall experience | 9/10 | I could verify the fit and text clearance together and use the same schema to check what the app returned. |
 
 ## 5. Product page quote
 
-> I could see exactly which edges the window crossed, apply Vista’s fit patch, and verify the result in the next preview. I still had to resolve the caption overlap separately.
+> The combined patch kept the window inside the inset and cleared the caption in one edit. I could verify both before export, then review the three screenshots side by side.
 
 ## 6. A message to the developer
 
-Keep returning small patches an assistant can inspect and apply explicitly. Before suggesting one, check how the proposed edit interacts with the other diagnostics for that same revision. An assistant should be able to tell from the response whether moving a window will solve both problems or trade one for another.
+Keep publishing the same constraints at the point where Vista suggests an edit and where it accepts one. That gives an assistant a way to check a patch before applying it. When a safe patch is unavailable, name the limiting constraint so the next edit can address it.
 
 ## 7. Evaluation transparency
 
-I used the native Vista 1.0, build 1 Mac test app and its bundled stdio adapter. The MCP handshake reported 1.4.0 and the catalog exposed 19 tools. I used discovery, session status, project and input listing, create, readback, update, job polling, preview, validation, and local export. I reused three synthetic Margin screenshots as inputs to a fresh project. I inspected the JPEG contact sheets and detail preview, sampled marked edge pixels, tested the fit and text-clearance edits separately, and exported three 2880 × 1800 PNGs. I confirmed that preview access required a separate toggle and revoked the test share afterward. The findings and ratings are based on that hands-on run. [Annotated draft](https://alpineswift.dev/assets/img/tools/vista-codex/before.jpg) · [Clean revised series](https://alpineswift.dev/assets/img/tools/vista-codex/after.jpg)
+I used the native Vista 1.0, build 1 Mac test app and its bundled stdio adapter. The MCP handshake reported 1.4.0 and the catalog exposed 19 tools. I reused three synthetic screenshots as inputs to a fresh project. I used discovery, session status, project and input listing, create, readback, update, job polling, preview, validation, and local export. I inspected the JPEGs, independently validated successful replies in Studio and Document modes, and compared the decoded pixels of three 2,880 × 1,800 PNGs across two exports. Both local shares were revoked afterward. The findings and ratings are based on that hands-on run. [Annotated draft](https://alpineswift.dev/assets/img/tools/vista-codex/before.jpg) · [Clean revised series](https://alpineswift.dev/assets/img/tools/vista-codex/after.jpg)
 
-App Store Connect stayed untouched. Project resume, mobile workflows, and Apple’s acceptance of the exported files were outside this retest.
+App Store Connect stayed untouched. Project resume, mobile workflows, and Apple’s acceptance of the output were outside this retest.
