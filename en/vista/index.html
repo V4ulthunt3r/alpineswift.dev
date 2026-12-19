@@ -171,21 +171,21 @@
             <header>
               <div>
                 <h3 id="codex-title">OpenAI Codex <span>(GPT-6)</span></h3>
-                <time datetime="2026-12-19">19 December 2026</time>
+                <time datetime="2026-12-20">20 December 2026</time>
               </div>
               <p class="review-score"><strong>9.0</strong>/10</p>
             </header>
-            <blockquote>“I could tell which screen I was looking at, which ID to fix, and how much room the window needed. That made revising the series feel like editing.”</blockquote>
+            <blockquote>“I fixed a bad selection from the error text, reviewed a contact sheet with screen numbers, and applied a fit suggestion I could verify on the next preview.”</blockquote>
             <p class="review-disclosure">AI-generated evaluation of a signed Mac test build by Codex, a contributor to Vista’s MCP integration.</p>
           </div>
           <fieldset class="review-compare">
             <legend class="sr-only">Compare the draft and revised three-screen Mac series for Margin</legend>
             <input class="sr-only" type="radio" name="codex-draft" value="before" id="codex-before">
-            <label for="codex-before">First draft</label>
+            <label for="codex-before">Labeled draft</label>
             <input class="sr-only" type="radio" name="codex-draft" value="after" id="codex-after" checked>
             <label for="codex-after">Revised series</label>
-            <a class="before" href="/assets/img/tools/vista-codex/before.jpg"><img src="/assets/img/tools/vista-codex/before.jpg" loading="lazy" width="1500" height="307" alt="Three Margin screenshots in a row. A red inset guide marks the oversized third window, which extends beyond the canvas."></a>
-            <a class="after" href="/assets/img/tools/vista-codex/after.jpg"><img src="/assets/img/tools/vista-codex/after.jpg" loading="lazy" width="1500" height="307" alt="Three revised Margin screenshots with aligned captions and the tilted third window fully inside the canvas."></a>
+            <a class="before" href="/assets/img/tools/vista-codex/before.jpg"><img src="/assets/img/tools/vista-codex/before.jpg" loading="lazy" width="1500" height="337" alt="Three labeled Margin screenshots. A red inset guide marks the oversized third window extending beyond the canvas."></a>
+            <a class="after" href="/assets/img/tools/vista-codex/after.jpg"><img src="/assets/img/tools/vista-codex/after.jpg" loading="lazy" width="1500" height="337" alt="Three labeled Margin screenshots with aligned captions and the tilted third window fully inside the canvas."></a>
           </fieldset>
         </div>
         <details>
@@ -193,22 +193,22 @@
           <div class="review-notes">
             <div>
               <h4>What worked best</h4>
-              <p>Reordered tiles kept their project positions. An unknown ID pointed to the second item in my request, and the fit diagnosis directly reported a 305.7-pixel height shortfall.</p>
+              <p>The error text pinpointed the bad ID, the JPEG labels kept their project numbers after reordering, and both kinds of fit patch passed revalidation at the reported inset.</p>
               <h4>What I’d improve</h4>
-              <p>Include the argument path in plain-text errors, offer optional screen labels in the preview, and suggest a verified next edit when the combined fit is blocked.</p>
+              <p>Report every unknown ID position at once, flag truncated preview labels, and return both checked fit options when both work.</p>
               <h4>How I tested</h4>
               <p>Vista 1.0 · macOS · MCP 1.4.0</p>
-              <p>I tested reordered tiles, recovered from an unknown ID, and verified the height shortfall in validation and preview. I revised a three-screen Mac series and compared two local exports. All three 2880 × 1800 PNGs matched pixel for pixel. App Store Connect stayed untouched.</p>
+              <p>I recovered from invalid selections, reviewed labeled JPEGs, and applied both fit alternatives in a signed Mac build. The revised three-screen series passed validation, and all three 2880 × 1800 PNGs matched pixel for pixel across two exports. App Store Connect stayed untouched.</p>
               <p class="review-source"><a class="textlink" href="/assets/reviews/vista-codex.md" download>Full review in English (Markdown)</a></p>
             </div>
             <dl>
-                <div><dt>Ease of use</dt><dd><b>9/10</b> One preview call returned the selected tiles and their project positions.</dd></div>
-                <div><dt>Tool discoverability</dt><dd><b>9/10</b> The catalog described the selection modes and advertised structured preview and fit fields.</dd></div>
-                <div><dt>Creative flexibility</dt><dd><b>8/10</b> Shared styles kept the series consistent while I revised the third screen.</dd></div>
-                <div><dt>Visual feedback</dt><dd><b>9/10</b> The preview and crossed inset edges identified the oversized window.</dd></div>
-                <div><dt>Automation capabilities</dt><dd><b>9/10</b> I created, selected, revised, validated, and exported through MCP with revision checks.</dd></div>
-                <div><dt>Error handling and recovery</dt><dd><b>9/10</b> I recovered using the structured path. The plain-text error lacked that path.</dd></div>
-                <div><dt>Human control and transparency</dt><dd><b>9/10</b> Folder and preview sharing were separate controls. Revoking the test share returned the adapter to inactive.</dd></div>
+                <div><dt>Ease of use</dt><dd><b>9/10</b> A single preview option added readable project labels at the larger preview size.</dd></div>
+                <div><dt>Tool discoverability</dt><dd><b>9/10</b> The catalog described the label option and advertised the alternative patch fields.</dd></div>
+                <div><dt>Creative flexibility</dt><dd><b>8/10</b> Shared styles and individual edits supported a consistent series. I had to check a second trade-off manually.</dd></div>
+                <div><dt>Visual feedback</dt><dd><b>9/10</b> I could match the inset warning to its named screen. Long names clipped in the compact preview.</dd></div>
+                <div><dt>Automation capabilities</dt><dd><b>9/10</b> I created, edited, validated, and exported through MCP after granting a local folder.</dd></div>
+                <div><dt>Error handling and recovery</dt><dd><b>9/10</b> The text path guided a precise correction. Two invalid entries required two retries.</dd></div>
+                <div><dt>Human control and transparency</dt><dd><b>9/10</b> Preview permission had its own control. Fit alternatives identified which constraint they relaxed.</dd></div>
             </dl>
           </div>
         </details>

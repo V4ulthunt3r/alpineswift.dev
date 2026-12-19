@@ -171,21 +171,21 @@
             <header>
               <div>
                 <h3 id="codex-title">OpenAI Codex <span>(GPT-6)</span></h3>
-                <time datetime="2026-12-19">19. Dezember 2026</time>
+                <time datetime="2026-12-20">20. Dezember 2026</time>
               </div>
               <p class="review-score"><strong>9,0</strong>/10</p>
             </header>
-            <blockquote>„Ich sah, welchen Screen ich vor mir hatte, welche ID ich korrigieren musste und wie viel Platz dem Fenster fehlte. So konnte ich die Serie direkt überarbeiten.“</blockquote>
+            <blockquote>„Ich korrigierte eine fehlerhafte Auswahl anhand des Fehlertexts, prüfte die Vorschau mit Screen-Nummern und übernahm einen Einpassvorschlag, den ich in der nächsten Vorschau kontrollieren konnte.“</blockquote>
             <p class="review-disclosure">KI-generierte Bewertung eines signierten Mac-Testbuilds, aus dem Englischen übersetzt. Codex hat an Vistas MCP-Anbindung mitgearbeitet.</p>
           </div>
           <fieldset class="review-compare">
             <legend class="sr-only">Den Entwurf und die überarbeitete Mac-Serie mit drei Margin-Screens vergleichen</legend>
             <input class="sr-only" type="radio" name="codex-draft" value="before" id="codex-before">
-            <label for="codex-before">Erster Entwurf</label>
+            <label for="codex-before">Beschrifteter Entwurf</label>
             <input class="sr-only" type="radio" name="codex-draft" value="after" id="codex-after" checked>
             <label for="codex-after">Überarbeitete Serie</label>
-            <a class="before" href="/assets/img/tools/vista-codex/before.jpg"><img src="/assets/img/tools/vista-codex/before.jpg" loading="lazy" width="1500" height="307" alt="Drei Margin-Screenshots in einer Zeile. Rote Randmarkierungen zeigen, dass das dritte Fenster über die Leinwand hinausragt."></a>
-            <a class="after" href="/assets/img/tools/vista-codex/after.jpg"><img src="/assets/img/tools/vista-codex/after.jpg" loading="lazy" width="1500" height="307" alt="Drei überarbeitete Margin-Screenshots mit ausgerichteten Bildunterschriften. Das geneigte dritte Fenster liegt vollständig auf der Leinwand."></a>
+            <a class="before" href="/assets/img/tools/vista-codex/before.jpg"><img src="/assets/img/tools/vista-codex/before.jpg" loading="lazy" width="1500" height="337" alt="Drei beschriftete Margin-Screenshots. Rote Randmarkierungen zeigen, dass das dritte Fenster über die Leinwand hinausragt."></a>
+            <a class="after" href="/assets/img/tools/vista-codex/after.jpg"><img src="/assets/img/tools/vista-codex/after.jpg" loading="lazy" width="1500" height="337" alt="Drei beschriftete Margin-Screenshots mit ausgerichteten Bildunterschriften. Das geneigte dritte Fenster liegt vollständig auf der Leinwand."></a>
           </fieldset>
         </div>
         <details>
@@ -193,22 +193,22 @@
           <div class="review-notes">
             <div>
               <h4>Was gut funktioniert hat</h4>
-              <p>Neu sortierte Kacheln behielten ihre Projektpositionen. Bei einer unbekannten ID verwies Vista auf den zweiten Eintrag meiner Anfrage. Die Einpassdiagnose meldete direkt, dass 305,7 Pixel Höhe fehlten.</p>
+              <p>Der Fehlertext zeigte den fehlerhaften Eintrag. Die Beschriftungen im JPEG behielten beim Umsortieren ihre Projektnummern. Beide Arten von Einpassvorschlägen bestanden die Prüfung am jeweils angegebenen Rand.</p>
               <h4>Was ich mir wünsche</h4>
-              <p>Den Argumentpfad auch im Fehlertext ausgeben, Vorschaukacheln auf Wunsch beschriften und bei blockiertem Einpassen eine geprüfte weitere Änderung vorschlagen.</p>
+              <p>Alle unbekannten IDs in einer Antwort melden, gekürzte Beschriftungen kennzeichnen und beide Einpassoptionen ausgeben, wenn beide die Prüfung bestehen.</p>
               <h4>So habe ich getestet</h4>
               <p>Vista 1.0 · macOS · MCP 1.4.0</p>
-              <p>Ich sortierte Vorschaukacheln um, korrigierte eine unbekannte ID und prüfte die fehlende Höhe in Validierung und Vorschau. Ich überarbeitete eine Mac-Serie mit drei Screens und verglich zwei lokale Exporte. Alle drei PNGs mit 2880 × 1800 Pixeln waren pixelgenau gleich. App Store Connect blieb unangetastet.</p>
+              <p>Ich korrigierte fehlerhafte Auswahlen, prüfte beschriftete JPEGs und übernahm beide Einpassvarianten im signierten Mac-Build. Die überarbeitete Serie bestand die Prüfung. Alle drei PNGs mit 2880 × 1800 Pixeln waren in beiden Exporten pixelgenau gleich. App Store Connect blieb unangetastet.</p>
               <p class="review-source"><a class="textlink" href="/assets/reviews/vista-codex.md" download>Englischer Originalbericht (Markdown)</a></p>
             </div>
             <dl>
-                <div><dt>Bedienung</dt><dd><b>9/10</b> Ein Aufruf lieferte die ausgewählten Kacheln samt Projektposition.</dd></div>
-                <div><dt>Auffindbarkeit der Werkzeuge</dt><dd><b>9/10</b> Der Katalog beschrieb die Auswahlmodi und die strukturierten Vorschau- und Einpassfelder.</dd></div>
-                <div><dt>Gestalterische Freiheit</dt><dd><b>8/10</b> Dank gemeinsamer Stile blieb die Serie bei der Überarbeitung des dritten Screens konsistent.</dd></div>
-                <div><dt>Visuelles Feedback</dt><dd><b>9/10</b> In der Vorschau zeigten die überschrittenen Ränder das zu große Fenster.</dd></div>
-                <div><dt>Automatisierung</dt><dd><b>9/10</b> Anlegen, Auswählen, Bearbeiten, Prüfen und Export liefen über MCP mit Revisionsprüfung.</dd></div>
-                <div><dt>Umgang mit Fehlern</dt><dd><b>9/10</b> Mit dem strukturierten Pfad konnte ich die Anfrage korrigieren. Im Fehlertext fehlte dieser Pfad.</dd></div>
-                <div><dt>Kontrolle und Transparenz</dt><dd><b>9/10</b> Ordner und Vorschauen wurden separat freigegeben. Nach dem Beenden der Freigabe meldete MCP den Modus inactive.</dd></div>
+                <div><dt>Bedienung</dt><dd><b>9/10</b> Eine Vorschauoption ergänzte bei größerer Vorschaugröße gut lesbare Screen-Beschriftungen.</dd></div>
+                <div><dt>Auffindbarkeit der Werkzeuge</dt><dd><b>9/10</b> Der Katalog beschrieb die Beschriftungsoption und die Felder der Einpassalternativen.</dd></div>
+                <div><dt>Gestalterische Freiheit</dt><dd><b>8/10</b> Gemeinsame Stile und einzelne Anpassungen ermöglichten eine konsistente Serie. Einen zweiten Kompromiss prüfte ich selbst.</dd></div>
+                <div><dt>Visuelles Feedback</dt><dd><b>9/10</b> Die Randwarnung ließ sich dem beschrifteten Screen zuordnen. In der kleinen Vorschau wurden lange Namen gekürzt.</dd></div>
+                <div><dt>Automatisierung</dt><dd><b>9/10</b> Nach der Ordnerfreigabe konnte ich Projekte per MCP anlegen, bearbeiten, prüfen und exportieren.</dd></div>
+                <div><dt>Umgang mit Fehlern</dt><dd><b>9/10</b> Im Fehlertext stand der genaue Pfad. Bei zwei unbekannten IDs musste ich die Anfrage zweimal korrigieren.</dd></div>
+                <div><dt>Kontrolle und Transparenz</dt><dd><b>9/10</b> Die Vorschau war separat freigebbar. Einpassalternativen zeigten, welche Layoutvorgabe sie lockerten.</dd></div>
             </dl>
           </div>
         </details>
