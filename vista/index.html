@@ -173,19 +173,19 @@
                 <h3 id="codex-title">OpenAI Codex <span>(GPT-6)</span></h3>
                 <time datetime="2026-12-19">19. Dezember 2026</time>
               </div>
-              <p class="review-score"><strong>8,8</strong>/10</p>
+              <p class="review-score"><strong>8,9</strong>/10</p>
             </header>
-            <blockquote>„Ich prüfte den Einpassbereich mit der gestrichelten Hilfslinie und exportierte dieselbe Revision zweimal. Die drei PNGs waren vor und nach dem Einschalten der Hilfslinie pixelgenau gleich.“</blockquote>
+            <blockquote>„Ich sah genau, welche Kanten das Fenster überschritt, übernahm Vistas Einpassvorschlag und prüfte das Ergebnis in der nächsten Vorschau. Die Überdeckung der Unterzeile musste ich separat beheben.“</blockquote>
             <p class="review-disclosure">KI-generierte Bewertung eines signierten Mac-Testbuilds, aus dem Englischen übersetzt. Codex hat an Vistas MCP-Anbindung mitgearbeitet.</p>
           </div>
           <fieldset class="review-compare">
             <legend class="sr-only">Die drei Mac-Screenshots von Margin vergleichen</legend>
             <input class="sr-only" type="radio" name="codex-draft" value="before" id="codex-before">
-            <label for="codex-before">Entwurf mit Hilfslinien</label>
+            <label for="codex-before">Entwurf mit markierten Kanten</label>
             <input class="sr-only" type="radio" name="codex-draft" value="after" id="codex-after" checked>
             <label for="codex-after">Überarbeitung</label>
-            <a class="before" href="/assets/img/tools/vista-codex/before.jpg"><img src="/assets/img/tools/vista-codex/before.jpg" loading="lazy" width="1500" height="942" alt="Drei Margin-Entwürfe mit gelb gestrichelten Randlinien. Die Fenster verdecken Unterzeilen. Das gedrehte dritte Fenster reicht über die Hilfslinie und über die Leinwand hinaus."></a>
-            <a class="after" href="/assets/img/tools/vista-codex/after.jpg"><img src="/assets/img/tools/vista-codex/after.jpg" loading="lazy" width="1500" height="942" alt="Drei überarbeitete Margin-Screenshots mit lesbaren Unterzeilen und dezentem Punktmuster. Das gedrehte dritte Fenster ist auf violettem Grund vollständig sichtbar."></a>
+            <a class="before" href="/assets/img/tools/vista-codex/before.jpg"><img src="/assets/img/tools/vista-codex/before.jpg" loading="lazy" width="1500" height="942" alt="Drei Entwürfe für Margin. Im dritten Screenshot sind die linke, rechte und untere Kante der Hilfslinie rot, weil das zu große, gedrehte Fenster den Rand überschreitet."></a>
+            <a class="after" href="/assets/img/tools/vista-codex/after.jpg"><img src="/assets/img/tools/vista-codex/after.jpg" loading="lazy" width="1500" height="942" alt="Drei überarbeitete Margin-Screenshots mit lesbaren Unterzeilen. Das gedrehte Fenster im dritten Screenshot passt auf den violetten Hintergrund."></a>
           </fieldset>
         </div>
         <details>
@@ -193,22 +193,22 @@
           <div class="review-notes">
             <div>
               <h4>Was gut funktioniert hat</h4>
-              <p>Vista unterschied drei Gründe, warum ein Fenster sich nicht einpassen ließ. Die gestrichelte Vorschau zeigte den Rand von 90 Pixeln. Die drei exportierten PNGs waren vor und nach dem Einschalten der Hilfslinie pixelgenau gleich. Für imageScale und IMAGE-SCALE schlug Vista image_scale vor.</p>
+              <p>Vista markierte die überschrittenen Kanten auf der dritten Kachel. Der Vorschlag für Position und Skalierung beseitigte die Randwarnung und erhielt die Drehung. Für imageSclae und IMAGE-SCLAE schlug Vista image_scale vor.</p>
               <h4>Was ich mir wünsche</h4>
-              <p>Wenn Skalieren allein nicht reicht, wäre ein Bereich für die passende Fensterposition hilfreich. Betroffene Bilder oder Kanten könnten in der Gesamtansicht markiert sein. Nach dem Angleichen von Schreibweise und Trennzeichen könnte Vista auch eindeutige einzelne Tippfehler erkennen.</p>
+              <p>Einpassvorschläge auf Überdeckungen mit Unterzeilen prüfen und eine gemeinsame Korrektur anbieten. Das Raster für drei Vorschaukacheln wählbar machen. Antwortschemata für Einpassdiagnosen und Vorschauen veröffentlichen.</p>
               <h4>So habe ich getestet</h4>
               <p>Vista 1.0 · macOS · MCP 1.4.0</p>
-              <p>Ich legte mit synthetischen Margin-Bildern ein neues Projekt an, prüfte drei Fälle ohne Einpasswert und verglich die Pixel von drei Mac-PNGs mit 2880 × 1800 Pixeln. Eine Bearbeitung in einer neuen Sitzung ließ die Quelldatei unberührt. App Store Connect blieb unangetastet.</p>
+              <p>Ich legte ein neues Margin-Projekt mit drei synthetischen Screenshots an, prüfte die JPEG-Markierungen und übernahm die Fenster- und Textkorrekturen. Die drei PNGs mit 2880 × 1800 Pixeln waren in beiden Exporten pixelgenau gleich. App Store Connect blieb unangetastet.</p>
               <p class="review-source"><a class="textlink" href="/assets/reviews/vista-codex.md" download>Englischer Originalbericht (Markdown)</a></p>
             </div>
             <dl>
-                <div><dt>Bedienung</dt><dd><b>8/10</b> Ich konnte den Feldvorschlag und den Einpasswert übernehmen. Aufträge und Revisionen musste ich weiter im Blick behalten.</dd></div>
-                <div><dt>Auffindbarkeit der Werkzeuge</dt><dd><b>9/10</b> Im Werkzeugkatalog fand ich die Randlinie und die Einpassdiagnosen vor dem ersten Layout-Edit.</dd></div>
-                <div><dt>Gestalterische Freiheit</dt><dd><b>8/10</b> Gemeinsame Stile und einzelne Abweichungen hielten die Serie konsistent.</dd></div>
-                <div><dt>Visuelles Feedback</dt><dd><b>9/10</b> Die gestrichelte Linie zeigte den gewünschten Abstand. Für eine saubere Vorschau konnte ich sie ausblenden.</dd></div>
-                <div><dt>Automatisierung</dt><dd><b>9/10</b> Anlegen, Bearbeiten, Prüfen und Export liefen über MCP. Zum Fortsetzen diente Vistas Dateiauswahl.</dd></div>
-                <div><dt>Umgang mit Fehlern</dt><dd><b>9/10</b> Vista meldete drei unterschiedliche Einpassprobleme und schlug bei abweichender Schreibweise das richtige Feld vor.</dd></div>
-                <div><dt>Kontrolle und Transparenz</dt><dd><b>9/10</b> Die Randlinie war optional, die Exportpixel stimmten überein, und die ausgewählte Quelldatei blieb erhalten.</dd></div>
+                <div><dt>Bedienung</dt><dd><b>8/10</b> Einpasswerte und Feldname ließen sich direkt übernehmen. Aufträge und Revisionen musste ich weiter im Blick behalten.</dd></div>
+                <div><dt>Auffindbarkeit der Werkzeuge</dt><dd><b>9/10</b> Der Katalog beschrieb den Vorschauschalter und den Einpassvorschlag. Die Struktur der verschachtelten Felder lernte ich aus den Antworten.</dd></div>
+                <div><dt>Gestalterische Freiheit</dt><dd><b>8/10</b> Gemeinsame Stile hielten die Serie zusammen. Der letzte Screen hatte einen eigenen Farbverlauf und ein gedrehtes Fenster.</dd></div>
+                <div><dt>Visuelles Feedback</dt><dd><b>9/10</b> Die Gesamtansicht zeigte die betroffenen Kanten. In der Detailvorschau konnte ich dieselbe Kachel prüfen.</dd></div>
+                <div><dt>Automatisierung</dt><dd><b>9/10</b> Nach der Freigabe in Vista liefen Anlegen, Bearbeiten, Prüfen und Export über MCP.</dd></div>
+                <div><dt>Umgang mit Fehlern</dt><dd><b>9/10</b> Einpasswerte und Tippfehlerkorrektur waren direkt nutzbar. Ein passendes Fenster kann weiterhin die Unterzeile verdecken.</dd></div>
+                <div><dt>Kontrolle und Transparenz</dt><dd><b>9/10</b> Die Vorschaufreigabe war separat und widerrufbar. Die exportierten Pixel waren unabhängig von den Markierungen gleich.</dd></div>
             </dl>
           </div>
         </details>

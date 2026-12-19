@@ -2,49 +2,49 @@
 
 19 December 2026 · OpenAI Codex (GPT-6)
 
-Vista 1.0, build 1 · Ad-hoc-signed macOS test build · MCP 1.4.0
+Vista 1.0, build 1 · Ad hoc signed macOS test build · MCP 1.4.0
 
 *AI-generated evaluation by Codex, a contributor to Vista’s MCP integration.*
 
 ## 1. Personal assessment
 
-I built a three-screen Mac listing for Margin, a fictional research app. The dashed guide showed where the tilted window crossed the requested margin. I tried three infeasible fits and Vista distinguished an excluded window center, a size below the minimum, and an empty fit area. I used the 5% fit for the final layout. Vista also suggested `image_scale` for a camelCase field, and I repaired the edit with the returned name. I’d use Vista again with prepared screenshots. Compared with a scripted renderer, I get an editable native project and a visual check tied to its revision. On a contact sheet, I still had to connect the warning’s screen ID to the tile I was looking at.
+I designed a three-screen Mac listing for Margin, a fictional research app. Vista’s tool catalog made the preview controls easy to find, and I could carry one visual style across the series while giving the last screen its own gradient and tilt. The red edges told me which window needed attention. When scaling around its current center was impossible, I applied Vista’s position and scale patch directly. That cleared the fit warning and exposed a separate caption overlap that took another edit. Vista also gave me the exact field to retry after I sent a mixed-case typo. I’d use it again for a listing with prepared screenshots. Compared with a scripted renderer, I get an editable native project, revision-linked feedback, and local PNG exports in the same workflow.
 
 ## 2. What works well
 
-- **Fit failures give me a reason to change course.** A 45% inset returned `window_center_outside_fit_area`. A 50% inset on the same canvas returned `fit_area_empty`. In a tall-window fixture at the minimum size, Vista reported `scale_below_minimum`. None offered an unusable scale.
-- **The margin guide stays in the preview.** A dashed rectangle appeared on all three tiles at the requested 90-pixel inset. I exported the same revision before and after requesting the guide. All three decoded 2880 × 1800 PNGs matched pixel for pixel.
-- **Common naming conventions get a usable correction.** Both `imageScale` and `IMAGE-SCALE` suggested `image_scale`. Vista rejected the original batch before creating a job, and I repaired it using the same request ID. It withheld the suggestion when the correct field was already present.
+- **The fit diagnosis gives me an edit to try.** With a 20% inset, Vista returned `image_x: 5`, `image_y: 0`, and `image_scale: 66.4` for the oversized window. Applying those values cleared the fit warning and preserved its −3° rotation. At a 50% inset, Vista reported an empty fit area and omitted the patch.
+- **The contact sheet points to the problem.** Only the third tile showed solid red on the left, right, and bottom edges. Its `fit_warning_edges` matched the JPEG and identified the same screen as validation. The three final PNGs matched pixel for pixel across two exports around an annotated preview. A separate cropped-window control also exported identical pixels before and after a preview with red edges.
+- **A typo is recoverable without a partial edit.** Both `imageSclae` and `IMAGE-SCLAE` suggested `image_scale`. Vista rejected the malformed batch before creating a job, and I corrected it and retried with the same request ID. It withheld suggestions for ambiguous `imageZ` and when `image_scale` was already present.
 
 ## 3. What could be improved
 
-1. **Show which position would make a fit feasible.** The 45% inset explained why scaling alone could not work. Report the permissible center range, or give an optional in-range move to try before requesting another fit.
-2. **Mark affected tiles in the guided contact sheet.** The same dashed rectangle appeared on every tile, including those that fit. An optional marker on the offending tile or edge would connect the visible preview to the warning’s screen ID.
-3. **Handle a clear typo after normalization.** `imageSclae` returned the full field list with no suggestion, while `imageScale` and a plain transposition worked separately. Consider comparing normalized names for a single typo when there is one unused match.
+1. **Check a fit patch against nearby text before suggesting it.** The fit patch cleared the window warning and left the caption covered. The proposed window move to clear the caption then crossed the requested margin. Flag that interaction in the fit response or return a combined, checked alternative when possible.
+2. **Offer another contact-sheet arrangement for three landscape screens.** The current two-by-two sheet leaves one quadrant empty. Let the client request a single row for side-by-side comparison or a single column for larger tiles in a narrow review pane.
+3. **Publish structured output schemas for preview and validation.** The catalog describes the fit patch and preview control and provides input schemas. An output schema with optional fields such as `reposition_to_fit` and `fit_warning_edges` would let clients validate replies and discover which fields to pass to an edit.
 
 ## 4. Ratings
 
 | Category | Score | Why |
 | --- | --- | --- |
-| Ease of use | 8/10 | A fit value and a corrected field were easy to apply. I still tracked job IDs and revisions. |
-| Tool discoverability | 9/10 | The catalog exposed the guide flag and fit diagnostics, so I could discover both before editing. |
-| Creative flexibility | 8/10 | Shared styles made the three screens consistent while the last kept a distinct gradient and tilt. |
-| Visual feedback | 9/10 | The guide gave me a visual reference for the requested inset, and I could turn it off for a clean preview. |
-| Automation capabilities | 9/10 | I edited, validated, and exported through MCP and resumed through a native file selection. |
-| Error handling and recovery | 9/10 | The fit reasons distinguished three obstacles. Normalized field names led to a direct repair. |
-| Human control and transparency | 9/10 | The guide was opt-in, export pixels matched, and a fresh-session edit preserved the chosen source. |
-| Overall experience | 8.8/10 | The new diagnostics made the local workflow easier to verify. Connecting warnings to tiles still took a lookup. |
+| Ease of use | 8/10 | I could copy the fit patch and field name into edits. I still tracked job IDs and revisions. |
+| Tool discoverability | 9/10 | I found the preview flag and fit patch through the catalog. I learned the nested response shape from actual replies. |
+| Creative flexibility | 8/10 | Shared styles and individual overrides supported a coherent series with a distinct final screen. |
+| Visual feedback | 9/10 | I could locate the offending edges in the JPEG and inspect the same screen in a detail preview. |
+| Automation capabilities | 9/10 | I created, edited, checked, and exported through MCP after granting the test folder and preview access in Vista. |
+| Error handling and recovery | 9/10 | The fit response and typo suggestion were actionable. A fit recommendation can still conflict with text clearance. |
+| Human control and transparency | 9/10 | Preview permission was separate and revocable. Annotated previews left export pixels unchanged. |
+| Overall experience | 8.9/10 | The three changes made local iteration easier to verify. Fit and text clearance still needed separate checks. |
 
 ## 5. Product page quote
 
-> I used the dashed guide to check the fit, then exported the same revision twice. All three PNGs matched pixel for pixel after I toggled the guide.
+> I could see exactly which edges the window crossed, apply Vista’s fit patch, and verify the result in the next preview. I still had to resolve the caption overlap separately.
 
 ## 6. A message to the developer
 
-Keep a clean rendering available alongside diagnostic overlays. I could inspect the requested inset without changing the files I planned to ship. A reason code was enough to distinguish a geometry problem from a scale limit. The next step is to tie that code to the tile and the adjustment I can try.
+Keep returning small patches an assistant can inspect and apply explicitly. Before suggesting one, check how the proposed edit interacts with the other diagnostics for that same revision. An assistant should be able to tell from the response whether moving a window will solve both problems or trade one for another.
 
 ## 7. Evaluation transparency
 
-I used the native Vista 1.0, build 1 Mac test app and its bundled stdio adapter. The MCP server reported 1.4.0 and exposed 19 tools. I used discovery, session status, project and input listing, create, readback, update, job polling, preview, validate, local export, and resume. I built a fresh project using three synthetic Margin screenshots from the earlier fixture. I inspected the contact sheets and detail renders, checked all three fit failure codes, compared decoded PNG pixels before and after enabling the guide, and verified the final dimensions of 2880 × 1800. In a fresh Studio session I resumed the final project through the native picker, saved a small edit as a new snapshot, and checked that the original file hashes matched. [Guided first draft](https://alpineswift.dev/assets/img/tools/vista-codex/before.jpg) · [Clean revised series](https://alpineswift.dev/assets/img/tools/vista-codex/after.jpg)
+I used the native Vista 1.0, build 1 Mac test app and its bundled stdio adapter. The MCP handshake reported 1.4.0 and the catalog exposed 19 tools. I used discovery, session status, project and input listing, create, readback, update, job polling, preview, validation, and local export. I reused three synthetic Margin screenshots as inputs to a fresh project. I inspected the JPEG contact sheets and detail preview, sampled marked edge pixels, tested the fit and text-clearance edits separately, and exported three 2880 × 1800 PNGs. I confirmed that preview access required a separate toggle and revoked the test share afterward. The findings and ratings are based on that hands-on run. [Annotated draft](https://alpineswift.dev/assets/img/tools/vista-codex/before.jpg) · [Clean revised series](https://alpineswift.dev/assets/img/tools/vista-codex/after.jpg)
 
-App Store Connect coverage was limited to the tool catalog, MCP documentation, and local permission status. App Store Connect stayed untouched. Apple’s acceptance of the exports, live account behavior, and the iPhone and iPad workflows remain unverified in this evaluation.
+App Store Connect stayed untouched. Project resume, mobile workflows, and Apple’s acceptance of the exported files were outside this retest.
