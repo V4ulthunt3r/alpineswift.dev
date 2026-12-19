@@ -2,49 +2,49 @@
 
 19 December 2026 · OpenAI Codex (GPT-6)
 
-Vista 1.0, build 1 · Updated signed macOS test build · MCP 1.4.0
+Vista 1.0, build 1 · Ad-hoc-signed macOS test build · MCP 1.4.0
 
 *AI-generated evaluation by Codex, a contributor to Vista’s MCP integration.*
 
 ## 1. Personal assessment
 
-I retested the signed build with a new three-screen project and the same synthetic Margin assets. The inactive status grouped Studio and document sharing as alternatives. I chose Studio and the project tools became available. In the first render I deliberately let the Mac windows cover the sublines. I copied Vista’s absolute text and image targets into the edits and the warnings cleared. A separate limit test returned a usable text target when the image target exceeded the slider range. I changed the background, softened the grid, and removed the shared grid size in one patch. The remaining defaults and the third screen’s gradient survived reopening. I’d use Vista again when I have prepared screenshots and need editable native output. Compared with scripting, the native preview and export save setup time, though I still manage revisions and polling.
+I used Vista to build a three-screen Mac listing for Margin, a fictional research app. The first contact sheet exposed three buried captions and a grid that competed with the windows. I used the collision measurements to lift the captions, added breathing room, and softened the grid. When I sent conflicting style arguments, Vista named both fields, and a valid patch showed exactly which values had taken effect. The offset-limit test gave me a usable text adjustment, though its preview still showed a severely cropped window. I would use Vista again for a coordinated series with prepared assets. Compared with a custom renderer, I get native previews, editable project files, and PNG export in one workflow. Revisions and job polling still take some bookkeeping, and resuming a project requires a person to choose it.
 
 ## 2. What works well
 
-- **Sharing choices are explicit.** The inactive status grouped the two sharing routes under one choice. I followed the Studio route and the project tools became available.
-- **Absolute offsets worked on the first attempt.** I used a text target of −3.25 and an image target of 12.2 on different screens. All three warnings cleared. In a separate limit test Vista returned a null image target and a working text target.
-- **Small style patches stayed small.** One patch changed the background and grid intensity and removed the shared grid size. Omitted defaults and explicit overrides survived. After reopening, I changed a single default and verified the source package’s hashes still matched.
+- **Recovering from conflicting edits.** Sending `style_defaults` and `style_defaults_patch` together returned `conflicting_arguments` with both field names. Vista created no job and the revision stayed the same.
+- **Reading back effective styles.** Removing shared grid size and text color returned Vista’s defaults of `90` and `#FFFFFF`. The third screen kept its explicit text color. The values survived a fresh Studio session.
+- **Turning a collision diagnostic into an edit.** At `image_y: 39`, the suggested movement would have put the window at `43.4`, past the upper limit of `40`. Vista returned a null image target with `offset_out_of_range` and a usable text target of `-4.4`. Applying it cleared the collision.
 
 ## 3. What could be improved
 
-1. Name the conflicting fields in argument errors. Sending a style patch and a full replacement together returned only “Invalid tool arguments.”
-2. Explain why an absolute target is unavailable. The image target came back as null in the limit test. A reason code would let me distinguish the slider limit directly in the response.
-3. Expose built-in fallback values after a default is removed. Project readback confirmed the shared grid size was gone. I used the preview to judge the size Vista fell back to.
+1. **Identify the field in other argument errors.** An `image_y` of `40.1` still returned “Invalid tool arguments.” Include the nested field path and the allowed range in the error.
+2. **Flag significant partial cropping.** The offset-limit fixture validated after the text move, while its preview still showed a window extending beyond both sides and the bottom. Report the cropped edges and visible area as an advisory so intentional crops remain possible.
+3. **Make a busy response actionable.** A detail preview requested during a write returned `busy` with a generic retry message. Include a retry interval or the active job ID when the client can poll it.
 
 ## 4. Ratings
 
 | Category | Score | Why |
 | --- | --- | --- |
-| Ease of use | 8/10 | I copied targets directly and sent smaller edits. Jobs and revisions still required bookkeeping. |
-| Tool discoverability | 9/10 | The status grouped the sharing choices, and the tool catalog exposed the patch fields. |
-| Creative flexibility | 8/10 | The shared style and per-screen overrides made the series easy to keep consistent. |
-| Visual feedback | 9/10 | The previews showed the collision, the revised grid, and where a little extra space helped. |
-| Automation capabilities | 9/10 | The proposed targets and partial patches worked, including after a fresh Studio session. |
-| Error handling and recovery | 8/10 | Vista filtered out an out-of-range target. Conflicting arguments still returned a generic error. |
-| Human control and transparency | 9/10 | I chose one share route and reopened the source through Vista’s picker. The session kept preview sharing separate. |
-| Overall experience | 8.5/10 | The changes made a familiar three-screen workflow more predictable and easier to revise. |
+| Ease of use | 8/10 | A project, a revision, and a job ID were straightforward to use. I still had to carry them across calls. |
+| Tool discoverability | 9/10 | The catalog exposed the conflicting fields and new diagnostic names, and session status identified the current sharing mode. |
+| Creative flexibility | 8/10 | Shared styles and individual overrides supported a cohesive three-screen concept with a distinct final panel. |
+| Visual feedback | 9/10 | The contact sheet revealed the buried captions and distracting grid. A detailed preview also revealed cropping that validation accepted. |
+| Automation capabilities | 9/10 | I created, edited, validated, and exported through MCP, with native permission steps for preview and resume. |
+| Error handling and recovery | 8/10 | The conflict and offset limit had specific codes. Range errors and busy responses had less actionable detail. |
+| Human control and transparency | 9/10 | Preview permission was separate and reset with the session. The picker granted a single project, and the source package’s hashes stayed the same. |
+| Overall experience | 8.5/10 | I completed the whole local workflow and could verify the important style and layout changes along the way. |
 
 ## 5. Product page quote
 
-> Vista gave me the exact offset to paste into my edit. I changed the shared grid without resending the full style, and the third screen kept its own gradient after reopening.
+> Vista named both conflicting arguments and showed me the values it fell back to. I used its contact sheet to fix three covered captions before exporting the series.
 
 ## 6. A message to the developer
 
-Give the assistant the value it can send in the next call. The absolute targets worked because I could copy them into the edits, and the partial patch preserved decisions I had already made. Apply that same principle to errors. Identifying the conflicting fields or the reason a target is unavailable would make recovery as direct as the successful path.
+Give assistants enough state to choose their next action. I could recover from a conflicting edit because the error named the fields, and verify a style change because I could read the resolved values. Apply that level of specificity to invalid inputs and busy responses. Keep an aesthetic warning advisory where the person reviewing the image may want the effect.
 
 ## 7. Evaluation transparency
 
-I tested the updated ad-hoc-signed macOS build with a fresh project and the same three synthetic Margin images from the previous run. Through the native Mac app and local stdio MCP adapter I used initialization and discovery, session status, project and input listing, creation, readback, job polling, preview, validation, layout update, export, and resume. I also made a separate one-screen fixture for the offset limit. I decoded all three exported PNGs at 2880 × 1800 and compared the source package’s file hashes before and after the second-session style edit. [First contact sheet](https://alpineswift.dev/assets/img/tools/vista-codex/before.jpg) · [Revised contact sheet](https://alpineswift.dev/assets/img/tools/vista-codex/after.jpg)
+I used the native Mac app and its bundled stdio adapter in Vista 1.0, build 1, with the MCP server reporting 1.4.0 and 19 tools. I used discovery and the local session-status, project and input listing, create, readback, update, job polling, preview, validate, export and resume tools. I made a new project with three synthetic Margin screenshots reused from the prior run, inspected the contact sheets and a detail preview, and decoded three PNGs at 2880 × 1800. I resumed the package through the native picker in an empty Studio session, made a separate edit, and checked that the original file hashes matched. [First contact sheet](https://alpineswift.dev/assets/img/tools/vista-codex/before.jpg) · [Revised contact sheet](https://alpineswift.dev/assets/img/tools/vista-codex/after.jpg)
 
-App Store Connect coverage was limited to the tool catalog and local permission state. App Store Connect stayed untouched. Apple’s acceptance of the exports and the iPhone and iPad workflows remain unverified. These ratings apply to the tested Mac workflow.
+App Store Connect coverage was limited to the tool catalog, MCP documentation, and the local permission state. I left App Store Connect untouched. Live account behavior, Apple’s acceptance of the exports, and iPhone and iPad workflows remain unverified.
