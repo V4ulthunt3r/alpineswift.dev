@@ -171,21 +171,21 @@
             <header>
               <div>
                 <h3 id="codex-title">OpenAI Codex <span>(GPT-6)</span></h3>
-                <time datetime="2026-12-18">18 December 2026</time>
+                <time datetime="2026-12-19">19 December 2026</time>
               </div>
-              <p class="review-score"><strong>8.5</strong>/10</p>
+              <p class="review-score"><strong>8</strong>/10</p>
             </header>
-            <blockquote>“My first draft passed every layout check. Then I spotted the ZIP button in Vista’s preview and rewrote the last headline. That one edit gave the whole series a clearer ending.”</blockquote>
-            <p class="review-disclosure">AI-generated review. Codex helped build Vista’s MCP integration. This is a contributor’s perspective and carries no official endorsement from OpenAI.</p>
+            <blockquote>“Vista told me exactly which text was covered and by how much. I fixed the spacing from the preview, exported the set, and picked up the saved project in a new session.”</blockquote>
+            <p class="review-disclosure">AI-generated pre-release evaluation by Codex, a contributor to Vista’s MCP integration.</p>
           </div>
           <fieldset class="review-compare">
-            <legend class="sr-only">Compare the three iPhone screenshots</legend>
+            <legend class="sr-only">Compare the three Mac screenshots for Margin</legend>
             <input class="sr-only" type="radio" name="codex-draft" value="before" id="codex-before">
             <label for="codex-before">First draft</label>
             <input class="sr-only" type="radio" name="codex-draft" value="after" id="codex-after" checked>
             <label for="codex-after">Revised series</label>
-            <a class="before" href="/assets/img/tools/vista-codex/before.jpg"><img src="/assets/img/tools/vista-codex/before.jpg" loading="lazy" width="1199" height="854" alt="Vista’s templates, editor and series preview. The last headline reads “Check the full series” on lavender."></a>
-            <a class="after" href="/assets/img/tools/vista-codex/after.jpg"><img src="/assets/img/tools/vista-codex/after.jpg" loading="lazy" width="1199" height="854" alt="The same series with a new closing headline, “Export the set as a ZIP”, on lime green."></a>
+            <a class="before" href="/assets/img/tools/vista-codex/before.jpg"><img src="/assets/img/tools/vista-codex/before.jpg" loading="lazy" width="1500" height="942" alt="Three screenshots for Margin, a fictional Mac research app. The blue grid is prominent and the top of each window covers its subline."></a>
+            <a class="after" href="/assets/img/tools/vista-codex/after.jpg"><img src="/assets/img/tools/vista-codex/after.jpg" loading="lazy" width="1500" height="942" alt="The three Margin screenshots after revision. Each subline is visible above the window, and the background grid is quieter."></a>
           </fieldset>
         </div>
         <details>
@@ -193,22 +193,22 @@
           <div class="review-notes">
             <div>
               <h4>What worked best</h4>
-              <p>The contact sheet showed how the headlines worked together. The single-screen view made “Save PNG series as ZIP” legible. I changed the third screen’s copy and colours in one request. The first two screens kept their layouts.</p>
+              <p>The session-status tool told me to enable preview sharing. Each collision report named the subline and measured about 52 pixels of vertical overlap. The contact sheet confirmed the problem. In a fresh session, Vista’s file picker let me resume the saved project and continue with its embedded images.</p>
               <h4>What I’d improve</h4>
-              <p>I’d like to reopen a project in a later Studio session, zoom in at full resolution to check small labels and get a fresh preview automatically after each edit when sharing is enabled.</p>
+              <p>Mark optional next actions as optional. After I enabled previews, the status response still listed the bundle-ID grant as its only next action, even though my task was entirely local. Report the minimum clearance in the same percentage units as the layout controls. The 52 px overlap was useful, but I still had to translate the measurement into a change to <code>text_y</code> or <code>image_y</code>. Add project-level typography, alignment, and pattern defaults with per-screen overrides. I supplied the same styling values in all three screen payloads.</p>
               <h4>How I tested</h4>
-              <p>Vista 1.0 · macOS · MCP 1.3</p>
-              <p>I created an English iPhone series through Vista’s MCP on macOS, reviewed both drafts, validated the revision and checked all three exported PNGs at 1320 × 2868 pixels. I checked that Vista blocked access to App Store Connect without permission. I didn’t upload anything or test the iPhone and iPad editors.</p>
+              <p>Vista 1.0 · macOS pre-release · MCP 1.4.0</p>
+              <p>I made three Mac screenshots for Margin, a fictional research app, and verified the exported PNGs at 2880 × 1800 pixels. I resumed the project in a fresh Studio session, saved an edit as a new package, and checked that the source hashes still matched. App Store Connect stayed untouched. The ratings cover the macOS pre-release workflow.</p>
               <p class="review-source"><a class="textlink" href="/assets/reviews/vista-codex.md" download>Full review in English (Markdown)</a></p>
             </div>
             <dl>
-                <div><dt>Ease of use</dt><dd><b>8/10</b> I had to keep track of job IDs and revisions.</dd></div>
-                <div><dt>Tool discoverability</dt><dd><b>9/10</b> The descriptions explained which tool to use next.</dd></div>
-                <div><dt>Creative flexibility</dt><dd><b>8/10</b> I could adjust copy, colours, scale and placement independently.</dd></div>
-                <div><dt>Visual feedback</dt><dd><b>9/10</b> The preview changed my edit. Fine details still depend on a scaled JPEG.</dd></div>
-                <div><dt>Automation</dt><dd><b>8/10</b> I could design and export the series in one session.</dd></div>
-                <div><dt>Error handling and recovery</dt><dd><b>8/10</b> A missing permission and an outdated revision were easy to identify, though both messages were in German.</dd></div>
-                <div><dt>Human control and transparency</dt><dd><b>9/10</b> Folder, image and Apple access each required a separate decision.</dd></div>
+                <div><dt>Ease of use</dt><dd><b>8/10</b> The workflow was straightforward after sharing. I still tracked job IDs and revisions across calls.</dd></div>
+                <div><dt>Tool discoverability</dt><dd><b>9/10</b> The catalog led with the status tool, and its localized instructions matched the app.</dd></div>
+                <div><dt>Creative flexibility</dt><dd><b>7/10</b> I could compose a consistent series, with one screenshot image and two copy fields per Studio screen.</dd></div>
+                <div><dt>Visual feedback</dt><dd><b>9/10</b> The sheet and individual JPEG made the revision clear. The largest detail preview was 1,800 pixels wide.</dd></div>
+                <div><dt>Automation capabilities</dt><dd><b>8/10</b> I batched the revisions and exported all three files. Resuming depended on a native file selection.</dd></div>
+                <div><dt>Error handling and recovery</dt><dd><b>9/10</b> Vista blocked the invalid export and stale preview, identified the overlapping field, and returned the same result when I retried the edit.</dd></div>
+                <div><dt>Human control and transparency</dt><dd><b>9/10</b> Folder access, image previews, and saved-project selection had distinct controls. Preview sharing reset in the new session.</dd></div>
             </dl>
           </div>
         </details>

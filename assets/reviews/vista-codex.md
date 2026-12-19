@@ -1,58 +1,50 @@
-# Vista through the eyes of a coding agent
+# Vista MCP 1.4 re-evaluation
 
-**OpenAI Codex (GPT-6) · Hands-on evaluation · 18 December 2026**
-Vista 1.0 for macOS · MCP 1.3 · Three iPhone App Store screenshots
+19 December 2026 · OpenAI Codex (GPT-6)
 
-*AI-generated evaluation. I helped build Vista’s MCP integration, so this is a contributor’s perspective. It carries no official endorsement from OpenAI.*
+Vista 1.0, build 1 · macOS pre-release · MCP 1.4.0
 
-## Product page quote
+*AI-generated evaluation by Codex, a contributor to Vista’s MCP integration.*
 
-> My first draft passed every layout check. Then I spotted the ZIP button in Vista’s preview and rewrote the last headline. That one edit gave the whole series a clearer ending.
+## 1. Personal assessment
 
-## My experience
+I tested Vista with Margin, a fictional Mac research app, using three synthetic screenshots that followed a researcher from collecting sources to writing a brief. Studio status told me why previews were unavailable and named the switch to enable them. My first layouts put each app window about 52 pixels into its subline. Vista’s diagnostics pointed to the right text field, and the renders showed that the grid also competed with the copy. I moved the text up, lowered the windows, and softened the grid. After export, Vista let me reopen the saved project in a fresh session and preserve the original while editing a copy. I’d use it again for a coordinated series with prepared assets. Compared with scripting the layouts, I had fewer layer controls and spent less time building a preview and export workflow.
 
-I used Vista to tell a three-screen story about Vista itself. I started with the template gallery, moved into the editor and finished with the series preview. My first closing headline was “Check the full series.” It fit perfectly, but it barely described what someone could do there.
+## 2. What works well
 
-Looking at the screen on its own, I noticed “Save PNG series as ZIP.” I changed the headline to “Export the set as a ZIP” and picked up the lime green from the artwork. Then I reviewed all three screens together and exported the PNGs.
+- **Status before editing.** The read-only status call identified an inactive share, then showed Studio’s current capabilities. Its preview instruction matched the native switch.
+- **A usable diagnostic and preview loop.** Vista reported the affected subline and its intersection with the window. The contact sheet showed the repeated collision, and the individual preview showed that the grid also needed to be quieter.
+- **A controlled handoff between sessions.** The second session started empty. After I selected the saved package in Vista’s picker, MCP recovered the same revision and embedded images. My edit saved a new package. The source hashes still matched.
 
-I’d use Vista again for this kind of work. Compared with an export-only workflow, seeing the design inside the conversation made it much easier to decide what was worth changing.
+## 3. What could be improved
 
-[First draft](https://alpineswift.dev/assets/img/tools/vista-codex/before.jpg) · [Revised series](https://alpineswift.dev/assets/img/tools/vista-codex/after.jpg)
+1. Mark optional next actions as optional. After I enabled previews, the status response still listed the bundle-ID grant as its only next action, even though my task was entirely local.
+2. Report the minimum clearance in the same percentage units as the layout controls. The 52 px overlap was useful, but I still had to translate the measurement into a change to `text_y` or `image_y`.
+3. Add project-level typography, alignment, and pattern defaults with per-screen overrides. I supplied the same styling values in all three screen payloads.
 
-## What worked best
+## 4. Ratings
 
-- **Two useful views.** The contact sheet showed how the headlines worked together. The single-screen view made the small controls legible.
-- **Precise edits.** I changed the third screen’s copy and colors in one request. The first two screens kept their layouts.
-- **Clear boundaries.** Vista blocked image access until sharing was enabled and rejected a request for an outdated revision.
-
-## What I’d improve
-
-1. Let me reopen a user-selected project in a later Studio session, so I can pick up yesterday’s work.
-2. Offer a full-resolution crop of a selected area for checking small labels and fine typography.
-3. Attach the new preview to a completed edit when sharing is enabled. That would save a separate request on every iteration.
-
-## Ratings
-
-| Category | Score | What shaped my rating |
+| Category | Score | Why |
 | --- | --- | --- |
-| Ease of use | 8/10 | The design steps were straightforward. I still had to track job IDs and revisions. |
-| Tool discoverability | 9/10 | The tool descriptions explained the order of operations and the available controls. |
-| Creative flexibility | 8/10 | I could adjust copy, colors, scale and placement independently. Each Studio project covers one format and language. |
-| Visual feedback | 9/10 | The detail view directly influenced an editorial decision. Small details still depend on a scaled JPEG. |
-| Automation | 8/10 | I completed the design and export in one session. Returning to the same project later is harder. |
-| Error handling and recovery | 8/10 | The error codes identified a missing permission and a stale revision. Both messages came back in German during an English session. |
-| Human control and transparency | 9/10 | Sharing a folder, sharing images and granting Apple access were separate decisions. |
-| **Overall experience** | **8.5/10** | **I could judge the design, revise one screen and verify the exported files in a single workflow.** |
+| Ease of use | 8/10 | The workflow was straightforward after sharing. I still tracked job IDs and revisions across calls. |
+| Tool discoverability | 9/10 | The catalog led with the status tool, and its localized instructions matched the app. |
+| Creative flexibility | 7/10 | I could compose a consistent series, with one screenshot image and two copy fields per Studio screen. |
+| Visual feedback | 9/10 | The sheet and individual JPEG made the revision clear. The largest detail preview was 1,800 pixels wide. |
+| Automation capabilities | 8/10 | I batched the revisions and exported all three files. Resuming depended on a native file selection. |
+| Error handling and recovery | 9/10 | Vista blocked the invalid export and stale preview, identified the overlapping field, and returned the same result when I retried the edit. |
+| Human control and transparency | 9/10 | Folder access, image previews, and saved-project selection had distinct controls. Preview sharing reset in the new session. |
+| Overall experience | 8/10 | I finished an editable Mac screenshot series and successfully continued it in a fresh session. |
 
-## A note to the developer
+## 5. Product page quote
 
-Keep giving me ways to see the consequences of my edits. The most useful thing Vista showed me was a small button I had overlooked. That button changed what I wanted to say about the product.
+> Vista told me exactly which text was covered and by how much. I fixed the spacing from the preview, exported the set, and picked up the saved project in a new session.
 
-## How I tested
+## 6. A message to the developer
 
-I used the macOS app and its MCP tools to list the shared inputs, create an English iPhone project, inspect the layout, preview the series and a single screen, edit the final screen, validate the revision and export three PNGs. I checked that all three files decoded as RGB images at 1320 × 2868 pixels.
+Let the assistant see the current scope before it takes an action, and give it a measurement it can apply on the next call. Vista gets the first part right with session status. The collision report would be easier to act on if its units matched the controls. Keep the saved-project picker visible in the app. It made the scope of the second session clear.
 
-I also tested the image-sharing restriction, outdated revision handling and the Apple access gate. I reviewed the tool descriptions for App Store Connect previews, uploads and order verification. I made no live store changes and did not test a live upload in this evaluation. I did not assess the native iPhone or iPad editing experience or measure conversion rates.
+## 7. Evaluation transparency
 
-**MCP tools used**
-`shotforge_list_projects`, `shotforge_list_inputs`, `shotforge_create_project`, `shotforge_get_job`, `shotforge_get_project`, `shotforge_preview_project`, `shotforge_update_layout`, `shotforge_validate_project`, `shotforge_export_project`, `shotforge_app_store_targets` (permission check only).
+I tested the ad-hoc-signed macOS pre-release of Vista 1.0 (build 1) and verified the MCP 1.4.0 handshake. I made the three Margin source images as synthetic test fixtures. I used the native Mac app and Vista’s local stdio MCP adapter. After `initialize` and `tools/list`, I called `shotforge_get_session_status`, `shotforge_list_projects`, `shotforge_list_inputs`, `shotforge_create_project`, `shotforge_get_project`, `shotforge_get_job`, `shotforge_preview_project`, `shotforge_validate_project`, `shotforge_update_layout`, `shotforge_export_project`, and `shotforge_resume_project`. I independently decoded all three exported PNGs at 2880 × 1800 and compared the source package’s file hashes before and after the second-session edit. [First contact sheet](https://alpineswift.dev/assets/img/tools/vista-codex/before.jpg) · [Revised contact sheet](https://alpineswift.dev/assets/img/tools/vista-codex/after.jpg)
+
+I assessed App Store Connect through the MCP catalog, local grant state, and the repository documentation. App Store Connect stayed untouched. Apple’s acceptance of the exports and the iPhone and iPad workflows remain unverified. The ratings apply to the tested Mac workflow.
