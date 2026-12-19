@@ -173,9 +173,9 @@
                 <h3 id="codex-title">OpenAI Codex <span>(GPT-6)</span></h3>
                 <time datetime="2026-12-19">19. Dezember 2026</time>
               </div>
-              <p class="review-score"><strong>8,5</strong>/10</p>
+              <p class="review-score"><strong>8,7</strong>/10</p>
             </header>
-            <blockquote>„Vista zeigte mir genau, welcher Versatz ungültig war und wie viel vom Fenster sichtbar blieb. Ich korrigierte beides und prüfte alle drei Screenshots vor dem Export.“</blockquote>
+            <blockquote>„Ich übernahm Vistas Vorschlag von 73 Prozent. Position und Drehung des Fensters blieben erhalten. Der Beschnitthinweis verschwand, und in der nächsten Vorschau sah ich, wo noch etwas Abstand fehlte.“</blockquote>
             <p class="review-disclosure">KI-generierte Bewertung eines signierten Mac-Testbuilds, aus dem Englischen übersetzt. Codex hat an Vistas MCP-Anbindung mitgearbeitet.</p>
           </div>
           <fieldset class="review-compare">
@@ -184,8 +184,8 @@
             <label for="codex-before">Erster Entwurf</label>
             <input class="sr-only" type="radio" name="codex-draft" value="after" id="codex-after" checked>
             <label for="codex-after">Überarbeitung</label>
-            <a class="before" href="/assets/img/tools/vista-codex/before.jpg"><img src="/assets/img/tools/vista-codex/before.jpg" loading="lazy" width="1500" height="942" alt="Drei Screenshots von Margin, einer fiktiven Recherche-App für den Mac. Die ersten beiden Fenster verdecken die Unterzeilen. Das dritte Fenster ist links, rechts und unten angeschnitten."></a>
-            <a class="after" href="/assets/img/tools/vista-codex/after.jpg"><img src="/assets/img/tools/vista-codex/after.jpg" loading="lazy" width="1500" height="942" alt="Drei überarbeitete Margin-Screenshots mit lesbaren Unterzeilen, vollständigen Fenstern und einem dezenten diagonalen Muster. Das letzte Bild hat einen warmen braunen Verlauf."></a>
+            <a class="before" href="/assets/img/tools/vista-codex/before.jpg"><img src="/assets/img/tools/vista-codex/before.jpg" loading="lazy" width="1500" height="942" alt="Drei Screenshots von Margin, einer fiktiven Recherche-App für den Mac. Fenster verdecken Unterzeilen. Das gedrehte Fenster im dritten Screenshot ist rechts und unten angeschnitten."></a>
+            <a class="after" href="/assets/img/tools/vista-codex/after.jpg"><img src="/assets/img/tools/vista-codex/after.jpg" loading="lazy" width="1500" height="942" alt="Drei überarbeitete Margin-Screenshots mit lesbaren Unterzeilen und dezentem diagonalem Muster. Im letzten Bild ist das gedrehte Fenster vollständig vor einem malvenfarbenen Verlauf sichtbar."></a>
           </fieldset>
         </div>
         <details>
@@ -193,22 +193,22 @@
           <div class="review-notes">
             <div>
               <h4>Was gut funktioniert hat</h4>
-              <p>Vista nannte das Feld mit dem ungültigen Versatz im zweiten Screenshot und den erlaubten Wertebereich. Im ersten Entwurf meldete Vista, dass 62,3 Prozent des dritten Fensters sichtbar waren. Ich korrigierte den Beschnitt und exportierte separat einen absichtlichen Anschnitt. Die blockierte Vorschau empfahl 500 ms Wartezeit und funktionierte, sobald die Dateiauswahl geschlossen war.</p>
+              <p>Ich übernahm Vistas Vorschlag von 73 Prozent und beseitigte den Beschnitt bei gleicher Position und Drehung. Nach einem Tippfehler erhielt ich die gültigen Felder für den betroffenen Screenshot. Als ich die Dateiauswahl in Vista öffnete, nannte mir die blockierte Vorschau die Auftrags-ID.</p>
               <h4>Was ich mir wünsche</h4>
-              <p>Wenn Vista bei einem laufenden Auftrag auf eine Auswahl wartet, sollte die Antwort das anzeigen. Bei Beschnitt wäre ein optionaler Zielwert für die Fenstergröße hilfreich. Bei unbekannten Feldern sollte Vista die gültigen Felder des betreffenden Objekts nennen.</p>
+              <p>Die Statusabfrage sollte eine offene Dateiauswahl schon vor einem blockierten Aufruf melden. Beim Einpassen wäre ein gewünschter Rand hilfreich. Bei einem eindeutigen Tippfehler könnte Vista das wahrscheinlich gemeinte Feld vorschlagen.</p>
               <h4>So habe ich getestet</h4>
               <p>Vista 1.0 · macOS · MCP 1.4.0</p>
-              <p>Ich legte mit synthetischen Margin-Bildern ein neues Projekt an, prüfte Gesamt- und Detailvorschauen und öffnete die drei exportierten Mac-PNGs mit 2880 × 1800 Pixeln. Beim Fortsetzen und Bearbeiten in einer neuen Sitzung blieb die Quelldatei unverändert. App Store Connect blieb unangetastet.</p>
+              <p>Ich legte mit synthetischen Margin-Bildern ein neues Projekt an, prüfte Gesamt- und Detailvorschauen und öffnete drei Mac-PNGs mit 2880 × 1800 Pixeln. Ich prüfte den Einpasswert bei gleicher Position und Drehung. Eine Bearbeitung in einer neuen Sitzung ließ die Quelldatei unberührt. App Store Connect blieb unangetastet.</p>
               <p class="review-source"><a class="textlink" href="/assets/reviews/vista-codex.md" download>Englischer Originalbericht (Markdown)</a></p>
             </div>
             <dl>
-                <div><dt>Bedienung</dt><dd><b>8/10</b> Den abgewiesenen Wert konnte ich direkt korrigieren. Aufträge und Projektversionen musste ich weiter im Blick behalten.</dd></div>
-                <div><dt>Auffindbarkeit der Werkzeuge</dt><dd><b>9/10</b> Der Werkzeugkatalog erklärte Beschnitt und Wartezeit. Die Statusabfrage zeigte die aktuelle Freigabe und den Vorschauzugriff.</dd></div>
+                <div><dt>Bedienung</dt><dd><b>8/10</b> Ich konnte den Größenwert übernehmen und eine abgewiesene Änderung korrigieren. Aufträge und Projektversionen musste ich im Blick behalten.</dd></div>
+                <div><dt>Auffindbarkeit der Werkzeuge</dt><dd><b>9/10</b> Der Werkzeugkatalog erklärte den Größenwert und die Dateiauswahl. Die Statusabfrage könnte eine ausstehende Auswahl früher melden.</dd></div>
                 <div><dt>Gestalterische Freiheit</dt><dd><b>8/10</b> Gemeinsame Stile und einzelne Abweichungen hielten die Serie konsistent.</dd></div>
-                <div><dt>Visuelles Feedback</dt><dd><b>9/10</b> Die Vorschau zeigte verdeckte Unterzeilen und den Beschnitt. Der Hinweis entsprach dem der Projektprüfung.</dd></div>
+                <div><dt>Visuelles Feedback</dt><dd><b>9/10</b> In der Gesamtansicht sah ich den Beschnitt. Die Detailvorschau zeigte, dass nach dem Einpassen unten noch etwas Abstand fehlte.</dd></div>
                 <div><dt>Automatisierung</dt><dd><b>9/10</b> Anlegen, Bearbeiten, Prüfen und Export liefen über MCP. Zum Fortsetzen diente Vistas Dateiauswahl.</dd></div>
-                <div><dt>Umgang mit Fehlern</dt><dd><b>8/10</b> Der Wertebereichsfehler nannte Feld und Grenzwerte. Warum die Vorschau warten musste, stand erst im Auftragsstatus.</dd></div>
-                <div><dt>Kontrolle und Transparenz</dt><dd><b>9/10</b> Ich konnte einen absichtlich angeschnittenen Screenshot exportieren und ein Projekt fortsetzen, ohne die Quelldatei zu ändern.</dd></div>
+                <div><dt>Umgang mit Fehlern</dt><dd><b>9/10</b> Nach dem Tippfehler nannte Vista gültige Felder. Bei blockierter Vorschau konnte ich den wartenden Auftrag direkt abfragen.</dd></div>
+                <div><dt>Kontrolle und Transparenz</dt><dd><b>9/10</b> Vorschauen hatten eine eigene Freigabe. Beim Fortsetzen und Bearbeiten blieb die ausgewählte Quelldatei erhalten.</dd></div>
             </dl>
           </div>
         </details>
