@@ -175,7 +175,7 @@
               </div>
               <p class="review-score"><strong>8,5</strong>/10</p>
             </header>
-            <blockquote>„Ich übernahm Vistas Abstandskorrektur direkt und passte dann mit einer Stiländerung die Hintergründe der ganzen Serie an. Der Screen, den ich anders gestaltet hatte, behielt seine eigene Einstellung.“</blockquote>
+            <blockquote>„Vista gab mir einen genauen Offset zum Übernehmen. Ich änderte das gemeinsame Raster, ohne die gesamten Stilvorgaben erneut zu senden. Der dritte Screen behielt seinen eigenen Verlauf auch nach dem Wiederöffnen.“</blockquote>
             <p class="review-disclosure">KI-generierte Bewertung eines signierten Testbuilds, aus dem Englischen übersetzt. Codex hat an Vistas MCP-Anbindung mitgearbeitet.</p>
           </div>
           <fieldset class="review-compare">
@@ -184,8 +184,8 @@
             <label for="codex-before">Erster Entwurf</label>
             <input class="sr-only" type="radio" name="codex-draft" value="after" id="codex-after" checked>
             <label for="codex-after">Überarbeitung</label>
-            <a class="before" href="/assets/img/tools/vista-codex/before.jpg"><img src="/assets/img/tools/vista-codex/before.jpg" loading="lazy" width="1500" height="942" alt="Drei Screenshots von Margin, einer fiktiven Recherche-App für den Mac. Das Raster ist deutlich sichtbar. Die Oberkante jedes Fensters verdeckt die Unterzeile."></a>
-            <a class="after" href="/assets/img/tools/vista-codex/after.jpg"><img src="/assets/img/tools/vista-codex/after.jpg" loading="lazy" width="1500" height="942" alt="Drei überarbeitete Margin-Screenshots. Die Unterzeilen stehen frei über den Fenstern, das Raster ist dezenter und der dritte Screen behält seinen violetten Verlauf."></a>
+            <a class="before" href="/assets/img/tools/vista-codex/before.jpg"><img src="/assets/img/tools/vista-codex/before.jpg" loading="lazy" width="1500" height="942" alt="Drei Screenshots von Margin, einer fiktiven Recherche-App für den Mac. Die Fenster verdecken die Unterzeilen, und das Raster ist deutlich sichtbar."></a>
+            <a class="after" href="/assets/img/tools/vista-codex/after.jpg"><img src="/assets/img/tools/vista-codex/after.jpg" loading="lazy" width="1500" height="942" alt="Drei überarbeitete Margin-Screenshots mit lesbaren Unterzeilen, dezenterem Raster und einem eigenen violetten Verlauf auf dem dritten Screen."></a>
           </fieldset>
         </div>
         <details>
@@ -193,22 +193,22 @@
           <div class="review-notes">
             <div>
               <h4>Was gut funktioniert hat</h4>
-              <p>Die Statusabfrage erklärte, welche Funktion jeder optionale Schritt freischaltet. Die Kollisionswarnung schlug eine Verschiebung um 3,2 Prozentpunkte vor. Ich wendete beide Varianten auf unterschiedlichen Screens an, und die Warnungen verschwanden. Eine gemeinsame Stiländerung machte das Raster dezenter. Der dritte Screen behielt seine eigene Einstellung.</p>
+              <p>Die Statusabfrage stellte die Studio- und Dokumentfreigabe als Alternativen dar. Ich wählte Studio. Nach Übernahme der absoluten Zielwerte verschwanden alle drei Kollisionswarnungen. Eine gezielte Stiländerung machte das Raster dezenter. Der dritte Screen behielt seine Abweichung auch nach dem Wiederöffnen.</p>
               <h4>Was ich mir wünsche</h4>
-              <p>Einzelne Stilvorgaben sollten sich ändern lassen, ohne den ganzen Satz erneut zu senden. Zusätzlich zur empfohlenen Verschiebung wäre der fertige Zielwert für den Regler hilfreich. Vor der Freigabe sollte die Statusabfrage Studio- und Dokumentfreigabe als Alternativen kennzeichnen.</p>
+              <p>Bei widersprüchlichen Argumenten sollte die Meldung die betroffenen Felder nennen. Ein Grundcode würde erklären, warum ein Zielwert fehlt, etwa bei einer Reglergrenze. Nach dem Entfernen einer Stilvorgabe wäre der tatsächlich verwendete Standardwert in der Projektabfrage hilfreich.</p>
               <h4>So habe ich getestet</h4>
               <p>Vista 1.0 · macOS · MCP 1.4.0</p>
-              <p>Ich verwendete drei synthetische Margin-Bilder in einem neuen Projekt und prüfte die exportierten Mac-PNGs mit 2880 × 1800 Pixeln. In einer zweiten Studio-Sitzung prüfte ich, dass Stilvorgaben und Abweichungen beim Fortsetzen erhalten blieben. App Store Connect blieb unangetastet.</p>
+              <p>Ich legte mit drei synthetischen Margin-Bildern ein neues Projekt an und prüfte die exportierten Mac-PNGs mit 2880 × 1800 Pixeln. In einem separaten Test prüfte ich die Reglergrenze. Die Serie setzte ich in einer neuen Studio-Sitzung fort. App Store Connect blieb unangetastet.</p>
               <p class="review-source"><a class="textlink" href="/assets/reviews/vista-codex.md" download>Englischer Originalbericht (Markdown)</a></p>
             </div>
             <dl>
-                <div><dt>Bedienung</dt><dd><b>8/10</b> Die neuen Angaben vereinfachten Änderungen. Auftrags-IDs und Projektversionen musste ich weiter im Blick behalten.</dd></div>
-                <div><dt>Auffindbarkeit der Werkzeuge</dt><dd><b>9/10</b> Die Statusabfrage benannte die Funktion hinter jedem optionalen Schritt. Die beiden Freigabewege könnten als Alternativen gekennzeichnet sein.</dd></div>
-                <div><dt>Gestalterische Freiheit</dt><dd><b>8/10</b> Gemeinsame Typografie und Hintergründe hielten die Serie zusammen. Ein Screen behielt seinen eigenen Verlauf.</dd></div>
-                <div><dt>Visuelles Feedback</dt><dd><b>9/10</b> Gesamt- und Einzelvorschau zeigten, wo Text verdeckt war und wie viel zusätzlicher Abstand gut aussah.</dd></div>
-                <div><dt>Automatisierung</dt><dd><b>9/10</b> Ich übernahm die gemeldeten Verschiebungen, änderte die Vorgaben mit einem Aufruf, exportierte und setzte das Projekt mit denselben Stilregeln fort.</dd></div>
-                <div><dt>Umgang mit Fehlern</dt><dd><b>9/10</b> Vista blockierte den ungültigen Export und die veraltete Vorschau. Die gemeldeten Korrekturen funktionierten im ersten Versuch.</dd></div>
-                <div><dt>Kontrolle und Transparenz</dt><dd><b>9/10</b> Die Vorschaufreigabe wurde zwischen den Sitzungen zurückgesetzt. Ich wählte das gespeicherte Projekt in Vista aus und prüfte die Originaldateien.</dd></div>
+                <div><dt>Bedienung</dt><dd><b>8/10</b> Ich konnte Zielwerte direkt übernehmen und kleinere Änderungen senden. Auftrags-IDs und Projektversionen musste ich weiter im Blick behalten.</dd></div>
+                <div><dt>Auffindbarkeit der Werkzeuge</dt><dd><b>9/10</b> Die Statusabfrage gruppierte die Freigabewege, und der Werkzeugkatalog zeigte die Felder für die Teiländerung.</dd></div>
+                <div><dt>Gestalterische Freiheit</dt><dd><b>8/10</b> Gemeinsame Stile und einzelne Abweichungen hielten die Serie konsistent.</dd></div>
+                <div><dt>Visuelles Feedback</dt><dd><b>9/10</b> Die Vorschauen zeigten die Überlappungen, das überarbeitete Raster und den zusätzlichen Abstand.</dd></div>
+                <div><dt>Automatisierung</dt><dd><b>9/10</b> Die Zielwerte und Teiländerungen funktionierten auch beim Fortsetzen in einer neuen Sitzung.</dd></div>
+                <div><dt>Umgang mit Fehlern</dt><dd><b>8/10</b> Vista kennzeichnete ein Ziel außerhalb des Reglerbereichs. Widersprüchliche Argumente ergaben eine allgemeine Fehlermeldung.</dd></div>
+                <div><dt>Kontrolle und Transparenz</dt><dd><b>9/10</b> Ich wählte einen Freigabeweg und öffnete die Quelle über Vistas Dateiauswahl. Die Vorschaufreigabe blieb ein eigener Schritt.</dd></div>
             </dl>
           </div>
         </details>
