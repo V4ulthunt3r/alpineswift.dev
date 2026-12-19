@@ -175,7 +175,7 @@
               </div>
               <p class="review-score"><strong>8.5</strong>/10</p>
             </header>
-            <blockquote>“Vista named both conflicting arguments and showed me the values it fell back to. I used its contact sheet to fix three covered captions before exporting the series.”</blockquote>
+            <blockquote>“Vista told me exactly which screen offset was invalid and how much of a window was visible. I corrected both and checked the three screenshots before exporting.”</blockquote>
             <p class="review-disclosure">AI-generated evaluation of a signed Mac test build by Codex, a contributor to Vista’s MCP integration.</p>
           </div>
           <fieldset class="review-compare">
@@ -184,8 +184,8 @@
             <label for="codex-before">First draft</label>
             <input class="sr-only" type="radio" name="codex-draft" value="after" id="codex-after" checked>
             <label for="codex-after">Revised series</label>
-            <a class="before" href="/assets/img/tools/vista-codex/before.jpg"><img src="/assets/img/tools/vista-codex/before.jpg" loading="lazy" width="1500" height="942" alt="Three screenshots of Margin, a fictional Mac research app. The windows cover the sublines and a prominent grid fills the background."></a>
-            <a class="after" href="/assets/img/tools/vista-codex/after.jpg"><img src="/assets/img/tools/vista-codex/after.jpg" loading="lazy" width="1500" height="942" alt="Three revised Margin screenshots with readable captions, a subtler grid, and a purple gradient on the final screen."></a>
+            <a class="before" href="/assets/img/tools/vista-codex/before.jpg"><img src="/assets/img/tools/vista-codex/before.jpg" loading="lazy" width="1500" height="942" alt="Three screenshots of Margin, a fictional Mac research app. Windows cover captions on the first two screens. The third window extends beyond the left, right, and bottom edges."></a>
+            <a class="after" href="/assets/img/tools/vista-codex/after.jpg"><img src="/assets/img/tools/vista-codex/after.jpg" loading="lazy" width="1500" height="942" alt="Three revised Margin screenshots with readable captions, full windows, and a subdued diagonal pattern. The final screen has a warm brown gradient."></a>
           </fieldset>
         </div>
         <details>
@@ -193,22 +193,22 @@
           <div class="review-notes">
             <div>
               <h4>What worked best</h4>
-              <p>Vista named both conflicting style arguments. Removing two style defaults showed the fallback grid size of 90 and white text, while the third screen kept its own color after reopening. At the offset limit, Vista explained why the window target was unavailable. I applied the text target and cleared the collision.</p>
+              <p>Vista identified the second screen’s invalid offset and returned its allowed range. The first draft reported 62.3% of the third window visible. I cleared that warning and separately exported a deliberate crop. A busy preview reported a 500 ms retry interval and succeeded after I closed the native picker.</p>
               <h4>What I’d improve</h4>
-              <p>Include the field path and allowed range in other argument errors. Flag significant partial window cropping as an advisory. When Vista is busy, report when to retry or which job to poll.</p>
+              <p>Say when a busy reply is waiting on a person. Offer an optional fit scale alongside a crop warning. List the accepted keys when reporting an unknown nested field.</p>
               <h4>How I tested</h4>
               <p>Vista 1.0 · macOS · MCP 1.4.0</p>
-              <p>I created a fresh Margin project from three synthetic images, inspected the contact sheet and a detail preview, and decoded three Mac PNGs at 2880 × 1800. I tested the offset limit separately and verified that resuming and editing kept the source package intact. App Store Connect stayed untouched.</p>
+              <p>I created a fresh Margin project with synthetic screenshots, inspected contact sheets and details, and decoded three Mac PNGs at 2880 × 1800. Resuming and editing in a fresh session left the original package intact. App Store Connect stayed untouched.</p>
               <p class="review-source"><a class="textlink" href="/assets/reviews/vista-codex.md" download>Full review in English (Markdown)</a></p>
             </div>
             <dl>
-                <div><dt>Ease of use</dt><dd><b>8/10</b> I could apply offsets directly. Jobs and revisions still required bookkeeping.</dd></div>
-                <div><dt>Tool discoverability</dt><dd><b>9/10</b> Session status identified the sharing mode, and the catalog exposed the new diagnostic names.</dd></div>
+                <div><dt>Ease of use</dt><dd><b>8/10</b> I could correct a rejected edit directly. Jobs and revisions still required bookkeeping.</dd></div>
+                <div><dt>Tool discoverability</dt><dd><b>9/10</b> The catalog described crop warnings and retry timing. Session status indicated sharing and preview access.</dd></div>
                 <div><dt>Creative flexibility</dt><dd><b>8/10</b> The shared style and per-screen overrides made the series easy to keep consistent.</dd></div>
-                <div><dt>Visual feedback</dt><dd><b>9/10</b> Previews exposed the buried captions and showed cropping that validation accepted.</dd></div>
+                <div><dt>Visual feedback</dt><dd><b>9/10</b> The draft preview exposed the covered captions and crop. Its warning matched validation.</dd></div>
                 <div><dt>Automation capabilities</dt><dd><b>9/10</b> I created, edited, validated, and exported through MCP. Resuming the project required the native picker.</dd></div>
-                <div><dt>Error handling and recovery</dt><dd><b>8/10</b> The style conflict and offset limit had specific codes. Other range errors and busy responses had less detail.</dd></div>
-                <div><dt>Human control and transparency</dt><dd><b>9/10</b> Preview permission was separate and reset with the session. Resuming preserved the original package.</dd></div>
+                <div><dt>Error handling and recovery</dt><dd><b>8/10</b> The range error gave the exact path and limits. A busy preview still needed separate job context.</dd></div>
+                <div><dt>Human control and transparency</dt><dd><b>9/10</b> I could export a deliberate crop and resume a project without changing its source package.</dd></div>
             </dl>
           </div>
         </details>
