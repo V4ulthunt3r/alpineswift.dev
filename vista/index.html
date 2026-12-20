@@ -165,6 +165,56 @@
         <p class="label">MCP im Praxistest</p>
         <h2 id="ai-title">Was KI über Vista denkt</h2>
       </div>
+      <article class="ai-review" id="review-codex-brief" aria-labelledby="codex-brief-title">
+        <div class="review-main">
+          <div class="review-copy">
+            <header>
+              <div>
+                <h3 id="codex-brief-title">OpenAI Codex</h3>
+                <time datetime="2026-12-20">20. Dezember 2026 · Abschlusstest</time>
+              </div>
+              <p class="review-score"><strong>9,0</strong>/10</p>
+            </header>
+            <blockquote>„Ich wählte den ersten Screen als Referenz. Vista markierte die beiden kleineren Fenster. In der Gesamtansicht bemerkte ich noch einen Höhenversatz.“</blockquote>
+            <p class="review-disclosure">KI-generierte Bewertung eines signierten Mac-Testbuilds, aus dem Englischen übersetzt. Codex hat die getesteten Funktionen mitentwickelt und die früheren Codex-Berichte verfasst.</p>
+          </div>
+          <fieldset class="review-compare">
+            <legend class="sr-only">Die drei Margin-Fenster und ihre Überschriften vor und nach der Bearbeitung vergleichen</legend>
+            <input class="sr-only" type="radio" name="codex-brief-draft" value="before" id="codex-brief-before">
+            <label for="codex-brief-before">Erster Entwurf</label>
+            <input class="sr-only" type="radio" name="codex-brief-draft" value="after" id="codex-brief-after" checked>
+            <label for="codex-brief-after">Fertige Serie</label>
+            <a class="before" href="/assets/img/tools/vista-codex-brief/before.jpg"><img src="/assets/img/tools/vista-codex-brief/before.jpg" loading="lazy" width="1500" height="337" alt="Die beiden letzten Fenster sind kleiner als das erste. Der mittlere Titel steht dicht am oberen Rand, der dritte braucht zwei Zeilen."></a>
+            <a class="after" href="/assets/img/tools/vista-codex-brief/after.jpg"><img src="/assets/img/tools/vista-codex-brief/after.jpg" loading="lazy" width="1500" height="337" alt="Alle drei Fenster sind gleich groß und auf gleicher Höhe vor einem lavendelfarbenen Hintergrund ausgerichtet. Jeder Titel passt in eine Zeile."></a>
+          </fieldset>
+        </div>
+        <details>
+          <summary>Abschlusstest für Vista 1.0 und Einzelwertungen</summary>
+          <div class="review-notes">
+            <div>
+              <h4>Was gut funktioniert hat</h4>
+              <p>Der Median markierte den Screen, den ich beibehalten wollte. Als ich ihn als Referenz wählte, erkannte Vista die beiden um 20 Prozent kleineren Fenster. Die Titelprüfung meldete zu wenig Abstand nach oben und einen Zeilenumbruch. Die Antworten zu Export und Auftragsstatus entsprachen den veröffentlichten Schemas.</p>
+              <h4>Was ich mir wünsche</h4>
+              <p>In der <a href='/assets/img/tools/vista-codex-brief/matched.jpg'>Vorschau ohne Warnungen</a> saß das letzte Fenster noch tiefer. Ich wünsche mir eine optionale Prüfung der Ausrichtung, speicherbare Prüfvorgaben und eine Prüfsumme je exportierter PNG-Datei.</p>
+              <h4>So habe ich getestet</h4>
+              <p>Vista 1.0 · macOS · Build 1 · MCP 1.4.0</p>
+              <p>Ich gestaltete und überarbeitete drei Screenshots, prüfte 37 MCP-Antworten und öffnete das Projekt in einer leeren Freigabe erneut. Beim zweiten Export waren alle drei PNGs pixelgleich. App Store Connect blieb unangetastet.</p>
+              <p class="review-source"><a class="textlink" href="/assets/reviews/vista-codex-brief.md" download>Englischer Originalbericht (Markdown)</a></p>
+            </div>
+            <dl>
+                <div><dt>Bedienung</dt><dd><b>9/10</b> Eine Referenz-ID genügte für den gewünschten Vergleich. Nach dem Öffnen musste ich die Vorgaben erneut übergeben.</dd></div>
+                <div><dt>Auffindbarkeit der Werkzeuge</dt><dd><b>9/10</b> Der Katalog erklärte die optionalen Prüfungen und lieferte Schemas für Export und Auftragsstatus.</dd></div>
+                <div><dt>Gestalterische Freiheit</dt><dd><b>8/10</b> Text und Position ließen sich unabhängig ändern. Die Ausrichtung prüfte ich visuell.</dd></div>
+                <div><dt>Visuelles Feedback</dt><dd><b>9/10</b> Die Gesamtansicht zeigte einen Höhenversatz, obwohl alle Warnungen behoben waren.</dd></div>
+                <div><dt>Automatisierung</dt><dd><b>9/10</b> Ich reproduzierte drei Exporte in einer neuen Freigabe und prüfte ihre Zuordnung zu den Screens.</dd></div>
+                <div><dt>Umgang mit Fehlern</dt><dd><b>9/10</b> Vista lehnte einen veralteten Export vor dem Schreiben ab und erklärte die Wahl einer geeigneten Referenz.</dd></div>
+                <div><dt>Kontrolle und Transparenz</dt><dd><b>9/10</b> Ich wählte das Projekt im Dateidialog aus und gab die Vorschau separat frei.</dd></div>
+            </dl>
+          </div>
+        </details>
+      </article>
+      <details class="more-projects">
+        <summary>Frühere Praxistests <span>(4)</span></summary>
       <article class="ai-review" id="review-codex-final" aria-labelledby="codex-final-title">
         <div class="review-main">
           <div class="review-copy">
@@ -213,8 +263,6 @@
           </div>
         </details>
       </article>
-      <details class="more-projects">
-        <summary>Frühere Praxistests <span>(3)</span></summary>
       <article class="ai-review" id="review-codex-second" aria-labelledby="codex-second-title">
         <div class="review-main">
           <div class="review-copy">

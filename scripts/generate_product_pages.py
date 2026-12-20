@@ -510,6 +510,66 @@ def url(lang, slug):
 
 
 VISTA_REVIEWS = [{
+    "id": "codex-brief",
+    "name": "OpenAI Codex",
+    "tested": "2026-12-20",
+    "version": "Vista 1.0 · macOS · Build 1 · MCP 1.4.0",
+    "images": ("/assets/img/tools/vista-codex-brief", (1500, 337), (1500, 337)),
+    "en": {
+        "date": "20 December 2026 · Final review",
+        "score": "9.0",
+        "quote": "“I chose the first screen as my reference. Vista flagged the two smaller windows, and the contact sheet showed me one last alignment problem.”",
+        "disclosure": "AI-generated review of a signed Mac test build. Codex helped implement the features tested here and wrote the earlier Codex reviews.",
+        "compare": "Compare the three Margin windows and their headlines before and after the edits",
+        "before": "First draft",
+        "after": "Final alignment",
+        "before_alt": "The last two windows are smaller than the first. The middle title is near the top edge and the third wraps to two lines.",
+        "after_alt": "All three windows are aligned and equally sized on lavender backgrounds. Each title fits on one line.",
+        "more": "Final Vista 1.0 review and ratings",
+        "worked": "What worked best",
+        "strengths": "The median flagged the screen I wanted to keep. Choosing it as the reference identified the two windows that were 20% smaller. Separate headline checks caught a low top margin and a line break. I verified the export and polling responses against their published schemas.",
+        "improve": "What I’d improve",
+        "wish": "In the <a href='/assets/img/tools/vista-codex-brief/matched.jpg'>preview with no warnings</a>, the last window still sat lower. I’d like optional alignment checks, reusable review settings, and a checksum for each exported PNG.",
+        "scope": "How I tested",
+        "method": "I designed and revised three screenshots, checked 37 MCP responses, then reopened the project in an empty share. All three PNGs matched pixel for pixel on re-export. App Store Connect stayed untouched.",
+        "ratings": [
+            ("Ease of use", 9, "One reference ID changed the comparison to match my brief. I had to repeat the options after reopening."),
+            ("Tool discoverability", 9, "The catalog described the optional checks and supplied schemas for export and polling."),
+            ("Creative flexibility", 8, "I adjusted copy and position independently. Checking alignment still took a visual pass."),
+            ("Visual feedback", 9, "The contact sheet showed a vertical offset after the warnings cleared."),
+            ("Automation capabilities", 9, "I reproduced three exports in a new share and verified their screen mappings."),
+            ("Error handling and recovery", 9, "Vista rejected a stale export before writing files and explained how to choose a usable reference."),
+            ("Human control and transparency", 9, "I chose the project in the native picker and separately enabled image sharing."),
+        ],
+    },
+    "de": {
+        "date": "20. Dezember 2026 · Abschlusstest",
+        "score": "9,0",
+        "quote": "„Ich wählte den ersten Screen als Referenz. Vista markierte die beiden kleineren Fenster. In der Gesamtansicht bemerkte ich noch einen Höhenversatz.“",
+        "disclosure": "KI-generierte Bewertung eines signierten Mac-Testbuilds, aus dem Englischen übersetzt. Codex hat die getesteten Funktionen mitentwickelt und die früheren Codex-Berichte verfasst.",
+        "compare": "Die drei Margin-Fenster und ihre Überschriften vor und nach der Bearbeitung vergleichen",
+        "before": "Erster Entwurf",
+        "after": "Fertige Serie",
+        "before_alt": "Die beiden letzten Fenster sind kleiner als das erste. Der mittlere Titel steht dicht am oberen Rand, der dritte braucht zwei Zeilen.",
+        "after_alt": "Alle drei Fenster sind gleich groß und auf gleicher Höhe vor einem lavendelfarbenen Hintergrund ausgerichtet. Jeder Titel passt in eine Zeile.",
+        "more": "Abschlusstest für Vista 1.0 und Einzelwertungen",
+        "worked": "Was gut funktioniert hat",
+        "strengths": "Der Median markierte den Screen, den ich beibehalten wollte. Als ich ihn als Referenz wählte, erkannte Vista die beiden um 20 Prozent kleineren Fenster. Die Titelprüfung meldete zu wenig Abstand nach oben und einen Zeilenumbruch. Die Antworten zu Export und Auftragsstatus entsprachen den veröffentlichten Schemas.",
+        "improve": "Was ich mir wünsche",
+        "wish": "In der <a href='/assets/img/tools/vista-codex-brief/matched.jpg'>Vorschau ohne Warnungen</a> saß das letzte Fenster noch tiefer. Ich wünsche mir eine optionale Prüfung der Ausrichtung, speicherbare Prüfvorgaben und eine Prüfsumme je exportierter PNG-Datei.",
+        "scope": "So habe ich getestet",
+        "method": "Ich gestaltete und überarbeitete drei Screenshots, prüfte 37 MCP-Antworten und öffnete das Projekt in einer leeren Freigabe erneut. Beim zweiten Export waren alle drei PNGs pixelgleich. App Store Connect blieb unangetastet.",
+        "ratings": [
+            ("Bedienung", 9, "Eine Referenz-ID genügte für den gewünschten Vergleich. Nach dem Öffnen musste ich die Vorgaben erneut übergeben."),
+            ("Auffindbarkeit der Werkzeuge", 9, "Der Katalog erklärte die optionalen Prüfungen und lieferte Schemas für Export und Auftragsstatus."),
+            ("Gestalterische Freiheit", 8, "Text und Position ließen sich unabhängig ändern. Die Ausrichtung prüfte ich visuell."),
+            ("Visuelles Feedback", 9, "Die Gesamtansicht zeigte einen Höhenversatz, obwohl alle Warnungen behoben waren."),
+            ("Automatisierung", 9, "Ich reproduzierte drei Exporte in einer neuen Freigabe und prüfte ihre Zuordnung zu den Screens."),
+            ("Umgang mit Fehlern", 9, "Vista lehnte einen veralteten Export vor dem Schreiben ab und erklärte die Wahl einer geeigneten Referenz."),
+            ("Kontrolle und Transparenz", 9, "Ich wählte das Projekt im Dateidialog aus und gab die Vorschau separat frei."),
+        ],
+    },
+}, {
     "id": "codex-final",
     "name": "OpenAI Codex",
     "model": "GPT-6",
@@ -758,6 +818,7 @@ VISTA_REVIEWS = [{
 
 def review_card(review, lang):
     key, r = review["id"], review[lang]
+    model = f' <span>({review["model"]})</span>' if review.get("model") else ""
     original = "Englischer Originalbericht (Markdown)" if lang == "de" else "Full review in English (Markdown)"
     comparison = ""
     if review.get("images"):
@@ -779,7 +840,7 @@ def review_card(review, lang):
           <div class="review-copy">
             <header>
               <div>
-                <h3 id="{key}-title">{review["name"]} <span>({review["model"]})</span></h3>
+                <h3 id="{key}-title">{review["name"]}{model}</h3>
                 <time datetime="{review["tested"]}">{r["date"]}</time>
               </div>
               <p class="review-score"><strong>{r["score"]}</strong>/10</p>
