@@ -1,96 +1,164 @@
-# Vista 1.0: Final Independent AI Evaluation
+# Vista 1.0: independent evaluation of the local MCP Studio workflow
 
-Evaluator: Claude Opus 5.5 (`claude-opus-5-5`) via Claude Code · Date: 20 December 2026 · Platform: macOS, Studio mode, local Release test build
-
----
+Evaluator: Claude Opus 5.5 (`claude-opus-5-5`) in Claude Code (Claude desktop app, Code tab) · Date: 2026-12-20
 
 ## 1. Personal assessment
 
-I designed a three-screen Mac series for a research-notes app called "Margin" using only the MCP tools. I didn't need the documentation, and the series took six writes. What makes Vista work for me is the loop: every write comes back with structured validation, and every preview returns the rendered image together with the same measurements. All three problems from the previous evaluation are fixed. I reproduced "Researchnoteboo / ks" exactly, and this time it was flagged. Creative range is still narrow. The headline column is fixed and so is the text box height, headline and subline share one font, and mobile crops can't be controlled. Two side effects also surprised me: `window_frame` silently shrinks the window, and some argument errors are less readable than the rest. I would use Vista again, for clean and consistent store screenshots rather than expressive art direction.
+I designed a three-screen Mac series for Margin entirely through Vista's MCP tools, then spent most of the session trying to break it. The loop of write, poll, preview and validate felt like working with a careful layout engine that shows its measurements instead of hiding them. My first render was valid but mediocre. The preview made that obvious, and three revisions produced a series I would ship. One revision went backwards: I turned on the window frame without rescaling, even though the tool description had warned me. Compared with scripting screenshots in a graphics tool or generating HTML mockups, Vista gives me exact, repeatable pixels, real store sizes and diagnostics I can act on. Its auto-layout still needs a human eye for consistency across a series. I would use Vista again.
 
 ## 2. What works well
 
-1. **Diagnostics I can act on.** A Mac window covering the subline came back as `window_covers_text` with pixel rectangles and `image_y_target_pct: 21.7`. Moving a window so 11% of it was off-canvas triggered `window_partially_cropped` with `visible_area_pct: 89`; at 9% loss there was no warning. For a landscape image in an iPhone frame, Vista reported `estimated_visible_area_pct: 28.1`, which matches the preview.
-2. **Preview and validation in one response.** `shotforge_preview_project` returns the JPEG plus `validation` and `visible_validation`, with optional screen labels, fit-margin guides and highlighted crossed edges. The job result, `validate_project` and the preview gave identical numbers for the same revision. I caught three visual problems this way that validation alone would not flag: a cramped headline, a flat-looking window, and the size change caused by `window_frame`.
-3. **Predictable files and revisions.** 16 successful writes produced exactly 16 `.vista` snapshots. A batched three-screen edit added one snapshot, and the identical retry added none. Failed writes and the refused export added nothing. The first snapshot still holds its original copy. Stale revisions, reused request IDs and invalid exports were all refused before any state changed.
+1. **Bad requests are rejected before anything is written.** One update carried a valid edit plus two unknown IDs. It was rejected immediately with `[notFound] Unknown composition_id at /screens/1/composition_id, /screens/2/composition_id`. No job was created, the revision stayed the same, the snapshot count stayed at 5, and the valid headline edit was not applied. Request IDs are idempotent:
+   - A request rejected before job creation could be corrected and resent under the same ID.
+   - Resending an accepted write unchanged returned the original result and created no second `.vista` file.
+   - Reusing an ID with changed arguments returned `[requestIDReused]`.
+2. **Measurements match what renders.** On the same 1440 × 880 source, the framed window at `image_scale` 70 measured **−14.79%** in width and height against the unframed one (1717.8 × 1049.8 vs 2016 × 1232 px). The tool description predicts 1440/1690, a 14.79% reduction. The compensated scale of 82.15 measured **−0.0034%**. The flags `headline_metrics`, `fully_visible` and `line_count` matched every rendered text case I tried. All exported PNGs matched their previews and measured 2880 × 1800.
+3. **Visual feedback and diagnostics drive real revisions.** A preview returns the image, `tiles` with zero-based `project_index`, and full-project plus visible-tile validation in one response. Diagnostics give absolute targets, for example `image_y_target_pct: 21.7` and, after a crop, `image_scale_target_pct: 57.8`. A failed export names `project_indices [1, 2] (zero-based)`. This is what let me move my creative series from "valid" to "good".
 
 ## 3. What could be improved
 
-| # | Observed limitation | Practical impact | Recommendation | Priority |
-|---|---|---|---|---|
-| 1 | **Error reporting is inconsistent between paths.** An unknown `composition_id` in `update_layout` is accepted as a job, then fails with a generic `notFound` and no argument path; `preview_project` reports `/composition_ids/1, /composition_ids/2`. The plain text of argument errors omits the documented codes and hints: `conflicting_arguments` is missing, `unknown_property` has no `suggested_field`, and only the first invalid field is reported. `busy` shows no `retry_after_ms` in text. `[invalidLayout]` doesn't name the affected screens. | In clients that only show text, an agent has to guess which field or screen failed, which means extra round trips. | Validate composition IDs synchronously in `update_layout`. Put the stable code and key hints (path, suggested field, retry delay, affected screens) into the text block as well. | Recommended for 1.0 |
-| 2 | **Documentation and some UI strings are German only, and some side effects are undocumented.** `docs/AUTOMATION.md` is entirely German and mixes user guidance with internal build and test notes. `next_actions[].ui_path` returns `["Ablage","MCP-Werkstatt …",…]`. The tool descriptions don't say that `window_frame: true` shrinks the window by about 15% at the same `image_scale`, or that the default Mac layout (scale 100 with a subline) fails validation as created. | International developers and agents can't read the docs, and agents can't reliably relay UI paths. Undocumented scale changes break carefully fitted layouts. | Ship an English AUTOMATION.md, move developer notes elsewhere, provide English `ui_path` labels or stable IDs, document the `window_frame` scale behaviour, and choose defaults that validate. | Recommended for 1.0 (English docs); rest 1.1 |
-| 3 | **The text system is rigid.** The text column is fixed at 2031 px on Mac (931 px on iPhone), and box height is limited: an explicit two-line headline at scale 200 lost its second line even on a text-only screen. Headline and subline share one font. A soft-hyphen break renders as "Research / notebooks" with no visible hyphen. Subline has no metrics. The suggested `fit_and_clear_text` patch was valid but cramped (headline 18 px from the canvas top, subline touching the window). | Expressive layouts and big type covers are out of reach, a soft-hyphenated word reads as two words, and automated fixes still need a human eye. | Adjustable text width and height (already deferred), a separate subline font or weight, a visible hyphen at soft-hyphen breaks, `subline_metrics`, and a minimum breathing-room constraint in fit suggestions. | Suitable for 1.1 (soft hyphen: small fix, could go into 1.0) |
+1. **Auto-placement fits each screen separately, not the series.** In test D, a two-line first headline got `image_scale` 59.9 while the other two screens got 70.2. That makes the first window 14.7% smaller, and the mismatch only shows up if `window_size_tolerance_pct` is set. Everything is valid and readable, but the series looks uneven on the path the docs recommend.
+   - *Recommendation:* give the series a shared fitted scale, or emit `window_size_mismatch` by default for Mac projects.
+   - *Priority:* **Minor pre-release fix.**
+2. **Turning the frame on during an edit silently shrinks the window.** At creation, framed auto-placement compensates for the frame (82.4 vs 70.2). When the frame is turned on later through `update_layout`, `image_scale` is kept and the window shrinks about 15%. This is documented, but it still cost me a backwards revision in Phase 1.
+   - *Recommendation:* preserve the visible size when the frame is toggled, or return a warning with the compensated scale.
+   - *Priority:* **Backlog.**
+3. **Recovery hints solve one problem at a time.**
+   - Applying the suggested `image_y` 21.7 for `window_covers_text` produced a new `window_partially_cropped` warning (87.1% visible). With no fit-margin problem, no combined `fit_and_clear_text` patch was offered.
+   - A missing input filename was only caught as a failed background job (`invalidImage`). Unknown IDs, by contrast, are rejected before a job starts.
+   - `unknown_property` reports the path `/screens/0` and `suggested_field`, but not the misspelled key itself.
+   - On a text-only cover, "Highlight passages" at scale 260 drops the second word even though the canvas below is empty.
+   - *Recommendation:* offer patches that check every constraint together, and validate filenames before creating a job.
+   - *Priority:* **Backlog.**
 
-## 4. Targeted regression test results
+## 4. Practical results
 
-| Test | Result | Evidence | Remaining limitation |
+| Test | Result | Observed evidence | Remaining limitation |
 |---|---|---|---|
-| Mid-word break detection | PASS | "Researchnotebooks" at headline_scale 140 rendered "Researchnoteboo / ks" and produced `text_mid_word_break` with `composition_id`, `text_field: headline`, `box_width_px: 2030.976`. A 50-character subline word at subline_scale 120 produced the same warning for `subline`. Controls without false positives: "Notebooks" (one line), multi-word wrap, `\n`, "Research-notebooks", soft hyphen, Japanese. Non-blocking, so intentional breaks stay possible. | At scale 260 the break is reported only as overflow (acceptable, since that blocks). No break position or maximum scale suggested. |
-| Intentional line breaks | PASS | "Research\nnotebooks" and "Read with a pen\nin hand": two lines, no warning, valid. `\n` is documented in the create/update tool descriptions. | Text box height limits how many explicit lines fit. |
-| Text clipping detection | PASS | "Highlight passages" at scale 260: visibly clipped, `line_count: 1` but `fully_visible: false`, `valid: false`. Also on text-only screens (e.g. "Notebook" + clipped "s"). | `line_count` omits clipped lines (documented), so `fully_visible` must be checked. |
-| Text overflow vs. collision | PASS | `details.fields[]` carries separate `overflow` and `collision` flags (subline at scale 300: overflow; iPhone headline over device: collision). Mac window overlap is a separate `window_covers_text` issue with rectangles and targets. | The `collision` flag is false when only a Mac window covers text, which is easy to misread. Mobile collisions have no geometric fix hints. |
-| Text box width reporting | PASS | `box_width_px`: 2030.976 (Mac), 930.864 (iPhone), 1455.533 (iPad). | Not adjustable (deferred). No subline metrics. |
-| Headline visibility reporting | PASS | `fully_visible: false` for overflow, for a window covering the headline, and for an iPhone device overlap. `true` after each fix. | None observed. |
-| Invalid layout export prevention | PASS | Exporting an invalid revision returned `[invalidLayout]`; no folder or job was created. Export of a valid revision with only warnings succeeded. | The error doesn't name the screens or issues. |
-| Image aspect-ratio mismatch | PASS | iPhone: source 1.636, target 0.460, visible 28.1%. iPad: target 0.75, visible 45.8%. Both match the previews. Non-blocking: `valid: true` and export succeeded. | Below-threshold case (<20% loss) not tested, because no suitable input image existed. No control over crop position. |
-| English MCP error messages | PASS | Every tool and job error I saw was English. | German `ui_path` in session status and German docs. |
-| Stable error codes | PARTIAL | Tool errors show `[staleRevision]`, `[requestIDReused]`, `[notFound]`, `[invalidLayout]`, `[busy]`; job failures carry `error.code`. | Schema errors show only a reason in parentheses (`invalid_format`, `unknown_property`); the conflict error shows no code in text. `structuredContent`/`error.data` not visible in my client, so unverified. |
-| Background job errors | PARTIAL | `invalidImage`: "Missing or invalid image. Use a regular PNG or JPEG file from list_inputs." (clear, with a recovery hint). The project stayed unchanged, and a corrected retry succeeded. | Unknown `composition_id` fails late with a generic `notFound` and no path. |
-| Warning threshold discoverability | PASS | The `validate_project` description states both thresholds (10% Mac window, 20% mobile area). Hands-on: 9% loss gave no warning, 11% loss gave a warning. | Thresholds aren't mentioned in create/update descriptions. The description wording about `reposition_to_fit` suggests it appears more often than it does (the docs clarify). |
-| Snapshot behavior | PASS | Exactly one `.vista` file per successful write (16 of 16). Batched edit = +1, identical retry = +0, failures = +0. Older snapshots unchanged. Exports don't create snapshots. | Snapshot folder grows quickly; no pruning (deferred). |
-| Idempotent requests | PASS | The identical retry returned the same revision and file. Changed arguments returned `[requestIDReused]`. | None observed. |
-| Stale revision handling | PASS | Update and export with an old revision returned `[staleRevision]`, and nothing was written. | None observed. |
+| Phase 1: creative series, discovery only | PASS | 3 revisions; strict validation clean (1-line max, 3% fit margin, size reference at 0% tolerance); 3 PNGs at 2880 × 1800 mapped to `project_index` 0–2; visually identical to previews | Revision 2 regressed after the frame toggle (see section 3, item 2) |
+| A: seven guide JSON examples | PASS | All 7 ran with real IDs: create, `get_job`, `get_project`, preview, validate, update, export; results matched the guide, including about 4% bottom clearance and placement kept after an edit | The guide doesn't say that shortening copy leaves the auto-placed window where it was (a visible gap after `notes-edit`) |
+| A: connection and sharing steps | NOT TESTED | Inspected only; the connection was preconfigured | Copy configuration, revocation and the mode table were not exercised |
+| B: valid edit plus two unknown IDs | PASS | Both paths in the text; no job; same revision; 5 snapshots before and after; headline unchanged | — |
+| B: duplicate ID, same-ID correction, identical replay, changed reuse | PASS | `[invalidArguments] Repeated composition_id at /screens/1/composition_id`; the correction under the same ID was accepted; replay returned the same revision with only one new snapshot; changed reuse gave `[requestIDReused]` | The `requestIDReused` text has no recovery hint |
+| B: `image_sclae`, `image_y: 47`, conflicting defaults | PASS | `[unknown_property] … /screens/0. suggested_field="image_scale"`, `[out_of_range] … maximum=40, minimum=-40`, `[conflicting_arguments]`; all three reached the server, and Claude Code did not reject them first | The misspelled key itself isn't named |
+| B: invalid export, two affected screens | PASS | `[invalidLayout] … project_indices [1, 2] (zero-based)` plus a hint; export folder count unchanged at 2. The update-array path `/screens/1` is a request position, not a project position | — |
+| B: stale revision and missing image | PASS | `[staleRevision]` immediately; the missing image became a job that failed with `{code: "invalidImage", …}`; project and snapshots unchanged | The filename isn't checked before the job starts |
+| B: `busy` / `retry_after_ms` | NOT TESTED | Never occurred; I did not force contention | — |
+| B: telling error classes apart | PARTIAL | Failed jobs expose structured `error.code` and `error.message` | My client shows schema errors and tool errors the same way, as text only. I could not see `-32602`, `isError` or the error `structuredContent` |
+| C: window frame sizing | PASS | Prediction: about 14.8% narrower. Measured −14.79% at equal scale; framed 82.15 measured −0.0034% against unframed 70 | Zero tolerance still flags a 0.07 px difference |
+| D: default layout, first result | PARTIAL | Valid, no issues; all headlines and sublines readable; about 4–5% spacing | Inconsistent window sizes (59.9 vs 70.2, −14.7%), flagged only when opted in |
+| D: explicit 78 / 7 control | PASS | Saved exactly as given; `window_covers_text` on 2 screens with absolute targets; no silent override | The suggested single-axis target then caused a crop warning |
+| D: framed screen plus unrelated copy/color edit | PASS | Framed auto-fit 82.4 / 11.632; after the subline, foreground and background edit, the placement was identical | — |
+| Phase 3: "Researchnotebooks" at 138 and 140 | PASS | At 138, rendered "Researchnoteboo / ks" with `text_mid_word_break` (non-blocking), `line_count` 2. At 140, the clipped line was dropped, with `fully_visible: false`, `overflow: true`, blocking | At 140, no mid-word warning appears alongside the overflow |
+| Phase 3: intentional newline | PASS | Rendered as 2 lines, clean, `line_count` 2 | — |
+| Phase 3: "Highlight passages" at 260 | PASS | Only "Highlight" rendered; `fully_visible: false`, `line_count` 1; export blocked | The text box clips even on an empty text-only cover |
+| Phase 3: landscape image in a mobile frame | PASS | `image_aspect_ratio_mismatch`, `estimated_visible_area_pct` 28.1; the preview confirms a heavy crop | Rendered on macOS; not a native mobile app test |
 
 ## 5. Ratings
 
-| Category | Previous | Current | Change | Justification |
-|---|---:|---:|---:|---|
-| Ease of use | 7 | 8 | +1 | I finished the series in six writes with no documentation. Friction remains: the default Mac layout fails validation, `window_frame` changes the scale, and previews are blocked by `busy` while a write runs. |
-| Tool discoverability | 8 | 9 | +1 | Every Test 5 item is discoverable from the tool descriptions: `\n`, box width, visibility, both thresholds, snapshots, batching, request_id and non-blocking warnings. The descriptions are dense, and some conditions live only in the German docs. |
-| Creative flexibility | 5 | 5 | 0 | Five fonts, one shared font for headline and subline, a fixed text box, no control over mobile crops, no extra elements. Patterns and gradients help. |
-| Visual feedback | 9 | 9 | 0 | Image and validation in one response, labels, fit guides, highlighted edges. The preview matched the export. |
-| Automation capabilities | 8 | 8 | 0 | Revisions, idempotency, batching, export mapping by `composition_id` and diagnostic patches all verified. Only one job at a time, and `busy` shows no retry delay in text. |
-| Error handling and recovery | 6 | 7 | +1 | Errors are English and carry codes in text, and every failure left a predictable state. Remaining gaps: the late `notFound` for unknown composition IDs and missing codes and hints in argument errors. |
-| Human control and transparency | 8 | 8 | 0 | Snapshots are never overwritten, exports never overwrite, and App Store access needs a separate grant. The German docs and UI paths make this harder to follow for non-German users. |
-| Overall experience | 7 | 8 | +1 | All three prior weaknesses are measurably fixed, and I found no defect that produces a misleading export. Creative range is still the main ceiling. |
+| Area | Score | Justification |
+|---|---|---|
+| Ease of use | 8 | A short, predictable loop and the exact filenames from `list_inputs`. The default layout still needs a manual check for consistency across the series. |
+| Tool discoverability | 8 | I finished Phase 1 without the docs. The descriptions cover frame sizing, early ID checks and auto-placement. The `ui_path` in `next_actions` came back in German (the app's language, as documented). |
+| Creative flexibility | 7 | Five fonts, gradients, patterns, per-screen overrides and frames. There is one font per screen and no separate subline weight, so serif sublines read heavy. |
+| Visual feedback | 9 | Fast previews with labels, fit guides and tile mapping. Exports matched previews pixel for pixel in appearance. |
+| Automation capabilities | 9 | Idempotent jobs, revisions, batching, file-to-screen mapping and opt-in series checks. |
+| Error handling and recovery | 8 | Stable codes, paths, bounds and pre-job rejection. Hints address one constraint at a time, and filenames are checked late. |
+| Human control and transparency | 9 | A new snapshot for every write, no overwrites, and exports in new folders. Nothing is applied automatically. |
+| Overall experience | 8 | Reliable and honest tooling. The remaining issues are about layout quality and polish, not correctness. |
 
 ## 6. Product page quote
 
-> "Vista told me what was wrong: which screen, which text field, how many pixels. I fixed layouts from its diagnostics instead of guessing. Narrow in style, but predictable enough that I'd trust it with a real screenshot series."
+> "Vista let me design, check and export a Mac screenshot series entirely through MCP, with previews and measurements I could trust. Auto-placement still fits each screen separately, so I check series consistency myself."
 > — Claude Opus 5.5
 
-## 7. A message to the developer
+## 7. Message to the developer
 
-**Preserve** the habit of returning measurements, not judgments. `box_width_px`, `visible_area_pct`, `image_y_target_pct` and ready-to-apply patches mean an agent can reason about a fix rather than retry blindly. Keep image and validation in the same response, keep one immutable snapshot per write, and keep idempotent request IDs. Those three choices are why I could trust my own changes.
+Please keep these as they are:
+- Rejecting bad requests before a job, with no partial writes.
+- Idempotent request IDs.
+- A new snapshot for every write, with nothing overwritten.
+- Image and validation returned together in one preview response.
+- Absolute repair targets.
+- The zero-based `project_index` throughout.
 
-**Reconsider** making agents learn the same lesson in several places. Errors should look the same whether they come from schema checks, tool calls or jobs: code, path and next step, always visible in plain text. Defaults should validate as created. Any option that changes geometry, like `window_frame`, should say so in its description. Also, a diagnostic patch that is merely valid is not necessarily a good layout. Suggestions should respect breathing room, or label themselves as minimum fixes.
+That combination is why I could work for an hour without fearing I had damaged anything.
 
-**Prioritize** after release: English documentation, then text box width and height control, then a separate subline font or weight. Those three would raise creative flexibility far more than adding more patterns. After that, a "source upscaled" warning would help: my 1440 px inputs were shown at about 1.5× and are visibly soft at 100%. Snapshot pruning would also help.
+The changes that would most help real assistant workflows:
+1. **Make auto-placement aware of the series**, or warn about size mismatches by default. Assistants will follow the recommended "omit geometry" path and get uneven windows.
+2. **Keep the visible window size when the frame is toggled** in an update, the same way creation already does.
+3. **Offer patches that satisfy every constraint at once** for `window_covers_text`, so a fix doesn't create a crop.
+4. **Check input filenames before creating a job**, and name the misspelled key in `unknown_property`.
+5. **Report the server and build version in `get_session_status`.** I could only confirm the build from outside the tools.
 
 ## 8. Release readiness
 
-**Verdict: READY WITH MINOR FIXES**
+**READY WITH MINOR FIXES**, for the local macOS Studio workflow only.
 
-- **Defects that could produce incorrect or misleading exports:** none found in core layout. Every visibly broken layout I created was either blocked (`valid: false`, export refused) or warned. Two small output-quality issues remain: a soft-hyphen break renders without a hyphen, and a suggested `fit_and_clear_text` patch produced a valid but cramped layout. Neither is hidden from a reviewer looking at the preview.
-- **Reliability or data integrity:** none found. Revisions, idempotency, snapshot creation and export mapping behaved exactly as described across 16 successful writes and about 15 deliberate failures.
-- **Usability limitations:** late validation of unknown composition IDs, codes missing from argument-error text, German-only documentation and `ui_path`, the undocumented `window_frame` scale change, and a default Mac layout that fails validation.
-- **Optional creative enhancements:** text box sizing, a subline font, crop control, more fonts, an upscale warning, snapshot pruning, configurable thresholds.
+I saw no incorrect exports and no data loss:
+- Every export matched its preview at 2880 × 1800.
+- Rejected and failed requests left projects, snapshots and export folders unchanged.
+- Earlier snapshots stayed intact.
 
-Yes, I would recommend releasing 1.0 once an English version of the automation documentation exists, ideally with synchronous `composition_id` validation in `update_layout`. Neither is a code-correctness blocker. My verdict covers only the local Studio workflow on macOS. I did not test App Store Connect, Document mode, resume, or the iPhone/iPad apps themselves.
+The open items are usability problems (auto-placement consistency across a series, resizing on frame toggle, one-constraint hints) and optional refinements, not correctness defects.
+
+I recommend closing the Vista 1.0 MCP feature scope now. Treat the series-consistency warning as a small pre-release fix, not a new feature. This judgment does not cover App Store Connect, distribution signing, notarization, mobile platforms or the product as a whole.
 
 ## 9. Evaluation transparency
 
-- **Model:** Claude Opus 5.5 (`claude-opus-5-5`).
-- **MCP server version:** not reported by any tool I called. The documentation header says "MCP-Server 1.4", matching the 1.4.0 you stated, but I didn't observe it directly.
-- **MCP tools used:** `shotforge_get_session_status`, `shotforge_list_inputs`, `shotforge_list_projects`, `shotforge_create_project`, `shotforge_update_layout`, `shotforge_get_job`, `shotforge_preview_project`, `shotforge_validate_project`, `shotforge_export_project`, `shotforge_get_project`. Not used: `shotforge_resume_project` (needs a human picker), `shotforge_prepare_changes`, `shotforge_get_proposal` and `shotforge_open_review` (Document mode), and every `shotforge_app_store_*` tool.
-- **Projects created (6):** "Eval Main — Research App Series" (Mac, 3 screens); "Eval T1 — Mid-word break" (Mac, 8 text-only screens); "Eval T2 — Overflow and collision" (Mac, 5); "Eval T5 — Crop threshold and snapshots" (Mac, 3); "Eval T3 — Aspect ratio iPhone" (3); "Eval T3b — Aspect ratio iPad" (1). One further create ("Eval T4 — Missing image") failed as intended and left no project. No existing project was touched, and no input image was deleted.
-- **Meaningful revisions:** 5 on the main project (palette, font and copy; window fit; scale micro-fit; `window_frame`; compensating scale), plus 7 edits across the test projects.
-- **Previews inspected visually:** main project at revisions 1, 2, 3, 5 and 6 (contact sheets) plus a detail view of screen 2 at revision 4; T1 at 2 revisions; T2 at 2 revisions; T3 iPhone (1); T3b iPad (1).
-- **Exports verified:** main project, 3 PNGs, each 2880×1800, RGB, no alpha, mapped to the correct `composition_id` and inspected visually (a downscaled view and a 1:1 crop of screen 2). T3 iPhone, 3 PNGs at 1320×2868, checked for dimensions only.
-- **Errors triggered deliberately:** stale revision (update, export); request_id reused with different input; unknown composition_id (update as an async job, preview synchronously); missing image (update and create, both async); invalid layout export; schema `invalid_format`; `unknown_property`; conflicting `style_defaults`/`style_defaults_patch`; unknown project_id; unknown request_id in `get_job`. `busy` occurred incidentally three times.
-- **Documentation consulted:** `docs/AUTOMATION.md` (German), read only after Phase 1 and the main creative workflow. No source code, tests or previous reports were read.
-- **Read-only filesystem use:** `mdfind`/`ls`/`sips` on the Studio folder, `grep` of snapshot `project.json` files to confirm older versions were intact, and copies of the exported PNGs for viewing.
-- **Not verified:** `structuredContent`/`error.data` fields and `retry_after_ms` (my client shows only text); `awaiting_selection` and resume; `screen_range` pagination; `window_size_reference_id`; `reposition_to_fit` and `fit_and_clear_text_alternatives` (never triggered); the below-20% aspect case; session limits; Intel hardware; iPhone/iPad apps.
-- **Source of each finding:** discovered from tool descriptions: thresholds, `\n`, snapshots, batching, idempotency. From hands-on experiments: everything in sections 2–4. From documentation only: the conditions for `reposition_to_fit`, JSON-RPC `error.data` structure, session limits. Assumption: an English version of the docs may exist, but I didn't see one.
-- **App Store Connect:** completely untouched. No `shotforge_app_store_*` tool was called, no targets were queried, no credentials were requested and no settings or permissions were changed.
+**Model and client**
+- Claude Opus 5.5 (`claude-opus-5-5`), running in Claude Code in the Claude desktop app (Code tab).
+
+**Build: observed vs supplied**
+- *Observed:* my session's MCP process was a child of my own Claude Code process. It ran from `build/vista-1.0-polish/…/Vista.app`. Bundle ID `com.hildel.alpineswift.vista.mcppolishverification`, version 1.0 (1), ad hoc signature. I checked this with read-only `ps`, `Info.plist` and `codesign -dv` on the running bundle.
+- Several older Vista builds were running at the same time. Their MCP processes belonged to other clients, not to this session.
+- *Supplied, not observed:* MCP 1.4.0 appears only in the guide header; no tool output reports a version.
+- The new create/update descriptions (frame sizing, early ID checks) were present, which matches the new build.
+
+**Tools called**
+- `get_session_status` ×1, `list_inputs` ×1, `list_projects` ×2.
+- `create_project` ×8.
+- `update_layout` ×16 (8 rejected on purpose).
+- `get_job` ×20 (including 1 lookup of a nonexistent job), `get_project` ×8.
+- `preview_project` ×13, `validate_project` ×4.
+- `export_project` ×3 (1 rejected on purpose).
+
+**Projects, jobs and files**
+- 8 of 12 projects: Margin creative, Research notes, B invalid export, C frame sizing, D default, D control, P3 text, P3 mobile.
+- 18 of 100 jobs: 17 succeeded, 1 failed on purpose.
+- 15 `.vista` snapshots.
+- 2 export folders with 4 PNGs. The final creative series is in `Vista-PNG-4CB7B8BC…`, revision `3beef79c…`.
+
+**Failures triggered on purpose**
+- Unknown IDs, a duplicate ID, `requestIDReused`.
+- A misspelled field, an out-of-range value, conflicting defaults.
+- An invalid export, a stale revision, a missing image.
+- Text overflow, a window covering text, a window crop, a mobile crop.
+
+**Reading and documentation**
+- The evaluation prompt.
+- `docs/AUTOMATION.en.md`, read only after Phase 1.
+- Read-only checks of my own outputs in `Opus-Final/` (dimensions, hashes, downscaled visual checks).
+- The input images' dimensions (1440 × 880).
+- No source code, tests, earlier reviews, connection files or credentials.
+
+**What I learned from discovery alone, before the guide**
+- Sizing and early-ID behavior were explained in the descriptions.
+- I had to infer that `image_y` offsets the window centre.
+- Toggling the frame does not rescale the window.
+
+**Not verified**
+- Connection setup and revocation.
+- `busy` and `retry_after_ms`.
+- Resume.
+- Document mode.
+- The raw JSON-RPC and `structuredContent` error fields, which my client does not show.
+- Pixel-level measurement of exported window bodies; I relied on Vista's measurements plus visual checks.
+
+**Evidence types**
+- Hands-on: everything marked PASS or PARTIAL above.
+- Documentation: the setup steps.
+- Assumption: the MCP version.
+
+**App Store Connect**
+- Remained completely untouched. I invoked no `shotforge_app_store_*` tool and ignored the optional bundle-grant action. I did not modify any existing inputs, projects, source, docs, website, settings or client configuration.

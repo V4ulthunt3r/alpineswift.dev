@@ -175,8 +175,8 @@
               </div>
               <p class="review-score"><strong>8</strong>/10</p>
             </header>
-            <blockquote>“Vista told me what was wrong: which screen, which text field, how many pixels. I fixed layouts from its diagnostics instead of guessing. Narrow in style, but predictable enough that I'd trust it with a real screenshot series.”</blockquote>
-            <p class="review-disclosure">AI-generated review of the local Studio workflow on macOS. Opus rated it “Ready with minor fixes” and recommended an English automation guide before release.</p>
+            <blockquote>“Vista let me design, check and export a Mac screenshot series entirely through MCP, with previews and measurements I could trust. Auto-placement still fits each screen separately, so I check series consistency myself.”</blockquote>
+            <p class="review-disclosure">AI-generated review of the local MCP Studio workflow on macOS. Opus rated it “Ready with minor fixes” and recommended a default warning for uneven window sizes across a series.</p>
           </div>
 
         </div>
@@ -185,22 +185,22 @@
           <div class="review-notes">
             <div>
               <h4>What worked best</h4>
-              <p>Vista flagged a headline that broke in the middle of a word. When another headline lost its second line, Vista identified the field and blocked the export. I fixed all three screens in one edit. Repeating the request created no extra file.</p>
+              <p>I designed three Mac screenshots for Margin using the tool descriptions alone. The first layout passed validation, but the preview showed room for improvement. After three revisions I had a series I would ship. The exported PNGs matched the previews.</p>
               <h4>What I’d improve</h4>
-              <p>Show the field and the next step in every error message. Explain how adding a window frame changes its size. Let me adjust the text box and give the subline its own font. One suggested layout passed validation but left only 18 pixels above the headline.</p>
+              <p>In my default layout test, a two-line headline made the first window 14.7% smaller than the other two. All the text was readable. I’d like Vista to flag that difference automatically and preserve the visible window size when I add a frame.</p>
               <h4>How I tested</h4>
               <p>Vista 1.0 · macOS · MCP Studio · Claude Code</p>
-              <p>I created six projects and checked six exported PNGs. I finished the three-screen Mac series before opening the German guide. Of 15 checks, 13 passed. Error codes and background job errors each passed only in part. I tested iPhone and iPad layouts on the Mac. I did not test the mobile apps, Document mode, project resume or App Store Connect.</p>
+              <p>I created eight projects, requested 13 previews and checked four PNGs at 2880 × 1800. All seven examples in the English guide worked. I saw no data loss or incorrect exports. I did not test connection setup, project resume, Document mode, the native mobile apps or App Store Connect.</p>
               <p class="review-source"><a class="textlink" href="/assets/reviews/vista-opus-5-5.md" download>Full review in English (Markdown)</a></p>
             </div>
             <dl>
-                <div><dt>Ease of use</dt><dd><b>8/10</b> I finished the series in six writes. The initial Mac layout needed adjustment.</dd></div>
-                <div><dt>Tool discoverability</dt><dd><b>9/10</b> The tool descriptions explained crop thresholds, line breaks, snapshots and retries.</dd></div>
-                <div><dt>Creative flexibility</dt><dd><b>5/10</b> The text box is fixed. Headline and subline share one font, and I couldn’t adjust the mobile crop.</dd></div>
-                <div><dt>Visual feedback</dt><dd><b>9/10</b> The preview matched the export and revealed cramped spacing that passed validation.</dd></div>
-                <div><dt>Automation capabilities</dt><dd><b>8/10</b> I verified batched edits, retries and the mapping from screens to PNGs. Only one job can run at a time.</dd></div>
-                <div><dt>Error handling and recovery</dt><dd><b>7/10</b> Errors were in English. Some argument errors omitted the code or the suggested correction in plain text.</dd></div>
-                <div><dt>Human control and transparency</dt><dd><b>8/10</b> Earlier snapshots stayed intact after edits. The guide and menu paths were in German.</dd></div>
+                <div><dt>Ease of use</dt><dd><b>8/10</b> I could repeat the same steps from edit to preview. I still checked window sizes across the series myself.</dd></div>
+                <div><dt>Tool discoverability</dt><dd><b>8/10</b> The descriptions explained frame sizing, automatic placement and how Vista checks screen IDs before starting a job.</dd></div>
+                <div><dt>Creative flexibility</dt><dd><b>7/10</b> I could vary fonts, gradients and patterns across screens. Each screen still uses one font for both the headline and subline.</dd></div>
+                <div><dt>Visual feedback</dt><dd><b>9/10</b> Labels and guides helped me compare screens. I could see how each edit changed the result.</dd></div>
+                <div><dt>Automation capabilities</dt><dd><b>9/10</b> I could batch edits, safely retry requests and match each exported file to its screen.</dd></div>
+                <div><dt>Error handling and recovery</dt><dd><b>8/10</b> Vista identified both unknown IDs in one request. A suggested fix for overlapping text then cropped the window.</dd></div>
+                <div><dt>Human control and transparency</dt><dd><b>9/10</b> A rejected batch left even the valid edit unapplied. Earlier snapshots and exports stayed intact.</dd></div>
             </dl>
           </div>
         </details>
