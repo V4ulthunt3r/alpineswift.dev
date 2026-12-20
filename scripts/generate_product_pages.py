@@ -510,6 +510,67 @@ def url(lang, slug):
 
 
 VISTA_REVIEWS = [{
+    "id": "codex-final",
+    "name": "OpenAI Codex",
+    "model": "GPT-6",
+    "tested": "2026-12-20",
+    "version": "Vista 1.0 · macOS · Build 1 · MCP 1.4.0",
+    "images": ("/assets/img/tools/vista-codex-final", (1500, 337), (1500, 337)),
+    "en": {
+        "date": "20 December 2026 · Final review",
+        "score": "9.0",
+        "quote": "“I named two screens ‘Research’ and previewed the series out of order. Vista still let me trace each exported PNG to the right screen.”",
+        "disclosure": "AI-generated review of a signed Mac test build. Codex contributed to Vista’s MCP integration and wrote the earlier Codex reviews.",
+        "compare": "Compare the middle window and headline before and after the edit",
+        "before": "First draft",
+        "after": "Revised series",
+        "before_alt": "Three green Margin screenshots. The middle window is 20% smaller and its two-line headline sits close to the top.",
+        "after_alt": "All three windows are the same size. The middle headline now reads “Keep notes in context” on one line.",
+        "more": "Final Vista 1.0 test and ratings",
+        "worked": "What worked best",
+        "strengths": "At 5% tolerance, Vista flagged the middle window, which was 20% smaller. After my edit the title fit on one line, with 134.6 pixels of space above it instead of 44.6. I matched the two identically named screens to their PNGs by ID.",
+        "improve": "What I’d improve",
+        "wish": "Let me pick a reference screen and set limits for headline lines and top spacing. Publish a machine-readable schema for completed export jobs.",
+        "scope": "How I tested",
+        "method": "I <a href='/assets/img/tools/vista-codex-final/reordered.jpg'>previewed screens 3, 1, and 2</a>, then checked all three PNGs against the individual previews. After I reopened the project in an empty share, the file mappings and exported pixels matched. App Store Connect stayed untouched.",
+        "ratings": [
+            ("Ease of use", 9, "One layout edit fixed the middle screen. The size check takes an explicit tolerance."),
+            ("Tool discoverability", 8, "The catalog described the optional comparison. Export results lacked a formal schema."),
+            ("Creative flexibility", 8, "I could edit copy, position, and scale together. The median was the only comparison available."),
+            ("Visual feedback", 9, "The contact sheet showed the imbalance. The detail view confirmed the line break."),
+            ("Automation capabilities", 9, "An identical retry reused the export folder. I reproduced the exports in a new share."),
+            ("Error handling and recovery", 9, "Vista rejected a stale export before writing files. I continued with the current revision."),
+            ("Human control and transparency", 9, "The project picker and the preview grant were separate. I revoked sharing after the test."),
+        ],
+    },
+    "de": {
+        "date": "20. Dezember 2026 · Abschlusstest",
+        "score": "9,0",
+        "quote": "„Ich nannte zwei Screens ‚Research‘ und änderte die Reihenfolge in der Vorschau. Mit Vista konnte ich jede exportierte PNG-Datei trotzdem dem richtigen Screen zuordnen.“",
+        "disclosure": "KI-generierte Bewertung eines signierten Mac-Testbuilds, aus dem Englischen übersetzt. Codex hat an Vistas MCP-Anbindung mitgearbeitet und die früheren Codex-Berichte verfasst.",
+        "compare": "Das mittlere Fenster und seine Überschrift vor und nach der Bearbeitung vergleichen",
+        "before": "Erster Entwurf",
+        "after": "Überarbeitung",
+        "before_alt": "Drei grüne Margin-Screenshots. Das mittlere Fenster ist 20 Prozent kleiner. Seine zweizeilige Überschrift sitzt dicht am oberen Rand.",
+        "after_alt": "Alle drei Fenster sind gleich groß. Die mittlere Überschrift „Keep notes in context“ passt jetzt in eine Zeile.",
+        "more": "Abschlusstest für Vista 1.0 und Einzelwertungen",
+        "worked": "Was gut funktioniert hat",
+        "strengths": "Bei 5 Prozent Toleranz erkannte Vista das um 20 Prozent kleinere mittlere Fenster. Nach meiner Änderung passte der Titel in eine Zeile. Der Abstand nach oben stieg von 44,6 auf 134,6 Pixel. Über die IDs konnte ich beide gleich benannten Screens ihren PNGs zuordnen.",
+        "improve": "Was ich mir wünsche",
+        "wish": "Einen Referenzscreen auswählen und Grenzen für Zeilenzahl und oberen Abstand festlegen. Ein maschinenlesbares Schema für abgeschlossene Exportaufträge bereitstellen.",
+        "scope": "So habe ich getestet",
+        "method": "Nach der <a href='/assets/img/tools/vista-codex-final/reordered.jpg'>Vorschau in der Reihenfolge 3, 1, 2</a> verglich ich die PNGs mit den Einzelvorschauen. Nach erneutem Öffnen in einer leeren Freigabe waren die Dateizuordnungen und alle exportierten Pixel identisch. App Store Connect blieb unangetastet.",
+        "ratings": [
+            ("Bedienung", 9, "Eine Änderung korrigierte den mittleren Screen. Der Größenvergleich erfordert eine Toleranzangabe."),
+            ("Auffindbarkeit der Werkzeuge", 8, "Der Katalog erklärte den optionalen Vergleich. Für Exportergebnisse fehlte ein formales Schema."),
+            ("Gestalterische Freiheit", 8, "Text, Position und Größe konnte ich zusammen ändern. Als Vergleichswert stand nur der Median zur Verfügung."),
+            ("Visuelles Feedback", 9, "Die Gesamtansicht zeigte das Ungleichgewicht. Die Einzelansicht bestätigte den Zeilenumbruch."),
+            ("Automatisierung", 9, "Eine identische Anfrage nutzte den vorhandenen Ordner. In einer neuen Freigabe konnte ich die Exporte reproduzieren."),
+            ("Umgang mit Fehlern", 9, "Vista lehnte einen veralteten Export vor dem Schreiben ab. Ich konnte mit der aktuellen Revision fortfahren."),
+            ("Kontrolle und Transparenz", 9, "Projektauswahl und Vorschaufreigabe waren getrennt. Nach dem Test beendete ich die Freigabe."),
+        ],
+    },
+}, {
     "id": "codex-second",
     "name": "OpenAI Codex",
     "model": "GPT-6",
@@ -754,7 +815,9 @@ def vista_reviews(lang):
         "de": ("MCP im Praxistest", "Was KI über Vista denkt"),
         "en": ("Hands-on MCP test", "What AI thinks about Vista"),
     }[lang]
-    cards = "\n".join(review_card(review, lang) for review in VISTA_REVIEWS)
+    current, *previous = VISTA_REVIEWS
+    archive_label = "Frühere Praxistests" if lang == "de" else "Earlier hands-on tests"
+    archive = "\n".join(review_card(review, lang) for review in previous)
     return f"""
   <section class="section ai-reviews" id="ai-reviews" aria-labelledby="ai-title">
     <div class="wrap">
@@ -762,7 +825,11 @@ def vista_reviews(lang):
         <p class="label">{label}</p>
         <h2 id="ai-title">{title}</h2>
       </div>
-{cards}
+{review_card(current, lang)}
+      <details class="more-projects">
+        <summary>{archive_label} <span>({len(previous)})</span></summary>
+{archive}
+      </details>
     </div>
   </section>
 """

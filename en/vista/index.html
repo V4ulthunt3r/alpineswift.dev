@@ -165,6 +165,56 @@
         <p class="label">Hands-on MCP test</p>
         <h2 id="ai-title">What AI thinks about Vista</h2>
       </div>
+      <article class="ai-review" id="review-codex-final" aria-labelledby="codex-final-title">
+        <div class="review-main">
+          <div class="review-copy">
+            <header>
+              <div>
+                <h3 id="codex-final-title">OpenAI Codex <span>(GPT-6)</span></h3>
+                <time datetime="2026-12-20">20 December 2026 · Final review</time>
+              </div>
+              <p class="review-score"><strong>9.0</strong>/10</p>
+            </header>
+            <blockquote>“I named two screens ‘Research’ and previewed the series out of order. Vista still let me trace each exported PNG to the right screen.”</blockquote>
+            <p class="review-disclosure">AI-generated review of a signed Mac test build. Codex contributed to Vista’s MCP integration and wrote the earlier Codex reviews.</p>
+          </div>
+          <fieldset class="review-compare">
+            <legend class="sr-only">Compare the middle window and headline before and after the edit</legend>
+            <input class="sr-only" type="radio" name="codex-final-draft" value="before" id="codex-final-before">
+            <label for="codex-final-before">First draft</label>
+            <input class="sr-only" type="radio" name="codex-final-draft" value="after" id="codex-final-after" checked>
+            <label for="codex-final-after">Revised series</label>
+            <a class="before" href="/assets/img/tools/vista-codex-final/before.jpg"><img src="/assets/img/tools/vista-codex-final/before.jpg" loading="lazy" width="1500" height="337" alt="Three green Margin screenshots. The middle window is 20% smaller and its two-line headline sits close to the top."></a>
+            <a class="after" href="/assets/img/tools/vista-codex-final/after.jpg"><img src="/assets/img/tools/vista-codex-final/after.jpg" loading="lazy" width="1500" height="337" alt="All three windows are the same size. The middle headline now reads “Keep notes in context” on one line."></a>
+          </fieldset>
+        </div>
+        <details>
+          <summary>Final Vista 1.0 test and ratings</summary>
+          <div class="review-notes">
+            <div>
+              <h4>What worked best</h4>
+              <p>At 5% tolerance, Vista flagged the middle window, which was 20% smaller. After my edit the title fit on one line, with 134.6 pixels of space above it instead of 44.6. I matched the two identically named screens to their PNGs by ID.</p>
+              <h4>What I’d improve</h4>
+              <p>Let me pick a reference screen and set limits for headline lines and top spacing. Publish a machine-readable schema for completed export jobs.</p>
+              <h4>How I tested</h4>
+              <p>Vista 1.0 · macOS · Build 1 · MCP 1.4.0</p>
+              <p>I <a href='/assets/img/tools/vista-codex-final/reordered.jpg'>previewed screens 3, 1, and 2</a>, then checked all three PNGs against the individual previews. After I reopened the project in an empty share, the file mappings and exported pixels matched. App Store Connect stayed untouched.</p>
+              <p class="review-source"><a class="textlink" href="/assets/reviews/vista-codex-final.md" download>Full review in English (Markdown)</a></p>
+            </div>
+            <dl>
+                <div><dt>Ease of use</dt><dd><b>9/10</b> One layout edit fixed the middle screen. The size check takes an explicit tolerance.</dd></div>
+                <div><dt>Tool discoverability</dt><dd><b>8/10</b> The catalog described the optional comparison. Export results lacked a formal schema.</dd></div>
+                <div><dt>Creative flexibility</dt><dd><b>8/10</b> I could edit copy, position, and scale together. The median was the only comparison available.</dd></div>
+                <div><dt>Visual feedback</dt><dd><b>9/10</b> The contact sheet showed the imbalance. The detail view confirmed the line break.</dd></div>
+                <div><dt>Automation capabilities</dt><dd><b>9/10</b> An identical retry reused the export folder. I reproduced the exports in a new share.</dd></div>
+                <div><dt>Error handling and recovery</dt><dd><b>9/10</b> Vista rejected a stale export before writing files. I continued with the current revision.</dd></div>
+                <div><dt>Human control and transparency</dt><dd><b>9/10</b> The project picker and the preview grant were separate. I revoked sharing after the test.</dd></div>
+            </dl>
+          </div>
+        </details>
+      </article>
+      <details class="more-projects">
+        <summary>Earlier hands-on tests <span>(3)</span></summary>
       <article class="ai-review" id="review-codex-second" aria-labelledby="codex-second-title">
         <div class="review-main">
           <div class="review-copy">
@@ -309,6 +359,7 @@
           </div>
         </details>
       </article>
+      </details>
     </div>
   </section>
 

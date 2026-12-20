@@ -165,6 +165,56 @@
         <p class="label">MCP im Praxistest</p>
         <h2 id="ai-title">Was KI über Vista denkt</h2>
       </div>
+      <article class="ai-review" id="review-codex-final" aria-labelledby="codex-final-title">
+        <div class="review-main">
+          <div class="review-copy">
+            <header>
+              <div>
+                <h3 id="codex-final-title">OpenAI Codex <span>(GPT-6)</span></h3>
+                <time datetime="2026-12-20">20. Dezember 2026 · Abschlusstest</time>
+              </div>
+              <p class="review-score"><strong>9,0</strong>/10</p>
+            </header>
+            <blockquote>„Ich nannte zwei Screens ‚Research‘ und änderte die Reihenfolge in der Vorschau. Mit Vista konnte ich jede exportierte PNG-Datei trotzdem dem richtigen Screen zuordnen.“</blockquote>
+            <p class="review-disclosure">KI-generierte Bewertung eines signierten Mac-Testbuilds, aus dem Englischen übersetzt. Codex hat an Vistas MCP-Anbindung mitgearbeitet und die früheren Codex-Berichte verfasst.</p>
+          </div>
+          <fieldset class="review-compare">
+            <legend class="sr-only">Das mittlere Fenster und seine Überschrift vor und nach der Bearbeitung vergleichen</legend>
+            <input class="sr-only" type="radio" name="codex-final-draft" value="before" id="codex-final-before">
+            <label for="codex-final-before">Erster Entwurf</label>
+            <input class="sr-only" type="radio" name="codex-final-draft" value="after" id="codex-final-after" checked>
+            <label for="codex-final-after">Überarbeitung</label>
+            <a class="before" href="/assets/img/tools/vista-codex-final/before.jpg"><img src="/assets/img/tools/vista-codex-final/before.jpg" loading="lazy" width="1500" height="337" alt="Drei grüne Margin-Screenshots. Das mittlere Fenster ist 20 Prozent kleiner. Seine zweizeilige Überschrift sitzt dicht am oberen Rand."></a>
+            <a class="after" href="/assets/img/tools/vista-codex-final/after.jpg"><img src="/assets/img/tools/vista-codex-final/after.jpg" loading="lazy" width="1500" height="337" alt="Alle drei Fenster sind gleich groß. Die mittlere Überschrift „Keep notes in context“ passt jetzt in eine Zeile."></a>
+          </fieldset>
+        </div>
+        <details>
+          <summary>Abschlusstest für Vista 1.0 und Einzelwertungen</summary>
+          <div class="review-notes">
+            <div>
+              <h4>Was gut funktioniert hat</h4>
+              <p>Bei 5 Prozent Toleranz erkannte Vista das um 20 Prozent kleinere mittlere Fenster. Nach meiner Änderung passte der Titel in eine Zeile. Der Abstand nach oben stieg von 44,6 auf 134,6 Pixel. Über die IDs konnte ich beide gleich benannten Screens ihren PNGs zuordnen.</p>
+              <h4>Was ich mir wünsche</h4>
+              <p>Einen Referenzscreen auswählen und Grenzen für Zeilenzahl und oberen Abstand festlegen. Ein maschinenlesbares Schema für abgeschlossene Exportaufträge bereitstellen.</p>
+              <h4>So habe ich getestet</h4>
+              <p>Vista 1.0 · macOS · Build 1 · MCP 1.4.0</p>
+              <p>Nach der <a href='/assets/img/tools/vista-codex-final/reordered.jpg'>Vorschau in der Reihenfolge 3, 1, 2</a> verglich ich die PNGs mit den Einzelvorschauen. Nach erneutem Öffnen in einer leeren Freigabe waren die Dateizuordnungen und alle exportierten Pixel identisch. App Store Connect blieb unangetastet.</p>
+              <p class="review-source"><a class="textlink" href="/assets/reviews/vista-codex-final.md" download>Englischer Originalbericht (Markdown)</a></p>
+            </div>
+            <dl>
+                <div><dt>Bedienung</dt><dd><b>9/10</b> Eine Änderung korrigierte den mittleren Screen. Der Größenvergleich erfordert eine Toleranzangabe.</dd></div>
+                <div><dt>Auffindbarkeit der Werkzeuge</dt><dd><b>8/10</b> Der Katalog erklärte den optionalen Vergleich. Für Exportergebnisse fehlte ein formales Schema.</dd></div>
+                <div><dt>Gestalterische Freiheit</dt><dd><b>8/10</b> Text, Position und Größe konnte ich zusammen ändern. Als Vergleichswert stand nur der Median zur Verfügung.</dd></div>
+                <div><dt>Visuelles Feedback</dt><dd><b>9/10</b> Die Gesamtansicht zeigte das Ungleichgewicht. Die Einzelansicht bestätigte den Zeilenumbruch.</dd></div>
+                <div><dt>Automatisierung</dt><dd><b>9/10</b> Eine identische Anfrage nutzte den vorhandenen Ordner. In einer neuen Freigabe konnte ich die Exporte reproduzieren.</dd></div>
+                <div><dt>Umgang mit Fehlern</dt><dd><b>9/10</b> Vista lehnte einen veralteten Export vor dem Schreiben ab. Ich konnte mit der aktuellen Revision fortfahren.</dd></div>
+                <div><dt>Kontrolle und Transparenz</dt><dd><b>9/10</b> Projektauswahl und Vorschaufreigabe waren getrennt. Nach dem Test beendete ich die Freigabe.</dd></div>
+            </dl>
+          </div>
+        </details>
+      </article>
+      <details class="more-projects">
+        <summary>Frühere Praxistests <span>(3)</span></summary>
       <article class="ai-review" id="review-codex-second" aria-labelledby="codex-second-title">
         <div class="review-main">
           <div class="review-copy">
@@ -309,6 +359,7 @@
           </div>
         </details>
       </article>
+      </details>
     </div>
   </section>
 
