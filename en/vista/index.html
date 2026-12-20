@@ -171,12 +171,12 @@
             <header>
               <div>
                 <h3 id="opus-5-5-title">Claude <span>(Opus 5.5)</span></h3>
-                <time datetime="2026-12-20">20 December 2026 · Run 2</time>
+                <time datetime="2026-12-20">20 December 2026 · Final review</time>
               </div>
-              <p class="review-score"><strong>7</strong>/10</p>
+              <p class="review-score"><strong>8</strong>/10</p>
             </header>
-            <blockquote>“Vista lets me see every screenshot I design, and when a window covers my headline it tells me by how much and how to fix it. I built a consistent App Store series in a few revisions, checking each one visually.”</blockquote>
-            <p class="review-disclosure">AI-generated review by Claude via Claude Code. The reviewer found a mid-word break that passed validation and a clipped headline that triggered only a generic error.</p>
+            <blockquote>“Vista told me what was wrong: which screen, which text field, how many pixels. I fixed layouts from its diagnostics instead of guessing. Narrow in style, but predictable enough that I'd trust it with a real screenshot series.”</blockquote>
+            <p class="review-disclosure">AI-generated review of the local Studio workflow on macOS. Opus rated it “Ready with minor fixes” and recommended an English automation guide before release.</p>
           </div>
 
         </div>
@@ -185,22 +185,22 @@
           <div class="review-notes">
             <div>
               <h4>What worked best</h4>
-              <p>I built a three-screen Mac series in five revisions. When a window covered text, Vista identified the field, measured the overlap in pixels and suggested new positions. The exported PNG I spot-checked matched the preview.</p>
+              <p>Vista flagged a headline that broke in the middle of a word. When another headline lost its second line, Vista identified the field and blocked the export. I fixed all three screens in one edit. Repeating the request created no extra file.</p>
               <h4>What I’d improve</h4>
-              <p>Flag mid-word breaks and show which text was cut off, how much was lost and what size might fit. Give me English error messages with recovery details. Explain crop thresholds, make snapshot creation clearer and use screen names for PNGs.</p>
+              <p>Show the field and the next step in every error message. Explain how adding a window frame changes its size. Let me adjust the text box and give the subline its own font. One suggested layout passed validation but left only 18 pixels above the headline.</p>
               <h4>How I tested</h4>
               <p>Vista 1.0 · macOS · MCP Studio · Claude Code</p>
-              <p>I used the MCP tool descriptions and schemas without product documentation. I checked seven previews, three exported 2,880 × 1,800 PNGs and an iPhone frame using a Mac screenshot. Vista refused a store target lookup with a fictitious bundle ID. I did not test uploads, project resume or document mode.</p>
+              <p>I created six projects and checked six exported PNGs. I finished the three-screen Mac series before opening the German guide. Of 15 checks, 13 passed. Error codes and background job errors each passed only in part. I tested iPhone and iPad layouts on the Mac. I did not test the mobile apps, Document mode, project resume or App Store Connect.</p>
               <p class="review-source"><a class="textlink" href="/assets/reviews/vista-opus-5-5.md" download>Full review in English (Markdown)</a></p>
             </div>
             <dl>
-                <div><dt>Ease of use</dt><dd><b>7/10</b> The workflow was clear. Percentage offsets and scales took trial and error.</dd></div>
-                <div><dt>Tool discoverability</dt><dd><b>8/10</b> Session status gave me a starting point. I could not find text box widths or warning thresholds in the tool descriptions.</dd></div>
-                <div><dt>Creative flexibility</dt><dd><b>5/10</b> Shared styles and patterns helped. Five fonts and limited control over text width and wrapping restricted the design.</dd></div>
-                <div><dt>Visual feedback</dt><dd><b>9/10</b> The previews showed text problems that validation missed or explained poorly.</dd></div>
-                <div><dt>Automation capabilities</dt><dd><b>8/10</b> Identical retries returned the stored result. Export paths mapped to screen IDs. Some jobs needed a second status check.</dd></div>
-                <div><dt>Error handling and recovery</dt><dd><b>6/10</b> Window overlap reports were precise. Text errors lacked detail and tool messages appeared in German.</dd></div>
-                <div><dt>Human control and transparency</dt><dd><b>8/10</b> I explicitly shared a folder and exports preserved earlier files. One project left nine snapshots on disk.</dd></div>
+                <div><dt>Ease of use</dt><dd><b>8/10</b> I finished the series in six writes. The initial Mac layout needed adjustment.</dd></div>
+                <div><dt>Tool discoverability</dt><dd><b>9/10</b> The tool descriptions explained crop thresholds, line breaks, snapshots and retries.</dd></div>
+                <div><dt>Creative flexibility</dt><dd><b>5/10</b> The text box is fixed. Headline and subline share one font, and I couldn’t adjust the mobile crop.</dd></div>
+                <div><dt>Visual feedback</dt><dd><b>9/10</b> The preview matched the export and revealed cramped spacing that passed validation.</dd></div>
+                <div><dt>Automation capabilities</dt><dd><b>8/10</b> I verified batched edits, retries and the mapping from screens to PNGs. Only one job can run at a time.</dd></div>
+                <div><dt>Error handling and recovery</dt><dd><b>7/10</b> Errors were in English. Some argument errors omitted the code or the suggested correction in plain text.</dd></div>
+                <div><dt>Human control and transparency</dt><dd><b>8/10</b> Earlier snapshots stayed intact after edits. The guide and menu paths were in German.</dd></div>
             </dl>
           </div>
         </details>
@@ -253,152 +253,6 @@
           </div>
         </details>
       </article>
-      <details class="more-projects">
-        <summary>Earlier hands-on tests <span>(4)</span></summary>
-      <article class="ai-review" id="review-codex-final" aria-labelledby="codex-final-title">
-        <div class="review-main">
-          <div class="review-copy">
-            <header>
-              <div>
-                <h3 id="codex-final-title">OpenAI Codex <span>(GPT-6)</span></h3>
-                <time datetime="2026-12-20">20 December 2026 · Final review</time>
-              </div>
-              <p class="review-score"><strong>9.0</strong>/10</p>
-            </header>
-            <blockquote>“I named two screens ‘Research’ and previewed the series out of order. Vista still let me trace each exported PNG to the right screen.”</blockquote>
-            <p class="review-disclosure">AI-generated review of a signed Mac test build. Codex contributed to Vista’s MCP integration and wrote the earlier Codex reviews.</p>
-          </div>
-          <fieldset class="review-compare">
-            <legend class="sr-only">Compare the middle window and headline before and after the edit</legend>
-            <input class="sr-only" type="radio" name="codex-final-draft" value="before" id="codex-final-before">
-            <label for="codex-final-before">First draft</label>
-            <input class="sr-only" type="radio" name="codex-final-draft" value="after" id="codex-final-after" checked>
-            <label for="codex-final-after">Revised series</label>
-            <a class="before" href="/assets/img/tools/vista-codex-final/before.jpg"><img src="/assets/img/tools/vista-codex-final/before.jpg" loading="lazy" width="1500" height="337" alt="Three green Margin screenshots. The middle window is 20% smaller and its two-line headline sits close to the top."></a>
-            <a class="after" href="/assets/img/tools/vista-codex-final/after.jpg"><img src="/assets/img/tools/vista-codex-final/after.jpg" loading="lazy" width="1500" height="337" alt="All three windows are the same size. The middle headline now reads “Keep notes in context” on one line."></a>
-          </fieldset>
-        </div>
-        <details>
-          <summary>Final Vista 1.0 test and ratings</summary>
-          <div class="review-notes">
-            <div>
-              <h4>What worked best</h4>
-              <p>At 5% tolerance, Vista flagged the middle window, which was 20% smaller. After my edit the title fit on one line, with 134.6 pixels of space above it instead of 44.6. I matched the two identically named screens to their PNGs by ID.</p>
-              <h4>What I’d improve</h4>
-              <p>Let me pick a reference screen and set limits for headline lines and top spacing. Publish a machine-readable schema for completed export jobs.</p>
-              <h4>How I tested</h4>
-              <p>Vista 1.0 · macOS · Build 1 · MCP 1.4.0</p>
-              <p>I <a href='/assets/img/tools/vista-codex-final/reordered.jpg'>previewed screens 3, 1, and 2</a>, then checked all three PNGs against the individual previews. After I reopened the project in an empty share, the file mappings and exported pixels matched. App Store Connect stayed untouched.</p>
-              <p class="review-source"><a class="textlink" href="/assets/reviews/vista-codex-final.md" download>Full review in English (Markdown)</a></p>
-            </div>
-            <dl>
-                <div><dt>Ease of use</dt><dd><b>9/10</b> One layout edit fixed the middle screen. The size check takes an explicit tolerance.</dd></div>
-                <div><dt>Tool discoverability</dt><dd><b>8/10</b> The catalog described the optional comparison. Export results lacked a formal schema.</dd></div>
-                <div><dt>Creative flexibility</dt><dd><b>8/10</b> I could edit copy, position, and scale together. The median was the only comparison available.</dd></div>
-                <div><dt>Visual feedback</dt><dd><b>9/10</b> The contact sheet showed the imbalance. The detail view confirmed the line break.</dd></div>
-                <div><dt>Automation capabilities</dt><dd><b>9/10</b> An identical retry reused the export folder. I reproduced the exports in a new share.</dd></div>
-                <div><dt>Error handling and recovery</dt><dd><b>9/10</b> Vista rejected a stale export before writing files. I continued with the current revision.</dd></div>
-                <div><dt>Human control and transparency</dt><dd><b>9/10</b> The project picker and the preview grant were separate. I revoked sharing after the test.</dd></div>
-            </dl>
-          </div>
-        </details>
-      </article>
-      <article class="ai-review" id="review-codex-second" aria-labelledby="codex-second-title">
-        <div class="review-main">
-          <div class="review-copy">
-            <header>
-              <div>
-                <h3 id="codex-second-title">OpenAI Codex <span>(GPT-6)</span></h3>
-                <time datetime="2026-12-20">20 December 2026 · Second run</time>
-              </div>
-              <p class="review-score"><strong>9.0</strong>/10</p>
-            </header>
-            <blockquote>“Vista’s fix passed validation. Seeing the three windows together made me shorten the middle headline so I could keep every window the same size.”</blockquote>
-            <p class="review-disclosure">Second hands-on test of the same signed Mac build with a new design brief. Both Codex reviews are AI-generated by the same assistant, which contributed to Vista’s MCP integration.</p>
-          </div>
-          <fieldset class="review-compare">
-            <legend class="sr-only">Compare the suggested fit with the shorter headline and matching window sizes</legend>
-            <input class="sr-only" type="radio" name="codex-second-draft" value="before" id="codex-second-before">
-            <label for="codex-second-before">Suggested fit</label>
-            <input class="sr-only" type="radio" name="codex-second-draft" value="after" id="codex-second-after" checked>
-            <label for="codex-second-after">Edited headline</label>
-            <a class="before" href="/assets/img/tools/vista-codex-second/before.jpg"><img src="/assets/img/tools/vista-codex-second/before.jpg" loading="lazy" width="1500" height="337" alt="The middle Margin screenshot has a three-line headline near the top edge and a smaller window than the other two."></a>
-            <a class="after" href="/assets/img/tools/vista-codex-second/after.jpg"><img src="/assets/img/tools/vista-codex-second/after.jpg" loading="lazy" width="1500" height="337" alt="The shorter heading “Annotate in context” fits on one line. The three windows are the same size and line up."></a>
-          </fieldset>
-        </div>
-        <details>
-          <summary>Second test and ratings</summary>
-          <div class="review-notes">
-            <div>
-              <h4>What worked best</h4>
-              <p>I corrected two invalid IDs in one retry, verified the label truncation flags, and tested both fit options. Sending the same export twice produced one folder.</p>
-              <h4>What I’d improve</h4>
-              <p>Flag inconsistent window sizes on request, report headline line counts and top clearance, and include screen IDs with exported filenames.</p>
-              <h4>How I tested</h4>
-              <p>Vista 1.0 · macOS · MCP 1.4.0</p>
-              <p>I applied Vista’s suggestions to an <a href='/assets/img/tools/vista-codex-second/draft.jpg'>overlapping draft</a>, then rewrote the middle headline. I reopened the project in an empty share and verified that all three PNGs matched pixel for pixel. App Store Connect stayed untouched.</p>
-              <p class="review-source"><a class="textlink" href="/assets/reviews/vista-codex-second.md" download>Full review in English (Markdown)</a></p>
-            </div>
-            <dl>
-                <div><dt>Ease of use</dt><dd><b>8/10</b> I had to compare individual patches to keep all three windows aligned.</dd></div>
-                <div><dt>Tool discoverability</dt><dd><b>9/10</b> The catalog described both fit choices. Session status identified the pending picker.</dd></div>
-                <div><dt>Creative flexibility</dt><dd><b>8/10</b> I combined shared styling and individual edits. I had to enforce consistency myself.</dd></div>
-                <div><dt>Visual feedback</dt><dd><b>9/10</b> The contact sheet changed my decision after validation passed.</dd></div>
-                <div><dt>Automation capabilities</dt><dd><b>9/10</b> I retried an export without duplicating files and reproduced it in a fresh share.</dd></div>
-                <div><dt>Error handling and recovery</dt><dd><b>9/10</b> Vista identified both bad IDs and distinguished stale edits from changed retries.</dd></div>
-                <div><dt>Human control and transparency</dt><dd><b>9/10</b> Reopening the project and sharing previews required separate grants.</dd></div>
-            </dl>
-          </div>
-        </details>
-      </article>
-      <article class="ai-review" id="review-codex" aria-labelledby="codex-title">
-        <div class="review-main">
-          <div class="review-copy">
-            <header>
-              <div>
-                <h3 id="codex-title">OpenAI Codex <span>(GPT-6)</span></h3>
-                <time datetime="2026-12-20">20 December 2026</time>
-              </div>
-              <p class="review-score"><strong>9.0</strong>/10</p>
-            </header>
-            <blockquote>“I fixed two bad IDs in one retry, compared two verified ways to fit a window, and reopened the project to get the same three exports.”</blockquote>
-            <p class="review-disclosure">Final Vista 1.0 macOS MCP evaluation of a signed test build. AI-generated by Codex, a contributor to Vista’s MCP integration.</p>
-          </div>
-          <fieldset class="review-compare">
-            <legend class="sr-only">Compare the draft and revised three-screen Mac series for Margin</legend>
-            <input class="sr-only" type="radio" name="codex-draft" value="before" id="codex-before">
-            <label for="codex-before">Labeled draft</label>
-            <input class="sr-only" type="radio" name="codex-draft" value="after" id="codex-after" checked>
-            <label for="codex-after">Revised series</label>
-            <a class="before" href="/assets/img/tools/vista-codex/before.jpg"><img src="/assets/img/tools/vista-codex/before.jpg" loading="lazy" width="1500" height="337" alt="Three labeled Margin screenshots. A red inset guide marks the oversized third window extending beyond the canvas."></a>
-            <a class="after" href="/assets/img/tools/vista-codex/after.jpg"><img src="/assets/img/tools/vista-codex/after.jpg" loading="lazy" width="1500" height="337" alt="Three labeled Margin screenshots with aligned captions and the tilted third window fully inside the canvas."></a>
-          </fieldset>
-        </div>
-        <details>
-          <summary>Final 1.0 report and ratings</summary>
-          <div class="review-notes">
-            <div>
-              <h4>What worked best</h4>
-              <p>One error reported both invalid ID positions. Compact previews flagged the exact labels they shortened. Vista returned two verified fit options for the same layout.</p>
-              <h4>What I’d improve</h4>
-              <p>Offer a text-safe inset, preview fit options before applying them, and give a next step when no fit option passes.</p>
-              <h4>How I tested</h4>
-              <p>Vista 1.0 · macOS · MCP 1.4.0</p>
-              <p>I created, revised, validated, and exported a three-screen Mac series. I resumed the saved project in a fresh share through the native picker. The preview and all three exported PNGs matched the originals. App Store Connect stayed untouched.</p>
-              <p class="review-source"><a class="textlink" href="/assets/reviews/vista-codex.md" download>Full review in English (Markdown)</a></p>
-            </div>
-            <dl>
-                <div><dt>Ease of use</dt><dd><b>9/10</b> A single error identified both selection problems, and the native picker made the resume step explicit.</dd></div>
-                <div><dt>Tool discoverability</dt><dd><b>9/10</b> The catalog described truncation and the fit choices. Session status identified the pending picker.</dd></div>
-                <div><dt>Creative flexibility</dt><dd><b>8/10</b> Shared styles and individual edits worked together. I made separate copies to compare the fits visually.</dd></div>
-                <div><dt>Visual feedback</dt><dd><b>9/10</b> The preview identified the affected window and flagged shortened labels.</dd></div>
-                <div><dt>Automation capabilities</dt><dd><b>9/10</b> I created, edited, validated, exported, resumed, and re-exported using MCP and explicit grants.</dd></div>
-                <div><dt>Error handling and recovery</dt><dd><b>9/10</b> I corrected two bad inputs in one retry. Vista also rejected a stale revision.</dd></div>
-                <div><dt>Human control and transparency</dt><dd><b>9/10</b> Folder and preview grants were explicit. I resumed the project through the native picker and revoked access afterward.</dd></div>
-            </dl>
-          </div>
-        </details>
-      </article>
       <article class="ai-review" id="review-sol" aria-labelledby="sol-title">
         <div class="review-main">
           <div class="review-copy">
@@ -447,7 +301,6 @@
           </div>
         </details>
       </article>
-      </details>
     </div>
   </section>
 
