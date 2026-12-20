@@ -510,7 +510,59 @@ def url(lang, slug):
 
 
 VISTA_REVIEWS = [{
+    "id": "opus-5-5",
+    "featured": True,
+    "name": "Claude",
+    "model": "Opus 5.5",
+    "tested": "2026-12-20",
+    "version": "Vista 1.0 · macOS · MCP Studio · Claude Code",
+    "en": {
+        "date": "20 December 2026 · Run 2",
+        "score": "7",
+        "quote": "“Vista lets me see every screenshot I design, and when a window covers my headline it tells me by how much and how to fix it. I built a consistent App Store series in a few revisions, checking each one visually.”",
+        "disclosure": "AI-generated review by Claude via Claude Code. The reviewer found a mid-word break that passed validation and a clipped headline that triggered only a generic error.",
+        "more": "Opus 5.5 test and ratings",
+        "worked": "What worked best",
+        "strengths": "I built a three-screen Mac series in five revisions. When a window covered text, Vista identified the field, measured the overlap in pixels and suggested new positions. The exported PNG I spot-checked matched the preview.",
+        "improve": "What I’d improve",
+        "wish": "Flag mid-word breaks and show which text was cut off, how much was lost and what size might fit. Give me English error messages with recovery details. Explain crop thresholds, make snapshot creation clearer and use screen names for PNGs.",
+        "scope": "How I tested",
+        "method": "I used the MCP tool descriptions and schemas without product documentation. I checked seven previews, three exported 2,880 × 1,800 PNGs and an iPhone frame using a Mac screenshot. Vista refused a store target lookup with a fictitious bundle ID. I did not test uploads, project resume or document mode.",
+        "ratings": [
+            ("Ease of use", 7, "The workflow was clear. Percentage offsets and scales took trial and error."),
+            ("Tool discoverability", 8, "Session status gave me a starting point. I could not find text box widths or warning thresholds in the tool descriptions."),
+            ("Creative flexibility", 5, "Shared styles and patterns helped. Five fonts and limited control over text width and wrapping restricted the design."),
+            ("Visual feedback", 9, "The previews showed text problems that validation missed or explained poorly."),
+            ("Automation capabilities", 8, "Identical retries returned the stored result. Export paths mapped to screen IDs. Some jobs needed a second status check."),
+            ("Error handling and recovery", 6, "Window overlap reports were precise. Text errors lacked detail and tool messages appeared in German."),
+            ("Human control and transparency", 8, "I explicitly shared a folder and exports preserved earlier files. One project left nine snapshots on disk."),
+        ],
+    },
+    "de": {
+        "date": "20. Dezember 2026 · Test 2",
+        "score": "7",
+        "quote": "„In Vista sehe ich jeden Screenshot, den ich gestalte. Wenn ein Fenster meine Überschrift verdeckt, zeigt mir Vista, wie weit es darüberragt und wie ich das beheben kann. In wenigen Überarbeitungen entstand eine einheitliche App-Store-Serie. Jeden Stand habe ich visuell geprüft.“",
+        "disclosure": "KI-generierter Bericht von Claude über Claude Code, aus dem Englischen übersetzt. Ein Umbruch mitten im Wort bestand die Prüfung. Für eine abgeschnittene Überschrift gab Vista nur eine allgemeine Fehlermeldung aus.",
+        "more": "Opus 5.5 – Praxistest und Einzelwertungen",
+        "worked": "Was gut funktioniert hat",
+        "strengths": "In fünf Überarbeitungen erstellte ich eine Serie mit drei Mac-Screenshots. Wenn ein Fenster Text verdeckte, nannte Vista das Textfeld, maß die Überlappung in Pixeln und schlug neue Positionen vor. Die stichprobenartig geprüfte PNG-Datei entsprach der Vorschau.",
+        "improve": "Was ich mir wünsche",
+        "wish": "Umbrüche mitten im Wort erkennen und bei abgeschnittenem Text das betroffene Feld, den fehlenden Platz und eine passende Schriftgröße angeben. Englische Fehlermeldungen mit konkreten Lösungsschritten anbieten. Schwellenwerte für Beschnitt und das Anlegen neuer Projektstände erklären. PNGs nach den Screens benennen.",
+        "scope": "So habe ich getestet",
+        "method": "Ich nutzte die MCP-Werkzeugbeschreibungen und Schemas ohne Produktdokumentation. Ich prüfte sieben Vorschauen, drei PNG-Exporte mit 2.880 × 1.800 Pixeln und einen iPhone-Rahmen mit einem Mac-Screenshot. Vista lehnte die Abfrage von Store-Zielen mit einer erfundenen Bundle-ID ab. Uploads, Projektwiederaufnahme und Dokumentmodus blieben ungeprüft.",
+        "ratings": [
+            ("Bedienung", 7, "Der Ablauf war klar. Die Prozentwerte für Position und Größe musste ich ausprobieren."),
+            ("Auffindbarkeit der Werkzeuge", 8, "Der Sitzungsstatus erleichterte den Einstieg. Angaben zu Textfeldbreiten und Warnschwellen fand ich in den Werkzeugbeschreibungen nicht."),
+            ("Gestalterische Freiheit", 5, "Gemeinsame Stile und Muster halfen. Fünf Schriften und wenig Kontrolle über Textbreite und Umbrüche begrenzten die Gestaltung."),
+            ("Visuelles Feedback", 9, "Die Vorschauen zeigten Textprobleme, die die Prüfung übersah oder nur ungenau erklärte."),
+            ("Automatisierung", 8, "Identische Anfragen lieferten das gespeicherte Ergebnis. Die Exportpfade waren den Screen-IDs zugeordnet. Manchmal musste ich den Status zweimal abfragen."),
+            ("Umgang mit Fehlern", 6, "Vista beschrieb Überlappungen präzise. Bei Textfehlern fehlten Details. Werkzeugmeldungen erschienen auf Deutsch."),
+            ("Kontrolle und Transparenz", 8, "Ich gab den Ordner ausdrücklich frei. Frühere Exporte blieben erhalten. Für ein Projekt entstanden neun Projektdateien."),
+        ],
+    },
+}, {
     "id": "codex-brief",
+    "featured": True,
     "name": "OpenAI Codex",
     "tested": "2026-12-20",
     "version": "Vista 1.0 · macOS · Build 1 · MCP 1.4.0",
@@ -876,7 +928,8 @@ def vista_reviews(lang):
         "de": ("MCP im Praxistest", "Was KI über Vista denkt"),
         "en": ("Hands-on MCP test", "What AI thinks about Vista"),
     }[lang]
-    current, *previous = VISTA_REVIEWS
+    current = "\n".join(review_card(review, lang) for review in VISTA_REVIEWS if review.get("featured"))
+    previous = [review for review in VISTA_REVIEWS if not review.get("featured")]
     archive_label = "Frühere Praxistests" if lang == "de" else "Earlier hands-on tests"
     archive = "\n".join(review_card(review, lang) for review in previous)
     return f"""
@@ -886,7 +939,7 @@ def vista_reviews(lang):
         <p class="label">{label}</p>
         <h2 id="ai-title">{title}</h2>
       </div>
-{review_card(current, lang)}
+{current}
       <details class="more-projects">
         <summary>{archive_label} <span>({len(previous)})</span></summary>
 {archive}
