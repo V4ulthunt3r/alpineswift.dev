@@ -38,7 +38,7 @@
 
     <h2>In short</h2>
     <p>Vista does not collect personal data for me. The app needs no Alpine Swift account, uses no tracking and no analytics or advertising services, and does not send your screenshots or projects to me. Designing and exporting work offline.</p>
-    <p>Some features on the Mac are optional and connect to services you choose yourself: App Store Connect, GitHub, Iconify’s symbol search and web pages whose address you enter. These connections run directly from your Mac to the respective service, not through a server of mine. The iPhone and iPad app makes no internet connections of its own.</p>
+    <p>On Mac, you can connect Vista to App Store Connect or GitHub and load content from links. Requests go directly from your Mac to the service you choose. The iPhone and iPad app makes no internet connections of its own.</p>
 
     <h2>Your images and projects</h2>
     <p>Vista only opens files, photos and projects that you choose yourself. On iPhone and iPad, the system photo picker hands over only the selected images; Vista gets no access to your whole library. You save projects wherever you put them. If you choose cloud storage such as iCloud Drive, the file is stored with that provider and its terms apply. Exports also go wherever you save them.</p>
@@ -59,11 +59,13 @@
     <p>If you create a background with Image Playground, Apple receives only your description, no screenshots. Apple controls this processing and, depending on the system, may also use its own cloud for it.</p>
 
     <h2>Symbol search (Mac only, optional)</h2>
-    <p>When you search for symbols for your screens in Vista, your search term and the symbols you pick go to the Iconify service (api.iconify.design). Iconify sees your Mac’s IP address, and its privacy policy applies. Without a search, no connection is made.</p>
+    <p>In the “Search offline icons” tab, Vista searches the icons bundled with the Mac app. Previewing, recoloring and inserting icons also work offline. Search terms and icon selections stay on your Mac during the search. Vista embeds inserted icons as PNG files with license notices in the project. Sharing a project also shares these files.</p>
+    <p>Older TestFlight builds with the “Search icons · Iconify” tab still use <a class="textlink" href="https://iconify.design/privacy/" rel="noopener">Iconify’s online search</a>. In those builds, Vista sends search terms as you type, starting at two characters, and sends icon identifiers when loading previews or inserting an icon. The service at api.iconify.design also sees your IP address. Vista only connects to Iconify when you use that search.</p>
 
     <h2>AI assistants via MCP (Mac only)</h2>
     <p>If you share a saved project under File → Local Assistants, Vista opens a connection that is only reachable on your Mac and protected by a session key. An assistant such as Codex or Claude Code can then read the copy of that project, check it and suggest changes. Vista itself sends nothing to the internet, and only what you accept in Vista is applied.</p>
-    <p>The assistant may, however, pass the copy, file names and layout details to its provider’s AI model. That provider is responsible for this, and its privacy policy applies. Only share projects that the assistant may see. Sharing ends as soon as you revoke it.</p>
+    <p>In MCP Studio, you can share a working folder. A connected assistant can list image files, create projects, edit layouts and export PNGs there. Sharing image previews requires separate permission for each session. Uploading screenshots to App Store Connect requires a separate grant, your API key and your confirmation of the preview in Vista.</p>
+    <p>An assistant may send shared content such as text, file names, layout details and approved image previews to its provider. The provider’s privacy policy applies. Only share content you want the assistant to access. You can stop sharing in Vista.</p>
 
     <h2>App Store and crash reports</h2>
     <p>Purchase, download and updates run through the App Store. Apple is responsible for this, and the <a class="textlink" href="https://www.apple.com/legal/privacy/" rel="noopener">Apple Privacy Policy</a> applies.</p>

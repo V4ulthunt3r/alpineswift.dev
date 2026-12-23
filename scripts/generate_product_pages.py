@@ -1101,7 +1101,7 @@ PRIVACY = {
 
     <h2>Kurz gesagt</h2>
     <p>Vista erhebt keine personenbezogenen Daten für mich. Die App braucht kein Konto bei Alpine Swift, nutzt kein Tracking und keine Analyse- oder Werbedienste und schickt deine Screenshots und Projekte nicht an mich. Gestalten und Exportieren funktioniert offline.</p>
-    <p>Einige Funktionen auf dem Mac sind optional und verbinden sich mit Diensten, die du selbst auswählst: App Store Connect, GitHub, die Symbolsuche von Iconify und Webseiten, deren Adresse du eingibst. Diese Verbindungen laufen direkt von deinem Mac zum jeweiligen Dienst, nicht über einen Server von mir. Die App für iPhone und iPad stellt keine eigenen Internetverbindungen her.</p>
+    <p>Auf dem Mac kannst du Vista mit App Store Connect oder GitHub verbinden und Inhalte über Links laden. Diese Anfragen gehen direkt von deinem Mac an den jeweiligen Dienst. Die App für iPhone und iPad stellt keine eigenen Internetverbindungen her.</p>
 
     <h2>Deine Bilder und Projekte</h2>
     <p>Vista öffnet nur Dateien, Fotos und Projekte, die du selbst auswählst. Auf iPhone und iPad übergibt die Fotoauswahl des Systems nur die gewählten Bilder, Vista bekommt keinen Zugriff auf deine ganze Mediathek. Projekte speicherst du dort, wo du sie ablegst. Wählst du dabei einen Cloud-Speicher wie iCloud Drive, liegt die Datei bei diesem Anbieter, und es gelten seine Bedingungen. Exporte landen ebenfalls dort, wo du sie speicherst.</p>
@@ -1122,11 +1122,13 @@ PRIVACY = {
     <p>Erstellst du einen Hintergrund mit Image Playground, bekommt Apple nur deine Beschreibung, keine Screenshots. Apple steuert diese Verarbeitung und kann dafür je nach System auch die eigene Cloud nutzen.</p>
 
     <h2>Symbolsuche (nur Mac, optional)</h2>
-    <p>Suchst du in Vista nach Symbolen für deine Screens, gehen dein Suchbegriff und die gewählten Symbole an den Dienst Iconify (api.iconify.design). Iconify sieht dabei die IP-Adresse deines Macs, und es gelten seine Datenschutzbestimmungen. Ohne Suche findet keine Verbindung statt.</p>
+    <p>Im Tab „Icons offline suchen“ durchsucht Vista die mitgelieferten Symbole auf deinem Mac. Auch die Vorschau, das Einfärben und das Einfügen funktionieren offline. Suchbegriffe und Symbolauswahl bleiben bei der Suche auf deinem Mac. Eingefügte Symbole speichert Vista als PNG mit Lizenzhinweisen im Projekt. Wenn du das Projekt teilst, gibst du auch diese Dateien weiter.</p>
+    <p>Ältere TestFlight-Versionen mit dem Tab „Icons suchen · Iconify“ verwenden noch die <a class="textlink" href="https://iconify.design/privacy/" rel="noopener">Online-Suche von Iconify</a>. Dort gehen beim Tippen ab zwei Zeichen Suchbegriffe und beim Laden von Vorschauen oder Einfügen die jeweiligen Symbolkennungen an api.iconify.design. Dabei sieht der Dienst auch deine IP-Adresse. Ohne diese Suche stellt Vista keine Verbindung zu Iconify her.</p>
 
     <h2>KI-Assistenten über MCP (nur Mac)</h2>
     <p>Gibst du ein gespeichertes Projekt unter „Ablage → Lokale Assistenten“ frei, öffnet Vista eine Verbindung, die nur auf deinem Mac erreichbar und mit einem Sitzungsschlüssel geschützt ist. Ein Assistent wie Codex oder Claude Code kann dann die Texte dieses Projekts lesen, prüfen und Änderungen vorschlagen. Vista selbst überträgt dabei nichts ins Internet, und übernommen wird nur, was du in Vista annimmst.</p>
-    <p>Der Assistent kann die Texte, Dateinamen und Layoutangaben aber an das KI-Modell seines Anbieters weitergeben. Dafür ist der jeweilige Anbieter verantwortlich, und es gelten seine Datenschutzbestimmungen. Gib deshalb nur Projekte frei, die der Assistent sehen darf. Die Freigabe endet, sobald du sie widerrufst.</p>
+    <p>In der MCP-Werkstatt kannst du einen Arbeitsordner freigeben. Ein verbundener Assistent kann dort Bilddateien auflisten, Projekte erstellen, Layouts bearbeiten und PNGs exportieren. Das Teilen von Bildvorschauen gibst du für die jeweilige Sitzung separat frei. Für einen Upload zu App Store Connect braucht Vista eine eigene Freigabe, deinen API-Schlüssel und deine Bestätigung der Vorschau in Vista.</p>
+    <p>Ein Assistent kann freigegebene Inhalte wie Texte, Dateinamen, Layoutangaben und freigegebene Vorschaubilder an seinen Anbieter übermitteln. Dafür gelten dessen Datenschutzbestimmungen. Gib nur Inhalte frei, die der Assistent sehen darf. Du kannst die Freigabe in Vista beenden.</p>
 
     <h2>App Store und Absturzberichte</h2>
     <p>Kauf, Download und Updates laufen über den App Store. Dafür ist Apple verantwortlich, es gilt die <a class="textlink" href="https://www.apple.com/de/legal/privacy/" rel="noopener">Datenschutzrichtlinie von Apple</a>.</p>
@@ -1154,7 +1156,7 @@ PRIVACY = {
 
     <h2>In short</h2>
     <p>Vista does not collect personal data for me. The app needs no Alpine Swift account, uses no tracking and no analytics or advertising services, and does not send your screenshots or projects to me. Designing and exporting work offline.</p>
-    <p>Some features on the Mac are optional and connect to services you choose yourself: App Store Connect, GitHub, Iconify’s symbol search and web pages whose address you enter. These connections run directly from your Mac to the respective service, not through a server of mine. The iPhone and iPad app makes no internet connections of its own.</p>
+    <p>On Mac, you can connect Vista to App Store Connect or GitHub and load content from links. Requests go directly from your Mac to the service you choose. The iPhone and iPad app makes no internet connections of its own.</p>
 
     <h2>Your images and projects</h2>
     <p>Vista only opens files, photos and projects that you choose yourself. On iPhone and iPad, the system photo picker hands over only the selected images; Vista gets no access to your whole library. You save projects wherever you put them. If you choose cloud storage such as iCloud Drive, the file is stored with that provider and its terms apply. Exports also go wherever you save them.</p>
@@ -1175,11 +1177,13 @@ PRIVACY = {
     <p>If you create a background with Image Playground, Apple receives only your description, no screenshots. Apple controls this processing and, depending on the system, may also use its own cloud for it.</p>
 
     <h2>Symbol search (Mac only, optional)</h2>
-    <p>When you search for symbols for your screens in Vista, your search term and the symbols you pick go to the Iconify service (api.iconify.design). Iconify sees your Mac’s IP address, and its privacy policy applies. Without a search, no connection is made.</p>
+    <p>In the “Search offline icons” tab, Vista searches the icons bundled with the Mac app. Previewing, recoloring and inserting icons also work offline. Search terms and icon selections stay on your Mac during the search. Vista embeds inserted icons as PNG files with license notices in the project. Sharing a project also shares these files.</p>
+    <p>Older TestFlight builds with the “Search icons · Iconify” tab still use <a class="textlink" href="https://iconify.design/privacy/" rel="noopener">Iconify’s online search</a>. In those builds, Vista sends search terms as you type, starting at two characters, and sends icon identifiers when loading previews or inserting an icon. The service at api.iconify.design also sees your IP address. Vista only connects to Iconify when you use that search.</p>
 
     <h2>AI assistants via MCP (Mac only)</h2>
     <p>If you share a saved project under File → Local Assistants, Vista opens a connection that is only reachable on your Mac and protected by a session key. An assistant such as Codex or Claude Code can then read the copy of that project, check it and suggest changes. Vista itself sends nothing to the internet, and only what you accept in Vista is applied.</p>
-    <p>The assistant may, however, pass the copy, file names and layout details to its provider’s AI model. That provider is responsible for this, and its privacy policy applies. Only share projects that the assistant may see. Sharing ends as soon as you revoke it.</p>
+    <p>In MCP Studio, you can share a working folder. A connected assistant can list image files, create projects, edit layouts and export PNGs there. Sharing image previews requires separate permission for each session. Uploading screenshots to App Store Connect requires a separate grant, your API key and your confirmation of the preview in Vista.</p>
+    <p>An assistant may send shared content such as text, file names, layout details and approved image previews to its provider. The provider’s privacy policy applies. Only share content you want the assistant to access. You can stop sharing in Vista.</p>
 
     <h2>App Store and crash reports</h2>
     <p>Purchase, download and updates run through the App Store. Apple is responsible for this, and the <a class="textlink" href="https://www.apple.com/legal/privacy/" rel="noopener">Apple Privacy Policy</a> applies.</p>
